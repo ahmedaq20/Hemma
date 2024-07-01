@@ -14,7 +14,9 @@ Route::get('/dashboard', function () {
 Route::middleware('auth')->group(function () {
     Route::resource('cycles', \App\Http\Controllers\CycleController::class);
     Route::resource('projects', \App\Http\Controllers\ProjectController::class);
+    Route::resource('areas', \App\Http\Controllers\AreaController::class);
 
+    // ---------------------------------------------------------------------
     Route::get('ctz', function (){
         $personR = null;
         return view('ctz.search', compact('personR'));
@@ -36,7 +38,7 @@ Route::middleware('auth')->group(function () {
             return view('ctz.search', ['personR' => null]);
         }
     })->name('ctz.result');
-
+    // ---------------------------------------------------------------------
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');

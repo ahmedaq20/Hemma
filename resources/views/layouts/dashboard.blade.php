@@ -6,6 +6,7 @@
     <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0, shrink-to-fit=no'
           name='viewport'/>
     <link rel="stylesheet" href="https://cdn.rtlcss.com/bootstrap/v4.0.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="{{ asset('assets/dashboard/css/ready.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/dashboard/css/demo.css') }}">
 
@@ -122,24 +123,17 @@
                     </li>
                     <li class="nav-item dropdown">
                         <a class="dropdown-toggle profile-pic" data-toggle="dropdown" href="#" aria-expanded="false">
-                            <img src="assets/dashboard/img/profile.jpg" alt="user-img" width="36"
-                                 class="img-circle"><span>ربيع علي</span></span> </a>
+                            <span>{{ \Illuminate\Support\Facades\Auth::getUser()->name }}</span></span> </a>
                         <ul class="dropdown-menu dropdown-user">
                             <li>
                                 <div class="user-box">
-                                    <div class="u-img"><img src="{{ asset('assets/dashboard/img/profile.jpg') }}"
-                                                            alt="user"></div>
                                     <div class="u-text">
-                                        <h4>ربيع</h4>
-                                        <p class="text-muted">rabieali520@gmail.com</p><a href="profile.html"
-                                                                                          class="btn btn-rounded btn-danger btn-sm">View
-                                            Profile</a></div>
+                                        <h4>{{ \Illuminate\Support\Facades\Auth::getUser()->name }}</h4>
+                                        <p class="text-muted">{{ \Illuminate\Support\Facades\Auth::getUser()->email }}</p>
                                 </div>
                             </li>
                             <div class="dropdown-divider"></div>
-                            <a class="dropdown-item" href="#"><i class="ti-user"></i>ملفي الشخصي</a>
-                            <div class="dropdown-divider"></div>
-                            <a class="dropdown-item" href="#"><i class="ti-settings"></i>اعدادات الحساب</a>
+                            <a class="dropdown-item" href="{{ route('profile.edit') }}"><i class="ti-settings"></i>اعدادات الحساب</a>
                             <div class="dropdown-divider"></div>
 
                             <form method="POST" action="{{ route('logout') }}">
@@ -159,40 +153,7 @@
     </div>
     <div class="sidebar">
         <div class="scrollbar-inner sidebar-wrapper">
-            <div class="user">
-                <div class="photo">
-                    <img src="{{ asset('assets/dashboard/img/profile.jpg') }}">
-                </div>
-                <div class="info">
-                    <a class="" data-toggle="collapse" href="#collapseExample" aria-expanded="true">
-								<span>
-									ربيع علي
-									<span class="caret"></span>
-								</span>
-                    </a>
-                    <div class="clearfix"></div>
 
-                    <div class="collapse in" id="collapseExample" aria-expanded="true" style="">
-                        <ul class="nav">
-                            <li>
-                                <a href="#profile">
-                                    <span class="link-collapse">الصفحة الشخصية</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="#edit">
-                                    <span class="link-collapse">تعديل الصفحة الشخصية</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="#settings">
-                                    <span class="link-collapse">اعدادات </span>
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
             <ul class="nav">
                 <li class="nav-item @if(Str::contains(request()->url(), 'dashboard')) active @endif">
                     <a href="{{ route('dashboard') }}">
@@ -218,6 +179,13 @@
                     <a href="{{ route('ctz.index') }}">
                         <i class="la la-users"></i>
                         <p>السجل المدني</p>
+                    </a>
+                </li>
+
+                <li class="nav-item @if(Str::contains(request()->url(), 'area')) active @endif">
+                    <a href="{{ route('areas.index') }}">
+                        <i class="la la-users"></i>
+                        <p>المناطق</p>
                     </a>
                 </li>
 
@@ -279,4 +247,8 @@
 <script src="{{ asset('assets/dashboard/js/ready.min.js') }}"></script>
 {{--<script src="{{ asset('assets/dashboard/js/demo.js') }}"></script>--}}
 <script src="https://cdn.rtlcss.com/bootstrap/v4.0.0/js/bootstrap.min.js"></script>
+<script !src="">
+    @yield('script')
+</script>
+
 </html>
