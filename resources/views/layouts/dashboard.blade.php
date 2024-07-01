@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
     <title>Ready Bootstrap Dashboard</title>
-    <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0, shrink-to-fit=no' name='viewport' />
+    <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0, shrink-to-fit=no'
+          name='viewport'/>
     <link rel="stylesheet" href="https://cdn.rtlcss.com/bootstrap/v4.0.0/css/bootstrap.min.css">
     <link rel="stylesheet" href="{{ asset('assets/dashboard/css/ready.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/dashboard/css/demo.css') }}">
@@ -49,7 +50,8 @@
                 </form>
                 <ul class="navbar-nav topbar-nav ml-md-auto align-items-center">
                     <li class="nav-item dropdown hidden-caret">
-                        <a class="nav-link dropdown-toggle" style="padding: 0 0 0 20px;" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <a class="nav-link dropdown-toggle" style="padding: 0 0 0 20px;" href="#" id="navbarDropdown"
+                           role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                             <i class="la la-envelope"></i>
                         </a>
                         <div class="dropdown-menu" aria-labelledby="navbarDropdown">
@@ -60,7 +62,8 @@
                         </div>
                     </li>
                     <li class="nav-item dropdown hidden-caret">
-                        <a class="nav-link dropdown-toggle" style="padding: 0 0 0 20px;" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <a class="nav-link dropdown-toggle" style="padding: 0 0 0 20px;" href="#" id="navbarDropdown"
+                           role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                             <i class="la la-bell"></i>
                             <span class="notification">3</span>
                         </a>
@@ -71,7 +74,7 @@
                             <li>
                                 <div class="notif-center">
                                     <a href="#">
-                                        <div class="notif-icon notif-primary"> <i class="la la-user-plus"></i> </div>
+                                        <div class="notif-icon notif-primary"><i class="la la-user-plus"></i></div>
                                         <div class="notif-content">
 												<span class="block">
 													New user registered
@@ -80,7 +83,7 @@
                                         </div>
                                     </a>
                                     <a href="#">
-                                        <div class="notif-icon notif-success"> <i class="la la-comment"></i> </div>
+                                        <div class="notif-icon notif-success"><i class="la la-comment"></i></div>
                                         <div class="notif-content">
 												<span class="block">
 													Rahmad commented on Admin
@@ -90,7 +93,8 @@
                                     </a>
                                     <a href="#">
                                         <div class="notif-img">
-                                            <img src="{{ asset('assets/dashboard/img/profile2.jpg') }}" alt="Img Profile">
+                                            <img src="{{ asset('assets/dashboard/img/profile2.jpg') }}"
+                                                 alt="Img Profile">
                                         </div>
                                         <div class="notif-content">
 												<span class="block">
@@ -100,7 +104,7 @@
                                         </div>
                                     </a>
                                     <a href="#">
-                                        <div class="notif-icon notif-danger"> <i class="la la-heart"></i> </div>
+                                        <div class="notif-icon notif-danger"><i class="la la-heart"></i></div>
                                         <div class="notif-content">
 												<span class="block">
 													Farrah liked Admin
@@ -111,29 +115,41 @@
                                 </div>
                             </li>
                             <li>
-                                <a class="see-all" href="javascript:void(0);"> <strong>See all notifications</strong> <i class="la la-angle-right"></i> </a>
+                                <a class="see-all" href="javascript:void(0);"> <strong>See all notifications</strong> <i
+                                        class="la la-angle-right"></i> </a>
                             </li>
                         </ul>
                     </li>
                     <li class="nav-item dropdown">
-                        <a class="dropdown-toggle profile-pic" data-toggle="dropdown" href="#" aria-expanded="false"> <img src="assets/dashboard/img/profile.jpg" alt="user-img" width="36" class="img-circle"><span >ربيع علي</span></span> </a>
+                        <a class="dropdown-toggle profile-pic" data-toggle="dropdown" href="#" aria-expanded="false">
+                            <img src="assets/dashboard/img/profile.jpg" alt="user-img" width="36"
+                                 class="img-circle"><span>ربيع علي</span></span> </a>
                         <ul class="dropdown-menu dropdown-user">
                             <li>
                                 <div class="user-box">
-                                    <div class="u-img"><img src="{{ asset('assets/dashboard/img/profile.jpg') }}" alt="user"></div>
+                                    <div class="u-img"><img src="{{ asset('assets/dashboard/img/profile.jpg') }}"
+                                                            alt="user"></div>
                                     <div class="u-text">
                                         <h4>ربيع</h4>
-                                        <p class="text-muted">rabieali520@gmail.com</p><a href="profile.html" class="btn btn-rounded btn-danger btn-sm">View Profile</a></div>
+                                        <p class="text-muted">rabieali520@gmail.com</p><a href="profile.html"
+                                                                                          class="btn btn-rounded btn-danger btn-sm">View
+                                            Profile</a></div>
                                 </div>
                             </li>
                             <div class="dropdown-divider"></div>
-                            <a class="dropdown-item" href="#"><i class="ti-user"></i> My Profile</a>
-                            <a class="dropdown-item" href="#"></i> My Balance</a>
-                            <a class="dropdown-item" href="#"><i class="ti-email"></i> Inbox</a>
+                            <a class="dropdown-item" href="#"><i class="ti-user"></i>ملفي الشخصي</a>
                             <div class="dropdown-divider"></div>
-                            <a class="dropdown-item" href="#"><i class="ti-settings"></i> Account Setting</a>
+                            <a class="dropdown-item" href="#"><i class="ti-settings"></i>اعدادات الحساب</a>
                             <div class="dropdown-divider"></div>
-                            <a class="dropdown-item" href="#"><i class="fa fa-power-off"></i> تسجيل خروج</a>
+
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                <a class="dropdown-item" href="{{ route('logout') }}" onclick="event.preventDefault();
+                                                this.closest('form').submit();">
+                                    <i class="fa fa-power-off"></i>
+                                    تسجيل خروج
+                                </a>
+                            </form>
                         </ul>
                         <!-- /.dropdown-user -->
                     </li>
@@ -178,52 +194,30 @@
                 </div>
             </div>
             <ul class="nav">
-                <li class="nav-item active">
-                    <a href="#">
+                <li class="nav-item @if(Str::contains(request()->url(), 'dashboard')) active @endif">
+                    <a href="{{ route('dashboard') }}">
                         <i class="la la-dashboard"></i>
                         <p>لوحة التحكم</p>
-                        <span class="badge badge-count">5</span>
                     </a>
                 </li>
-                <li class="nav-item">
-                    <a href="#">
-                        <i class="la la-table"></i>
-                        <p>المكونات</p>
-                        <span class="badge badge-count">14</span>
+                <li class="nav-item @if(Str::contains(request()->url(), 'cycle')) active @endif">
+                    <a href="{{ route('cycles.index') }}">
+                        <i class="la la-circle-o-notch"></i>
+                        <p>الدورات</p>
                     </a>
                 </li>
-                <li class="nav-item">
-                    <a href="#">
-                        <i class="la la-keyboard-o"></i>
-                        <p>نماذج</p>
-                        <span class="badge badge-count">50</span>
+
+                <li class="nav-item @if(Str::contains(request()->url(), 'project')) active @endif">
+                    <a href="{{ route('projects.index') }}">
+                        <i class="la la-files-o"></i>
+                        <p>المشاريع</p>
                     </a>
                 </li>
-                <li class="nav-item">
-                    <a href="#">
-                        <i class="la la-th"></i>
-                        <p>الجداول</p>
-                        <span class="badge badge-count">6</span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="#">
-                        <i class="la la-bell"></i>
-                        <p>الإشعارات</p>
-                        <span class="badge badge-success">3</span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="#">
-                        <i class="la la-font"></i>
-                        <p>الخطوط</p>
-                        <span class="badge badge-danger">25</span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="#">
-                        <i class="la la-fonticons"></i>
-                        <p>الأيقونات</p>
+
+                <li class="nav-item @if(Str::contains(request()->url(), 'ctz')) active @endif">
+                    <a href="{{ route('ctz.index') }}">
+                        <i class="la la-users"></i>
+                        <p>السجل المدني</p>
                     </a>
                 </li>
 
@@ -240,7 +234,8 @@
         <footer class="footer">
             <div class="container-fluid">
                 <div class="copyright ml-auto">
-                    2024, made with <i class="la la-heart heart text-danger"></i> by <a href="https://www.facebook.com/sohaibaqad">sohaib alaqad</a>
+                    2024, made with <i class="la la-heart heart text-danger"></i> by <a
+                        href="https://www.facebook.com/sohaibaqad">sohaib alaqad</a>
                 </div>
             </div>
         </footer>
@@ -248,7 +243,8 @@
 </div>
 </div>
 <!-- Modal -->
-<div class="modal fade" id="modalUpdate" tabindex="-1" role="dialog" aria-labelledby="modalUpdatePro" aria-hidden="true">
+<div class="modal fade" id="modalUpdate" tabindex="-1" role="dialog" aria-labelledby="modalUpdatePro"
+     aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content">
             <div class="modal-header bg-primary">
@@ -281,6 +277,6 @@
 <script src="{{ asset('assets/dashboard/js/plugin/chart-circle/circles.min.js') }}"></script>
 <script src="{{ asset('assets/dashboard/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js') }}"></script>
 <script src="{{ asset('assets/dashboard/js/ready.min.js') }}"></script>
-<script src="{{ asset('assets/dashboard/js/demo.js') }}"></script>
+{{--<script src="{{ asset('assets/dashboard/js/demo.js') }}"></script>--}}
 <script src="https://cdn.rtlcss.com/bootstrap/v4.0.0/js/bootstrap.min.js"></script>
 </html>

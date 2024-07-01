@@ -13,7 +13,7 @@
     <meta property="og:locale" content="ar_SA" />
     <meta property="og:title" content="جمعية أهالي المواصي الخيرية | @yield('title')" />
     <meta property="og:description" content="جمعية أهالي المواصي الخيرية" />
-    <meta property="og:image" content="assets/front/img/logo-one.html" />
+    <meta property="og:image" content="{{ asset('assets/front/img/logo-small.png') }}" />
     <title>جمعية أهالي المواصي الخيرية | @yield('title')</title>
     <link rel="preconnect" href="https://fonts.googleapis.com/" />
     <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin />
@@ -158,7 +158,7 @@
 
     <div class="mobile-nav">
         <a href="{{ url('/') }}" class="logo">
-            <img src="{{ asset('assets/front/img/logo-two.png') }}" alt="Logo" />
+            <img src="{{ asset('assets/front/img/logo-small.png') }}" style="width: 30%" alt="Logo" />
         </a>
     </div>
 
@@ -166,8 +166,7 @@
         <div class="container">
             <nav class="navbar navbar-expand-md navbar-light">
                 <a class="navbar-brand" href="{{ url('/') }}">
-                    <img src="{{ asset('assets/front/img/logo.png') }}" class="logo-one" alt="Logo" />
-                    <img src="{{ asset('assets/front/img/logo-two.png') }}" class="logo-two" alt="Logo" />
+                    <img src="{{ asset('assets/front/img/logo-large.png') }}" class="logo-one" style="width: 50%" alt="Logo" />
                 </a>
                 <div class="collapse navbar-collapse mean-menu" id="navbarSupportedContent">
                     <ul class="navbar-nav">
@@ -219,7 +218,7 @@
                 <div class="footer-item">
                     <div class="footer-logo">
                         <a class="logo" href="#">
-                            <!-- <img src="assets/front/img/logo-two.png" alt="Logo" /> -->
+                            <img src="assets/front/img/logo-large.png" style="width: 90%;" alt="Logo" />
                         </a>
                         <p>
                             هي جمعية إنسانيّة، تنمويّة، تعليميّة، اجتماعيّة وثقافيّة تعمل على خدمة المجتمع ودعمه وتمكينه في جميع
@@ -227,22 +226,22 @@
                         </p>
                         <ul>
                             <li>
-                                <a href="https://www.facebook.com/sanabelalkhayr0/" target="_blank">
+                                <a href="https://www.facebook.com/" target="_blank">
                                     <i class="icofont-facebook"></i>
                                 </a>
                             </li>
                             <li>
-                                <a href="https://t.me/sanabelalkhayr" target="_blank">
+                                <a href="https://t.me/" target="_blank">
                                     <i class="icofont-telegram"></i>
                                 </a>
                             </li>
                             <li>
-                                <a href="https://www.youtube.com/@sanabelalkhayr" target="_blank">
+                                <a href="https://www.youtube.com/" target="_blank">
                                     <i class="icofont-youtube-play"></i>
                                 </a>
                             </li>
                             <li>
-                                <a href="https://www.tiktok.com/@abaadnan2020" target="_blank">
+                                <a href="https://www.tiktok.com/" target="_blank">
                                     <i class="icofont-tiktok"></i>
                                 </a>
                             </li>
