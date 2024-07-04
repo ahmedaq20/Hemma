@@ -1,0 +1,113 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Area;
+use App\Models\Person;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use App\Http\Requests\PersonRequest;
+use Illuminate\Support\Facades\Redirect;
+use Illuminate\View\View;
+
+class PersonController
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index(Request $request): View
+    {
+        $people = Person::paginate();
+
+        return view('person.index', compact('people'))
+            ->with('i', ($request->input('page', 1) - 1) * $people->perPage());
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create(): View
+    {
+        $person = new Person();
+        $areas = Area::all();
+
+        return view('person.create', compact('person', 'areas'));
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request): RedirectResponse
+    {
+        $person = $request->validate([
+            'id_number' => 'required|numeric',
+            'family_number' => 'required',
+            'social_status' => 'required',
+            'phone' => 'numeric',
+            'area_id' => 'required|exists:areas,id',
+            'wife_id_number' => 'nullable|string',
+        ]);
+
+        $person = \Illuminate\Support\Facades\DB::select("SELECT * FROM sgaza WHERE id = ?", [$request->id_number]);
+
+        $address = \Illuminate\Support\Facades\DB::table('gov')->where('id_gov', $person[0]->gov_id)->get('name_gov')[0]->name_gov . " - " . $person[0]->live;
+
+        $person = Person::create([
+            'id_number' => $request->id_number,
+			'f_name' => $person[0]->fname,
+			's_name' => $person[0]->sname,
+			'g_name' => $person[0]->gname,
+			'l_name' => $person[0]->lname,
+			'wife_id_number' => $request->wife_id_number,
+			'family_number' => $request->family_number,
+			'address' => $address,
+			'phone' => $request->phone,
+			'area_id' => $request->area_id,
+			'class' => 'A',
+			'status' => 'not-approved',
+            'social_status' => $request->social_status,
+        ]);
+
+        return Redirect::back()
+            ->with('success', 'Person created successfully.');
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show($id): View
+    {
+        $person = Person::find($id);
+
+        return view('person.show', compact('person'));
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit($id): View
+    {
+        $person = Person::find($id);
+        $areas = Area::all();
+        return view('person.edit', compact('person', 'areas'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(PersonRequest $request, Person $person): RedirectResponse
+    {
+        $person->update($request->validated());
+
+        return Redirect::route('people.index')
+            ->with('success', 'Person updated successfully');
+    }
+
+    public function destroy($id): RedirectResponse
+    {
+        Person::find($id)->delete();
+
+        return Redirect::route('people.index')
+            ->with('success', 'Person deleted successfully');
+    }
+}

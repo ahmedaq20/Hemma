@@ -17,7 +17,7 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Area extends Model
 {
-    
+
     protected $perPage = 20;
 
     /**
@@ -26,6 +26,11 @@ class Area extends Model
      * @var array<int, string>
      */
     protected $fillable = ['name'];
+
+    public function users()
+    {
+        return $this->hasMany(User::class);
+    }
 
 
 }

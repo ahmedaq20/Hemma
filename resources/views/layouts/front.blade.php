@@ -37,7 +37,8 @@
     <link rel="stylesheet" href="{{ asset('assets/front/css/theme-dark.css') }}" />
     <link rel="stylesheet" href="{{ asset('assets/front/css/rtl.css') }}" />
     <link rel="stylesheet" href="{{ asset('assets/front/css/custom.css') }}" />
-    <link rel="icon" type="image/png" href="{{ asset('assets/front/img/favicon.png') }}" />
+    <link rel="icon" type="image/png" href="{{ asset('assets/front/img/favicon.ico') }}" />
+
 
 
 
@@ -107,7 +108,7 @@
                 <div class="right">
                     <ul>
                         <li>
-                            <span>تابعنا:</span>
+                            <span>{{ __('follow') }}:</span>
                         </li>
                         <li>
                             <a href="https://www.facebook.com/profile.php?id=100070137968774" target="_blank">
@@ -115,23 +116,23 @@
                             </a>
                         </li>
                         <li>
-                            <a href="https://t.me/" target="_blank">
+                            <a href="https://t.me/+970567160461" target="_blank">
                                 <i class="icofont-telegram"></i>
                             </a>
                         </li>
                         <li>
-                            <a href="https://www.youtube.com" target="_blank">
-                                <i class="icofont-youtube-play"></i>
+                            <a href="https://wa.me/message/2CYQYKQSKYUKA1" target="_blank">
+                                <i class="icofont-whatsapp"></i>
                             </a>
                         </li>
-                        <li>
-                            <a href="https://www.tiktok.com" target="_blank">
-                                <i class="icofont-tiktok"></i>
-                            </a>
-                        </li>
+
                     </ul>
                     <div class="language">
-                        <a href="#">English</a>
+                        @if(app()->getLocale() == 'ar')
+                            <a href="#">English</a>
+                        @elseif(app()->getLocale() == 'en')
+                            <a href="#">العربية</a>
+                        @endif
                     </div>
                     <div class="header-search">
                         <i id="search-btn" class="icofont-search-2"></i>
@@ -221,30 +222,25 @@
                             <img src="assets/front/img/logo-large.png" style="width: 90%;" alt="Logo" />
                         </a>
                         <p>
-                            هي جمعية إنسانيّة، تنمويّة، تعليميّة، اجتماعيّة وثقافيّة تعمل على خدمة المجتمع ودعمه وتمكينه في جميع
-                            المجالات، وتعمل على تنمية المهارات المختلفة لدى الفرد، وتعزيز وإبراز دوره المجتمعي.
+                            تسعى الجمعية أن تكون مؤسسة رائدة  في مجال العمل الخيري بمفهوم علمي  ، لها فلسفتها ومنهجها الخاص في أداء رسالتها الإنسانية  التي من خلالها  تحقق الأهداف التنموية التي تنهض بالمجتمع  وتبني قدراته
                         </p>
                         <ul>
                             <li>
-                                <a href="https://www.facebook.com/" target="_blank">
+                                <a href="https://www.facebook.com/profile.php?id=100070137968774" target="_blank">
                                     <i class="icofont-facebook"></i>
                                 </a>
                             </li>
                             <li>
-                                <a href="https://t.me/" target="_blank">
+                                <a href="https://t.me/+970567160461" target="_blank">
                                     <i class="icofont-telegram"></i>
                                 </a>
                             </li>
                             <li>
-                                <a href="https://www.youtube.com/" target="_blank">
-                                    <i class="icofont-youtube-play"></i>
+                                <a href="https://wa.me/message/2CYQYKQSKYUKA1" target="_blank">
+                                    <i class="icofont-whatsapp"></i>
                                 </a>
                             </li>
-                            <li>
-                                <a href="https://www.tiktok.com/" target="_blank">
-                                    <i class="icofont-tiktok"></i>
-                                </a>
-                            </li>
+
                         </ul>
                     </div>
                 </div>
@@ -291,19 +287,19 @@
                             <ul>
                                 <li>
                                     <i class="icofont-ui-call"></i>
-                                    <a href="tel:046521114">مكتب: 046521114</a>
+                                    <a href="tel:009702059605">009702059605</a>
                                 </li>
                                 <li>
                                     <i class="icofont-ui-call"></i>
-                                    <a href="tel:0542425187">الشيخ محمد: 0542425187</a>
+                                    <a href="tel:00970597900161">00970597900161</a>
                                 </li>
                                 <li>
                                     <i class="icofont-ui-call"></i>
-                                    <a href="tel:0509961004">عمر فياض: 0509961004</a>
+                                    <a href="tel:00970567160461">00970567160461</a>
                                 </li>
                                 <li>
                                     <i class="icofont-ui-call"></i>
-                                    <a href="tel:0528585872">للاخوات: 0528585872</a>
+                                    <a href="mail:almawasi-2222@outlook.sa">almawasi-2222@outlook.sa</a>
                                 </li>
                             </ul>
                         </div>

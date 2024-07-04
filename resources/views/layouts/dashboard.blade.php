@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="{{ asset('assets/dashboard/css/ready.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/dashboard/css/demo.css') }}">
 
+
     <style>
         body {
             display: flex;
@@ -25,6 +26,7 @@
             width: 82%;
             text-align: center;
         }
+        @yield('style')
     </style>
 </head>
 <body>
@@ -168,7 +170,7 @@
                     </a>
                 </li>
 
-                <li class="nav-item @if(Str::contains(request()->url(), 'project')) active @endif">
+                <li class="nav-item @if(Str::contains(request()->url(), '/project')) active @endif">
                     <a href="{{ route('projects.index') }}">
                         <i class="la la-files-o"></i>
                         <p>المشاريع</p>
@@ -184,8 +186,30 @@
 
                 <li class="nav-item @if(Str::contains(request()->url(), 'area')) active @endif">
                     <a href="{{ route('areas.index') }}">
-                        <i class="la la-users"></i>
+                        <i class="la la-map-marker"></i>
                         <p>المناطق</p>
+                    </a>
+                </li>
+
+                <li class="nav-item @if(Str::contains(request()->url(), 'people')) active @endif">
+                    <a href="{{ route('people.index') }}">
+                        <i class="la la-users"></i>
+                        <p>المستفيدين</p>
+                    </a>
+                </li>
+
+                <li class="nav-item @if(Str::contains(request()->url(), 'users')) active @endif">
+                    <a href="{{ route('user.create') }}">
+                        <i class="la la-users"></i>
+                        <p>المستخدمين</p>
+                    </a>
+                </li>
+
+
+                <li class="nav-item @if(Str::contains(request()->url(), 'person-to-project')) active @endif">
+                    <a href="{{ route('ptp.index') }}">
+                        <i class="la la-users"></i>
+                        <p>تنسيب مستفيدين لمشروع</p>
                     </a>
                 </li>
 
@@ -247,8 +271,8 @@
 <script src="{{ asset('assets/dashboard/js/ready.min.js') }}"></script>
 {{--<script src="{{ asset('assets/dashboard/js/demo.js') }}"></script>--}}
 <script src="https://cdn.rtlcss.com/bootstrap/v4.0.0/js/bootstrap.min.js"></script>
-<script !src="">
+{{--<script !src="">--}}
     @yield('script')
-</script>
+{{--</script>--}}
 
 </html>

@@ -1,7 +1,10 @@
 <?php
 
 use App\Http\Requests\Http\Controllers\ProfileController;
+use App\Models\Area;
+use App\Models\Person;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Session;
 
 Route::get('/', function () {
     return view('home');
@@ -15,6 +18,15 @@ Route::middleware('auth')->group(function () {
     Route::resource('cycles', \App\Http\Controllers\CycleController::class);
     Route::resource('projects', \App\Http\Controllers\ProjectController::class);
     Route::resource('areas', \App\Http\Controllers\AreaController::class);
+    Route::resource('people', \App\Http\Controllers\PersonController::class);
+
+    Route::get('users', [\App\Http\Controllers\UserController::class, 'create'])->name('user.create');
+    Route::post('users', [\App\Http\Controllers\UserController::class, 'store'])->name('user.store');
+
+    Route::get('person-to-project', [\App\Http\Controllers\PersonsToProjectController::class, 'index'])->name('ptp.index');
+    Route::get('/get-projects/{cycle}', [\App\Http\Controllers\PersonsToProjectController::class, 'getProjects']);
+    Route::get('/getBeneficiaries/{project}', [\App\Http\Controllers\PersonsToProjectController::class, 'getBeneficiaries']);
+    Route::post('/store/ptp', [\App\Http\Controllers\PersonsToProjectController::class, 'store'])->name('ptp.store');
 
     // ---------------------------------------------------------------------
     Route::get('ctz', function (){
@@ -38,6 +50,17 @@ Route::middleware('auth')->group(function () {
             return view('ctz.search', ['personR' => null]);
         }
     })->name('ctz.result');
+
+
+
+
+    Route::post('ctz/result/json', function (\Illuminate\Http\Request $request){
+        $id = $request->input('id_number');
+        $person = \Illuminate\Support\Facades\DB::select("SELECT * FROM sgaza WHERE id = ?", [$id]);
+        return response()->json($person);
+    })->name('ctz.result.json');
+
+
     // ---------------------------------------------------------------------
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

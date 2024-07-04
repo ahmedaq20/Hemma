@@ -9,7 +9,7 @@ use {{requestNamespace}}\{{modelName}}Request;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\View\View;
 
-class {{modelName}}Controller extends Controller
+class {{modelName}}Controller
 {
     /**
      * Display a listing of the resource.

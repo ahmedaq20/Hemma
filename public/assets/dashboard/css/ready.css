@@ -24,7 +24,7 @@
   font-style: normal;
 }
 *{
-    font-family: "JF Flat Regular" 
+    font-family: "JF Flat Regular"
 }
 /*   Background   */
 
@@ -2041,7 +2041,7 @@ label {
 body {
   min-height: 100vh;
   position: relative;
-  direction: rtl;    
+  direction: rtl;
   overflow-x: hidden;
 }
 
@@ -5283,10 +5283,15 @@ body {
   border-color: #ccc !important;
 }
 
-[type="checkbox"]:not(:checked), [type="checkbox"]:checked {
-  position: absolute;
-  left: -9999px;
+input[type="checkbox"] {
+    display: none;
 }
+
+
+/*[type="checkbox"]:not(:checked), [type="checkbox"]:checked {*/
+/*  position: absolute;*/
+/*  left: -9999px;*/
+/*}*/
 [type="checkbox"]:not(:checked) + .form-check-sign, [type="checkbox"]:checked + .form-check-sign {
   position: relative;
   padding-left: 1.65em;

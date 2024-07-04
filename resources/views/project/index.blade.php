@@ -78,9 +78,16 @@
                         </div>
 
                         <div class="form-group">
-                            <label for="beneficiaries-number">عدد المستفيدين<span class="text-danger">*</span></label>
+                            <label for="beneficiaries-number">عدد المستفيدين الكلي<span class="text-danger">*</span></label>
                             <input type="number" name="beneficiaries_number" required class="form-control form-control" id="beneficiaries-number" placeholder="عدد المستفيدين">
                         </div>
+
+                        @foreach($areas as $area)
+                            <div class="form-group">
+                                <label for="{{ $area->id }}-beneficiaries-number">عدد المستفيدين في منطقة {{ $area->name }}<span class="text-danger">*</span></label>
+                                <input type="number" name="{{ $area->id }}-beneficiaries_number" required class="form-control form-control" id="{{ $area->id }}-beneficiaries-number" placeholder="عدد المستفيدين في منطقة {{ $area->name }}">
+                            </div>
+                        @endforeach
 
                     </div>
                     <div class="modal-footer">

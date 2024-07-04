@@ -85,14 +85,15 @@
                             <h2>جمعية مواصي خانيونس</h2>
                         </div>
                         <span class="about-span">
-              في الشهر الفضيل تنجب الحسنة أضعافها شهر رمضان مدرسة ربانية مجيدة وعريقة مليئة بالإخلاص والإحساس بالفقراء
+              جمعية اهالي المواصي الخيرية  هي مؤسسة أهلية  خيرية غير حكومية تأسست عام 1996 م في محافظة خانيونس ونطاقها قطاع غزة
             </span>
-                        <p>هي جمعية إنسانيّة، تنمويّة، تعليميّة، اجتماعيّة وثقافيّة تعمل على خدمة المجتمع ودعمه وتمكينه
-                            في جميع
-                            المجالات، وتعمل على تنمية المهارات المختلفة لدى الفرد، وتعزيز وإبراز دوره المجتمعي.</p>
-                        <p>هي جمعيّة مهنيّة، تعمل على تقديم وتطوير الخدمات التربويّة الثقافيّة والاجتماعيّة، وتسعى إلى
-                            المساهمة
-                            الحقيقيّة في</p>
+                        <p>
+                            تم ترخيصها من قبل وزارة الداخلية الفلسطينية  تحت ترخيص  رقم 1995، وحصلت على ترخيص وزارة الشؤون الأجتماعية  عام 2002 م  تحت ترخيص رقم  (275 )
+                        </p>
+                        <p>
+                            مقرها في محافظة خانيونس – المواصي وتعمل الجمعية في  المجال الإغاثي والزراعي والصحي والتعليمي والاجتماعي والثقافي والرياضي .
+
+                        </p>
                         <div class="about-btn-area">
                             <a class="common-btn about-btn" href="#">المزيد عن الجمعية</a>
                         </div>
@@ -101,6 +102,10 @@
             </div>
         </div>
     </div>
+
+
+
+
 
 
     <section class="gallery-area two pt-100 pb-70" id="partner">
@@ -117,21 +122,104 @@
                 <div class="slider">
                     <div class="slide"><img src="{{ asset('assets/front/img/partner/wckLogo.png') }}" alt="Partner 1">
                     </div>
-                    <div class="slide"><img src="{{ asset('assets/front/img/partner/wfpLogo.png') }}" alt="Partner 2">
+                    <div class="slide"><img src="{{ asset('assets/front/img/partner/kscLogo.png') }}" alt="Partner 1">
                     </div>
-                    <div class="slide"><img src="{{ asset('assets/front/img/partner/alkherLogo.png') }}"
-                                            alt="Partner 4"></div>
-                    <div class="slide"><img src="{{ asset('assets/front/img/partner/kfLogo.png') }}" alt="Partner 3">
+                    <div class="slide"><img src="{{ asset('assets/front/img/partner/CFILogo.png') }}" alt="Partner 1">
                     </div>
-                    <div class="slide"><img src="{{ asset('assets/front/img/partner/unLogo.png') }}" alt="Partner 4">
+                    <div class="slide"><img src="{{ asset('assets/front/img/partner/rpfLogo.png') }}" alt="Partner 1">
                     </div>
+                    <div class="slide"><img src="{{ asset('assets/front/img/partner/ocsLogo.webp') }}" alt="Partner 1">
+                    </div>
+                    <div class="slide"><img src="{{ asset('assets/front/img/partner/awcLogo.png') }}" alt="Partner 1">
+                    </div>
+                    <div class="slide"><img src="{{ asset('assets/front/img/partner/cftaLogo.png') }}" alt="Partner 1">
+                    </div>
+                    <div class="slide"><img src="{{ asset('assets/front/img/partner/wacLogo.png') }}" alt="Partner 1">
+                    </div>
+                    <div class="slide"><img src="{{ asset('assets/front/img/partner/dwrcLogo.png') }}" alt="Partner 1">
+                    </div>
+                    <div class="slide"><img src="{{ asset('assets/front/img/partner/prcLogo.png') }}" alt="Partner 1">
+                    </div>
+                    <div class="slide"><img src="{{ asset('assets/front/img/partner/pmnaLogo.png') }}" alt="Partner 1">
+                    </div>
+                    <div class="slide"><img src="{{ asset('assets/front/img/partner/aneraLogo.png') }}" alt="Partner 1">
+                    </div>
+                    <div class="slide"><img src="{{ asset('assets/front/img/partner/unLogo.png') }}" alt="Partner 1">
+                    </div>
+                    <div class="slide"><img src="{{ asset('assets/front/img/partner/adfLogo.png') }}" alt="Partner 1">
+                    </div>
+                    <div class="slide"><img src="{{ asset('assets/front/img/partner/wckLogo.png') }}" alt="Partner 1">
+                    </div>
+                    <div class="slide"><img src="{{ asset('assets/front/img/partner/kfLogo.png') }}" alt="Partner 1">
+                    </div>
+                    <div class="slide"><img src="{{ asset('assets/front/img/partner/shrLogo.png') }}" alt="Partner 1">
+                    </div>
+
                 </div>
-                <button class="slider-btn next-btn">&#10094;</button>
-                <button class="slider-btn prev-btn">&#10095;</button>
+                <button class="slider-btn next-btn" style="background-color: #ff151a; border-radius: 3px">
+                    <i class="icofont-rounded-double-right"></i></button>
+                <button class="slider-btn prev-btn" style="background-color: #ff151a; border-radius: 3px">
+                    <i class="icofont-rounded-double-left"></i></button>
             </div>
 
             <script>
-                // Add JS here
+
+                // document.addEventListener('DOMContentLoaded', () => {
+                //     const slider = document.querySelector('.slider');
+                //     const slides = document.querySelectorAll('.slide');
+                //     const prevBtn = document.querySelector('.prev-btn');
+                //     const nextBtn = document.querySelector('.next-btn');
+                //
+                //     let currentIndex = 0;
+                //     let autoSlideInterval;
+                //
+                //     function updateSlider() {
+                //         slider.style.transform = `translateX(-${currentIndex * (slides[0].offsetWidth + 20)}px)`;
+                //     }
+                //
+                //     function goToNextSlide() {
+                //         if (currentIndex < slides.length - 1) {
+                //             currentIndex++;
+                //         } else {
+                //             currentIndex = 0; // Reset to the first slide
+                //         }
+                //         updateSlider();
+                //     }
+                //
+                //     function goToPrevSlide() {
+                //         if (currentIndex > 0) {
+                //             currentIndex--;
+                //         } else {
+                //             currentIndex = slides.length - 1; // Go to the last slide
+                //         }
+                //         updateSlider();
+                //     }
+                //
+                //     nextBtn.addEventListener('click', () => {
+                //         goToNextSlide();
+                //         resetAutoSlide();
+                //     });
+                //
+                //     prevBtn.addEventListener('click', () => {
+                //         goToPrevSlide();
+                //         resetAutoSlide();
+                //     });
+                //
+                //     window.addEventListener('resize', updateSlider);
+                //
+                //     function startAutoSlide() {
+                //         autoSlideInterval = setInterval(goToNextSlide, 3000); // Change slide every 3 seconds
+                //     }
+                //
+                //     function resetAutoSlide() {
+                //         clearInterval(autoSlideInterval);
+                //         startAutoSlide();
+                //     }
+                //
+                //     startAutoSlide();
+                // });
+
+
                 document.addEventListener('DOMContentLoaded', () => {
                     const slider = document.querySelector('.slider');
                     const slides = document.querySelectorAll('.slide');
@@ -139,27 +227,54 @@
                     const nextBtn = document.querySelector('.next-btn');
 
                     let currentIndex = 0;
+                    let autoSlideInterval;
 
                     function updateSlider() {
-                        slider.style.transform = `translateX(-${currentIndex * (slides[0].offsetWidth + 20)}px)`;
+                        slider.style.transform = `translateX(${currentIndex * (slides[0].offsetWidth + 20)}px)`;
+                    }
+
+                    function goToNextSlide() {
+                        if (currentIndex > 0) {
+                            currentIndex--;
+                        } else {
+                            currentIndex = slides.length - 1; // Go to the last slide
+                        }
+                        updateSlider();
+                    }
+
+                    function goToPrevSlide() {
+                        if (currentIndex < slides.length - 1) {
+                            currentIndex++;
+                        } else {
+                            currentIndex = 0; // Reset to the first slide
+                        }
+                        updateSlider();
                     }
 
                     nextBtn.addEventListener('click', () => {
-                        if (currentIndex < slides.length - 1) {
-                            currentIndex++;
-                            updateSlider();
-                        }
+                        goToNextSlide();
+                        resetAutoSlide();
                     });
 
                     prevBtn.addEventListener('click', () => {
-                        if (currentIndex > 0) {
-                            currentIndex--;
-                            updateSlider();
-                        }
+                        goToPrevSlide();
+                        resetAutoSlide();
                     });
 
                     window.addEventListener('resize', updateSlider);
+
+                    function startAutoSlide() {
+                        autoSlideInterval = setInterval(goToNextSlide, 3000); // Change slide every 3 seconds
+                    }
+
+                    function resetAutoSlide() {
+                        clearInterval(autoSlideInterval);
+                        startAutoSlide();
+                    }
+
+                    startAutoSlide();
                 });
+
             </script>
         </div>
     </section>
@@ -208,6 +323,44 @@
                             </h3>
                             <p>
                                 مشروع تأهيل وتجهيز مختبر طبي
+                            </p>
+                            <a class="blog-btn" href="#">أقرأ المزيد</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div class="blog-item">
+                        <div class="top">
+                            <a href="#">
+                                <img src="{{asset('assets/front/img/banner/banner-bg11.jpg')}}"
+                                     alt=" مشروع الحد من العنف ضد النساء والأطفال"/>
+                            </a>
+                        </div>
+                        <div class="bottom">
+                            <h3>
+                                <a href="#"> مشروع الحد من العنف</a>
+                            </h3>
+                            <p>
+                                مشروع الحد من العنف ضد النساء والأطفال
+                            </p>
+                            <a class="blog-btn" href="#">أقرأ المزيد</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div class="blog-item">
+                        <div class="top">
+                            <a href="#">
+                                <img src="{{asset('assets/front/img/banner/banner-bg11.jpg')}}"
+                                     alt="مشروع بناء مركز شباب المواصي"/>
+                            </a>
+                        </div>
+                        <div class="bottom">
+                            <h3>
+                                <a href="#">مشروع بناء مركز شباب المواصي</a>
+                            </h3>
+                            <p>
+                                مشروع بناء مركز شباب المواصي
                             </p>
                             <a class="blog-btn" href="#">أقرأ المزيد</a>
                         </div>

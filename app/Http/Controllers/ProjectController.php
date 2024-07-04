@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Area;
 use App\Models\Cycle;
 use App\Models\Project;
 use Illuminate\Http\Request;
@@ -15,7 +16,8 @@ class ProjectController
     {
         $projects = Project::all();
         $cycles = Cycle::all();
-        return view('project.index', compact('projects', 'cycles'));
+        $areas = Area::all();
+        return view('project.index', compact('projects', 'cycles', 'areas'));
     }
 
     /**
