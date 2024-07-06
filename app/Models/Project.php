@@ -20,4 +20,10 @@ class Project extends Model
     {
         return $this->belongsTo(Cycle::class);
     }
+
+    public function persons()
+    {
+        return $this->belongsToMany(Person::class, 'projects_persons', 'project_id', 'person_id')
+            ->withTimestamps();
+    }
 }

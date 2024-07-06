@@ -28,6 +28,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/getBeneficiaries/{project}', [\App\Http\Controllers\PersonsToProjectController::class, 'getBeneficiaries']);
     Route::post('/store/ptp', [\App\Http\Controllers\PersonsToProjectController::class, 'store'])->name('ptp.store');
 
+
+    Route::get('ptp/export/{id}', [\App\Http\Controllers\ProjectController::class, 'export'])->name('ptp.export');
+
     // ---------------------------------------------------------------------
     Route::get('ctz', function (){
         $personR = null;

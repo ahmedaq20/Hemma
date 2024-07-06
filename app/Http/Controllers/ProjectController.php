@@ -2,10 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\PersonToProjectsExport;
 use App\Models\Area;
 use App\Models\Cycle;
 use App\Models\Project;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Maatwebsite\Excel\Facades\Excel;
 
 class ProjectController
 {
@@ -54,7 +58,11 @@ class ProjectController
      */
     public function show(Project $project)
     {
-        //
+        $project = Project::findOrFail($project->id);
+
+        $persons = $project->persons()->where('area_id', Auth::user()->area_id)->get();
+
+        return view('project.show', compact('project', 'persons'));
     }
 
     /**
@@ -79,5 +87,24 @@ class ProjectController
     public function destroy(Project $project)
     {
         //
+    }
+
+    public function export($id)
+    {
+        $project = Project::findOrFail($id);
+
+        $persons = $project->persons()->where('area_id', Auth::user()->area_id)->get();
+
+        $personsArray = [];
+        $serialNumber = 1;
+        foreach ($persons as $person) {
+            $personsArray[] = [
+                $serialNumber++, $person->id_number, $person->f_name . " " . $person->s_name . " " . $person->g_name . " " . $person->l_name,
+            ];
+        }
+        $export = new PersonToProjectsExport($personsArray);
+        $fileName = 'مشروع ' . $project->name . ' لمنطقة ' . Auth::user()->area->name . ' ' .Carbon::now()->format('d-m-Y');
+        
+        return Excel::download($export, $fileName . '.xlsx');
     }
 }

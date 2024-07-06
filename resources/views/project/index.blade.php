@@ -32,9 +32,15 @@
                     <td>{{ $project->cycle->name  }}</td>
                     <td>{{ $project->beneficiaries_number }}</td>
                     <td>
+                        <a href="{{ route('projects.show', $project) }}" class="btn btn-primary mr-4">
+                            <i class="la la-eye"></i>
+                        </a>
+
                         <a href="#" class="btn btn-warning mr-4">
                             <i class="la la-edit"></i>
                         </a>
+
+
                         <a href="#" class="btn btn-danger">
                             <i class="la la-trash" ></i>
                         </a>

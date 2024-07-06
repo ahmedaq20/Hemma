@@ -29,7 +29,7 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Person extends Model
 {
-    
+
     protected $perPage = 20;
 
     /**
@@ -47,5 +47,10 @@ class Person extends Model
     {
         return $this->belongsTo(\App\Models\Area::class, 'area_id', 'id');
     }
-    
+
+    public function projects()
+    {
+        return $this->belongsToMany(Project::class, 'projects_persons', 'person_id', 'project_id')
+            ->withTimestamps();
+    }
 }
