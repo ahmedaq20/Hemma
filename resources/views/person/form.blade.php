@@ -52,6 +52,8 @@
         <div class="form-group mb-2 mb20" style="display: none;" id="marriedInput">
             <label for="wife_id_number" class="form-label"> رقم هوية الزوجة / الزوج</label>
             <div id="resultContainer1" style="color: red"></div>
+
+
 {{--            <input type="text" name="wife_id_number" class="form-control @error('wife_id_number') is-invalid @enderror"--}}
 {{--                   value="{{ old('wife_id_number', $person?->wife_id_number) }}" id="wife_id_number"--}}
 {{--                   placeholder="رقم هوية الزوجة">--}}
@@ -64,6 +66,20 @@
             </div>
             {!! $errors->first('wife_id_number', '<div class="invalid-feedback" role="alert"><strong>:message</strong></div>') !!}
         </div>
+
+        <div class="form-group mb-2 mb20">
+            <label for="health_status" class="form-label">الحالة الصحية</label>
+            <select name="health_status" class="form-control @error('health_status') is-invalid @enderror" id="health_status">
+                <option value="0">الحالة الإجتماعية</option>
+                <option value="good">جيدة</option>
+                <option value="open_heart">قلب مفتوح </option>
+                <option value="kidney">فشل كلوي</option>
+                <option value="cancer">سرطان</option>
+                <option value="disabled">معاق حركياً</option>
+            </select>
+            {!! $errors->first('health_status', '<div class="invalid-feedback" role="alert"><strong>:message</strong></div>') !!}
+        </div>
+
         <div class="form-group mb-2 mb20">
             <label for="family_number" class="form-label">عدد أفراد الأسرة</label>
             <input type="text" name="family_number" class="form-control @error('family_number') is-invalid @enderror"

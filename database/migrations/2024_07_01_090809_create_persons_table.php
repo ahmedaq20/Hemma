@@ -21,7 +21,7 @@ return new class extends Migration
             $table->integer('wife_id_number')->nullable();
             $table->integer('family_number');
             $table->string('address')->nullable();
-            $table->string('phone')->nullable();
+            $table->string('phone')->nullable()->unique();
             $table->foreignId('area_id')->constrained('areas')->cascadeOnDelete();
             $table->string('class')->nullable();
             $table->enum('social_status', ['married', 'unmarried', 'divorced', 'widow'])->nullable();

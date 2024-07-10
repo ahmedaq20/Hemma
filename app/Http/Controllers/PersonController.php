@@ -40,15 +40,21 @@ class PersonController
     public function store(Request $request): RedirectResponse
     {
         $person = $request->validate([
-            'id_number' => 'required|numeric',
+            'id_number' => 'required|numeric|unique:people,id_number',
             'family_number' => 'required',
             'social_status' => 'required',
+            'health_status' => 'required',
             'phone' => 'numeric',
             'area_id' => 'required|exists:areas,id',
             'wife_id_number' => 'nullable|string',
         ]);
 
+
         $person = \Illuminate\Support\Facades\DB::select("SELECT * FROM sgaza WHERE id = ?", [$request->id_number]);
+        if (empty($person)){
+            return Redirect::back()
+                ->with('error', 'رقم الهوية المدخل غير صحيح');
+        }
 
         $address = \Illuminate\Support\Facades\DB::table('gov')->where('id_gov', $person[0]->gov_id)->get('name_gov')[0]->name_gov . " - " . $person[0]->live;
 
@@ -66,10 +72,13 @@ class PersonController
 			'class' => 'A',
 			'status' => 'not-approved',
             'social_status' => $request->social_status,
+            'health_status' => $request->health_status,
         ]);
 
+
+        $name = $person->f_name . ' ' . $person->s_name . ' ' . $person->g_name . ' ' . $person->l_name;
         return Redirect::back()
-            ->with('success', 'Person created successfully.');
+            ->with('success', 'تم إضافة المستفيد ' . $name . ' بنجاح');
     }
 
     /**
