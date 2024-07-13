@@ -86,7 +86,7 @@
                             {{--                            <div class="container">--}}
                             {{--                                <div class="progress">--}}
                             {{--                                    <div class="progress-bar progress-bar-striped bg-success"--}}
-                            {{--                                         role="progressbar"--}}
+                            {{--                                         roles="progressbar"--}}
                             {{--                                         style="width: 0%"--}}
                             {{--                                         aria-valuenow="0" aria-valuemin="0"--}}
                             {{--                                         aria-valuemax="100"></div>--}}
@@ -101,7 +101,7 @@
                             {{--                                               value="{{ old('id_number', $person?->id_number) }}"--}}
                             {{--                                               oninput="this.className = ''"--}}
                             {{--                                               id="id_number" placeholder="رقم الهوية">--}}
-                            {{--                                        <div class="invalid-feedback" id="error_message" role="alert"></div>--}}
+                            {{--                                        <div class="invalid-feedback" id="error_message" roles="alert"></div>--}}
                             {{--                                    </div>--}}
 
                             {{--                                </div>--}}
@@ -111,7 +111,7 @@
                             {{--                                    <div class="form-group mb-2 mb20">--}}
                             {{--                                        <label for="wife_id_number" class="form-label">رقم هوية الزوجة</label>--}}
                             {{--                                        <input type="text" name="wife_id_number" class="form-control @error('wife_id_number') is-invalid @enderror" value="{{ old('wife_id_number', $person?->wife_id_number) }}" id="wife_id_number" placeholder="رقم هوية الزوجة">--}}
-                            {{--                                        {!! $errors->first('wife_id_number', '<div class="invalid-feedback" role="alert"><strong>:message</strong></div>') !!}--}}
+                            {{--                                        {!! $errors->first('wife_id_number', '<div class="invalid-feedback" roles="alert"><strong>:message</strong></div>') !!}--}}
                             {{--                                    </div>--}}
                             {{--                                </div>--}}
 
@@ -120,12 +120,12 @@
                             {{--                                    <div class="form-group mb-2 mb20">--}}
                             {{--                                        <label for="family_number" class="form-label">عدد أفراد الأسرة</label>--}}
                             {{--                                        <input type="text" name="family_number" class="form-control @error('family_number') is-invalid @enderror" value="{{ old('family_number', $person?->family_number) }}" id="family_number" placeholder="عدد أفراد الأسرة">--}}
-                            {{--                                        {!! $errors->first('family_number', '<div class="invalid-feedback" role="alert"><strong>:message</strong></div>') !!}--}}
+                            {{--                                        {!! $errors->first('family_number', '<div class="invalid-feedback" roles="alert"><strong>:message</strong></div>') !!}--}}
                             {{--                                    </div>--}}
                             {{--                                    <div class="form-group mb-2 mb20">--}}
                             {{--                                        <label for="phone" class="form-label">رقم الجوال</label>--}}
                             {{--                                        <input type="text" name="phone" class="form-control @error('phone') is-invalid @enderror" value="{{ old('phone', $person?->phone) }}" id="phone" placeholder="رقم الجوال">--}}
-                            {{--                                        {!! $errors->first('phone', '<div class="invalid-feedback" role="alert"><strong>:message</strong></div>') !!}--}}
+                            {{--                                        {!! $errors->first('phone', '<div class="invalid-feedback" roles="alert"><strong>:message</strong></div>') !!}--}}
                             {{--                                    </div>--}}
                             {{--                                    <div class="form-group mb-2 mb20">--}}
                             {{--                                        <label for="area_id" class="form-label">المنطقة</label>--}}
@@ -135,7 +135,7 @@
                             {{--                                                <option value="{{ old('area_id', $area?->id) }}">{{ $area->name }}</option>--}}
                             {{--                                            @endforeach--}}
                             {{--                                        </select>--}}
-                            {{--                                        {!! $errors->first('area_id', '<div class="invalid-feedback" role="alert"><strong>:message</strong></div>') !!}--}}
+                            {{--                                        {!! $errors->first('area_id', '<div class="invalid-feedback" roles="alert"><strong>:message</strong></div>') !!}--}}
                             {{--                                    </div>--}}
                             {{--                                </div>--}}
 
@@ -150,14 +150,14 @@
 
                         </form>
 
-                        {{--                        <form method="POST" action="{{ route('store.people.step1') }}" role="form" enctype="multipart/form-data">--}}
+                        {{--                        <form method="POST" action="{{ route('store.people.step1') }}" roles="form" enctype="multipart/form-data">--}}
                         {{--                            @csrf--}}
                         {{--                            <div class="form-group mb-2 mb20">--}}
                         {{--                                <label for="id_number" class="form-label">رقم الهوية</label>--}}
                         {{--                                <input type="text" name="id_number" class="form-control @error('id_number') is-invalid @enderror"--}}
                         {{--                                       value="{{ old('id_number', $person ? $person->id_number : '') }}" id="id_number"--}}
                         {{--                                       placeholder="رقم الهوية">--}}
-                        {{--                                {!! $errors->first('id_number', '<div class="invalid-feedback" role="alert"><strong>:message</strong></div>') !!}--}}
+                        {{--                                {!! $errors->first('id_number', '<div class="invalid-feedback" roles="alert"><strong>:message</strong></div>') !!}--}}
                         {{--                            </div>--}}
                         {{--                            <button type="submit" class="btn btn-primary">Next</button>--}}
                         {{--                        </form>--}}

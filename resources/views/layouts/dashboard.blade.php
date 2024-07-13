@@ -159,61 +159,87 @@
         <div class="scrollbar-inner sidebar-wrapper">
 
             <ul class="nav">
+
                 <li class="nav-item @if(Str::contains(request()->url(), 'dashboard')) active @endif">
                     <a href="{{ route('dashboard') }}">
                         <i class="la la-dashboard"></i>
                         <p>لوحة التحكم</p>
                     </a>
                 </li>
-                <li class="nav-item @if(Str::contains(request()->url(), 'cycle')) active @endif">
-                    <a href="{{ route('cycles.index') }}">
-                        <i class="la la-circle-o-notch"></i>
-                        <p>الدورات</p>
-                    </a>
-                </li>
 
+                @can('cycle-list')
+                    <li class="nav-item @if(Str::contains(request()->url(), 'cycle')) active @endif">
+                        <a href="{{ route('cycles.index') }}">
+                            <i class="la la-circle-o-notch"></i>
+                            <p>الدورات</p>
+                        </a>
+                    </li>
+                @endcan
+
+
+                @can('project-list')
                 <li class="nav-item @if(Str::contains(request()->url(), '/project')) active @endif">
                     <a href="{{ route('projects.index') }}">
                         <i class="la la-files-o"></i>
                         <p>المشاريع</p>
                     </a>
                 </li>
+                @endcan
 
+                @can('search-person')
                 <li class="nav-item @if(Str::contains(request()->url(), 'ctz')) active @endif">
                     <a href="{{ route('ctz.index') }}">
                         <i class="la la-users"></i>
                         <p>السجل المدني</p>
                     </a>
                 </li>
+                @endcan
 
+                @can('area-list')
                 <li class="nav-item @if(Str::contains(request()->url(), 'area')) active @endif">
                     <a href="{{ route('areas.index') }}">
                         <i class="la la-map-marker"></i>
                         <p>المناطق</p>
                     </a>
                 </li>
+                @endcan
 
+                @can('people-list')
                 <li class="nav-item @if(Str::contains(request()->url(), 'people')) active @endif">
                     <a href="{{ route('people.index') }}">
                         <i class="la la-users"></i>
                         <p>المستفيدين</p>
                     </a>
                 </li>
+                @endcan
 
+                @can('user-list')
                 <li class="nav-item @if(Str::contains(request()->url(), 'users')) active @endif">
                     <a href="{{ route('user.create') }}">
                         <i class="la la-users"></i>
                         <p>المستخدمين</p>
                     </a>
                 </li>
+                @endcan
+
+                @can('role-list')
+                <li class="nav-item @if(Str::contains(request()->url(), 'roles')) active @endif">
+                    <a href="{{ route('roles.index') }}">
+                        <i class="la la-users"></i>
+                        <p>الصلاحيات</p>
+                    </a>
+                </li>
+                @endcan
 
 
+                @can('add-person-to-project')
                 <li class="nav-item @if(Str::contains(request()->url(), 'person-to-project')) active @endif">
                     <a href="{{ route('ptp.index') }}">
                         <i class="la la-users"></i>
                         <p>تنسيب مستفيدين لمشروع</p>
                     </a>
                 </li>
+                @endcan
 
             </ul>
         </div>

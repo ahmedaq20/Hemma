@@ -7,13 +7,15 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
+use Spatie\Permission\Models\Role;
 
 class UserController
 {
     public function create(){
         $users = User::all();
+        $roles = Role::pluck('name','name')->all();
         $areas = Area::all();
-        return view('user.index', compact('users', 'areas'));
+        return view('user.index', compact('users', 'areas', 'roles'));
     }
 
     public function store(Request $request) {

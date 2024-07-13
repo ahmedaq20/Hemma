@@ -23,6 +23,8 @@ Route::middleware('auth')->group(function () {
     Route::get('users', [\App\Http\Controllers\UserController::class, 'create'])->name('user.create');
     Route::post('users', [\App\Http\Controllers\UserController::class, 'store'])->name('user.store');
 
+    Route::resource('roles', \App\Http\Controllers\RoleController::class);
+
     Route::get('person-to-project', [\App\Http\Controllers\PersonsToProjectController::class, 'index'])->name('ptp.index');
     Route::get('/get-projects/{cycle}', [\App\Http\Controllers\PersonsToProjectController::class, 'getProjects']);
     Route::get('/getBeneficiaries/{project}', [\App\Http\Controllers\PersonsToProjectController::class, 'getBeneficiaries']);

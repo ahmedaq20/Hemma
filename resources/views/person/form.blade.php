@@ -14,7 +14,7 @@
                     <i class="la la-eye"></i>
                 </a>
             </div>
-            {!! $errors->first('id_number', '<div class="invalid-feedback" role="alert"><strong>:message</strong></div>') !!}
+            {!! $errors->first('id_number', '<div class="invalid-feedback" roles="alert"><strong>:message</strong></div>') !!}
         </div>
 
         <div class="form-group mb-2 mb20">
@@ -26,28 +26,28 @@
                 <option value="divorced"> مطلق / مطلقة</option>
                 <option value="widow"> ارمل / ارملة</option>
             </select>
-            {!! $errors->first('social_status', '<div class="invalid-feedback" role="alert"><strong>:message</strong></div>') !!}
+            {!! $errors->first('social_status', '<div class="invalid-feedback" roles="alert"><strong>:message</strong></div>') !!}
         </div>
 
         {{--        <div class="form-group mb-2 mb20">--}}
         {{--            <label for="f_name" class="form-label">الأسم الأول</label>--}}
         {{--            <input type="text" name="f_name" class="form-control @error('f_name') is-invalid @enderror" value="{{ old('f_name', $person?->f_name) }}" id="f_name" placeholder="الأسم الأول">--}}
-        {{--            {!! $errors->first('f_name', '<div class="invalid-feedback" role="alert"><strong>:message</strong></div>') !!}--}}
+        {{--            {!! $errors->first('f_name', '<div class="invalid-feedback" roles="alert"><strong>:message</strong></div>') !!}--}}
         {{--        </div>--}}
         {{--        <div class="form-group mb-2 mb20">--}}
         {{--            <label for="s_name" class="form-label">اسم الأب</label>--}}
         {{--            <input type="text" name="s_name" class="form-control @error('s_name') is-invalid @enderror" value="{{ old('s_name', $person?->s_name) }}" id="s_name" placeholder="اسم الأب">--}}
-        {{--            {!! $errors->first('s_name', '<div class="invalid-feedback" role="alert"><strong>:message</strong></div>') !!}--}}
+        {{--            {!! $errors->first('s_name', '<div class="invalid-feedback" roles="alert"><strong>:message</strong></div>') !!}--}}
         {{--        </div>--}}
         {{--        <div class="form-group mb-2 mb20">--}}
         {{--            <label for="g_name" class="form-label">اسم الجد</label>--}}
         {{--            <input type="text" name="g_name" class="form-control @error('g_name') is-invalid @enderror" value="{{ old('g_name', $person?->g_name) }}" id="g_name" placeholder="اسم الجد">--}}
-        {{--            {!! $errors->first('g_name', '<div class="invalid-feedback" role="alert"><strong>:message</strong></div>') !!}--}}
+        {{--            {!! $errors->first('g_name', '<div class="invalid-feedback" roles="alert"><strong>:message</strong></div>') !!}--}}
         {{--        </div>--}}
         {{--        <div class="form-group mb-2 mb20">--}}
         {{--            <label for="l_name" class="form-label">الأسم الأخير</label>--}}
         {{--            <input type="text" name="l_name" class="form-control @error('l_name') is-invalid @enderror" value="{{ old('l_name', $person?->l_name) }}" id="l_name" placeholder="الأسم الأخير">--}}
-        {{--            {!! $errors->first('l_name', '<div class="invalid-feedback" role="alert"><strong>:message</strong></div>') !!}--}}
+        {{--            {!! $errors->first('l_name', '<div class="invalid-feedback" roles="alert"><strong>:message</strong></div>') !!}--}}
         {{--        </div>--}}
         <div class="form-group mb-2 mb20" style="display: none;" id="marriedInput">
             <label for="wife_id_number" class="form-label"> رقم هوية الزوجة / الزوج</label>
@@ -64,7 +64,7 @@
                     <i class="la la-eye"></i>
                 </a>
             </div>
-            {!! $errors->first('wife_id_number', '<div class="invalid-feedback" role="alert"><strong>:message</strong></div>') !!}
+            {!! $errors->first('wife_id_number', '<div class="invalid-feedback" roles="alert"><strong>:message</strong></div>') !!}
         </div>
 
         <div class="form-group mb-2 mb20">
@@ -77,7 +77,7 @@
                 <option value="cancer">سرطان</option>
                 <option value="disabled">معاق حركياً</option>
             </select>
-            {!! $errors->first('health_status', '<div class="invalid-feedback" role="alert"><strong>:message</strong></div>') !!}
+            {!! $errors->first('health_status', '<div class="invalid-feedback" roles="alert"><strong>:message</strong></div>') !!}
         </div>
 
         <div class="form-group mb-2 mb20">
@@ -85,34 +85,39 @@
             <input type="text" name="family_number" class="form-control @error('family_number') is-invalid @enderror"
                    value="{{ old('family_number', $person?->family_number) }}" id="family_number"
                    placeholder="عدد أفراد الأسرة">
-            {!! $errors->first('family_number', '<div class="invalid-feedback" role="alert"><strong>:message</strong></div>') !!}
+            {!! $errors->first('family_number', '<div class="invalid-feedback" roles="alert"><strong>:message</strong></div>') !!}
         </div>
         {{--        <div class="form-group mb-2 mb20">--}}
         {{--            <label for="address" class="form-label">العنوان</label>--}}
         {{--            <input type="text" name="address" class="form-control @error('address') is-invalid @enderror" value="{{ old('address', $person?->address) }}" id="address" placeholder="العنوان">--}}
-        {{--            {!! $errors->first('address', '<div class="invalid-feedback" role="alert"><strong>:message</strong></div>') !!}--}}
+        {{--            {!! $errors->first('address', '<div class="invalid-feedback" roles="alert"><strong>:message</strong></div>') !!}--}}
         {{--        </div>--}}
         <div class="form-group mb-2 mb20">
             <label for="phone" class="form-label">رقم الجوال</label>
             <input type="text" name="phone" class="form-control @error('phone') is-invalid @enderror"
                    value="{{ old('phone', $person?->phone) }}" id="phone" placeholder="رقم الجوال">
-            {!! $errors->first('phone', '<div class="invalid-feedback" role="alert"><strong>:message</strong></div>') !!}
+            {!! $errors->first('phone', '<div class="invalid-feedback" roles="alert"><strong>:message</strong></div>') !!}
         </div>
-        <div class="form-group mb-2 mb20">
-            <label for="area_id" class="form-label">المنطقة</label>
-            <select name="area_id" class="form-control @error('area_id') is-invalid @enderror" id="area_id">
-                <option value="null">المنطقة</option>
-                @foreach($areas as $area)
-                    <option value="{{ old('area_id', $area?->id) }}">{{ $area->name }}</option>
-                @endforeach
-            </select>
-            {{--            <input type="text" name="area_id" class="form-control @error('area_id') is-invalid @enderror" value="{{ old('area_id', $person?->area_id) }}" id="area_id" placeholder="المنطقة">--}}
-            {!! $errors->first('area_id', '<div class="invalid-feedback" role="alert"><strong>:message</strong></div>') !!}
-        </div>
+
+        @if (\Illuminate\Support\Facades\Auth::user()->hasRole('مدير النظام'))
+            <div class="form-group mb-2 mb20">
+                <label for="area_id" class="form-label">المنطقة</label>
+                <select name="area_id" class="form-control @error('area_id') is-invalid @enderror" id="area_id">
+                    <option value="null">المنطقة</option>
+                    @foreach($areas as $area)
+                        <option value="{{ old('area_id', $area?->id) }}">{{ $area->name }}</option>
+                    @endforeach
+                </select>
+                {!! $errors->first('area_id', '<div class="invalid-feedback" roles="alert"><strong>:message</strong></div>') !!}
+            </div>
+        @else
+            <input type="hidden" name="area_id" value="{{ \Illuminate\Support\Facades\Auth::user()->area_id }}">
+        @endif
+
         {{--        <div class="form-group mb-2 mb20">--}}
         {{--            <label for="class" class="form-label">التصنيف</label>--}}
         {{--            <input type="text" name="class" class="form-control @error('class') is-invalid @enderror" value="{{ old('class', $person?->class) }}" id="class" placeholder="التصنيف">--}}
-        {{--            {!! $errors->first('class', '<div class="invalid-feedback" role="alert"><strong>:message</strong></div>') !!}--}}
+        {{--            {!! $errors->first('class', '<div class="invalid-feedback" roles="alert"><strong>:message</strong></div>') !!}--}}
         {{--        </div>--}}
         {{--        <div class="form-group mb-2 mb20">--}}
         {{--            <label for="status" class="form-label">الحالة</label>--}}
@@ -122,7 +127,7 @@
         {{--                <option value="approved" @if($person->status == 'approved') selected @endif>مقبول</option>--}}
         {{--            </select>--}}
         {{--            <input type="text" name="status" class="form-control @error('status') is-invalid @enderror" value="{{ old('status', $person?->status) }}" id="status" placeholder="الحالة">--}}
-        {{--            {!! $errors->first('status', '<div class="invalid-feedback" role="alert"><strong>:message</strong></div>') !!}--}}
+        {{--            {!! $errors->first('status', '<div class="invalid-feedback" roles="alert"><strong>:message</strong></div>') !!}--}}
         {{--        </div>--}}
 
     </div>

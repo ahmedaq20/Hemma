@@ -7,6 +7,7 @@ use App\Models\Person;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use App\Http\Requests\PersonRequest;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\View\View;
 
@@ -17,7 +18,11 @@ class PersonController
      */
     public function index(Request $request): View
     {
-        $people = Person::paginate();
+        if (Auth::user()->hasRole('مدير النظام')){
+            $people = Person::paginate();
+        }else{
+            $people = Person::where('area_id', Auth::user()->area_id)->paginate();
+        }
 
         return view('person.index', compact('people'))
             ->with('i', ($request->input('page', 1) - 1) * $people->perPage());

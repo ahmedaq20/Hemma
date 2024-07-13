@@ -20,6 +20,7 @@
                 <th scope="col">اسم المستخدم</th>
                 <th scope="col">الإيميل</th>
                 <th scope="col">رقم الجوال </th>
+                <th scope="col"> الصلاحية </th>
                 <th scope="col"> المنطقة </th>
                 <th scope="col">الإجراء</th>
             </tr>
@@ -32,7 +33,14 @@
                     <td>{{ $user->username }}</td>
                     <td>{{ $user->email  }}</td>
                     <td>{{ $user->phone }}</td>
-                    <td>{{ $user->area->name }}</td>
+                    <td>
+                        @if(!empty($user->getRoleNames()))
+                            @foreach($user->getRoleNames() as $v)
+                                <label class="badge bg-success">{{ $v }}</label>
+                            @endforeach
+                        @endif
+                    </td>
+                    <td>{{ $user->area->name ?? " " }}</td>
                     <td>
                         <a href="#" class="btn btn-warning mr-4">
                             <i class="la la-edit"></i>
@@ -88,6 +96,19 @@
                                     <option value="{{ $area->id }}">{{ $area->name }}</option>
                                 @endforeach
                             </select>
+                        </div>
+
+                        <div class="col-xs-12 col-sm-12 col-md-12">
+                            <div class="form-group">
+                                <strong>Role:</strong>
+                                <select name="roles[]" class="form-control" multiple="multiple">
+                                    @foreach ($roles as $value => $label)
+                                        <option value="{{ $value }}">
+                                            {{ $label }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
                         </div>
 
                     </div>
