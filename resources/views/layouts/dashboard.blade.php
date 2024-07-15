@@ -6,11 +6,12 @@
     <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0, shrink-to-fit=no'
           name='viewport'/>
     <link rel="stylesheet" href="https://cdn.rtlcss.com/bootstrap/v4.0.0/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+          integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+          crossorigin="anonymous" referrerpolicy="no-referrer"/>
     <link rel="stylesheet" href="{{ asset('assets/dashboard/css/ready.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/dashboard/css/demo.css') }}">
-    <link rel="icon" type="image/png" href="{{ asset('assets/front/img/favicon.ico') }}" />
-
+    <link rel="icon" type="image/png" href="{{ asset('assets/front/img/favicon.ico') }}"/>
 
 
     <style>
@@ -25,7 +26,7 @@
             padding: 20px 0;
             position: fixed;
             bottom: 0;
-            width: 82%;
+            width: 100%;
             text-align: center;
         }
         @yield('style')
@@ -35,11 +36,30 @@
 <div class="wrapper">
     <div class="main-header">
         <div class="logo-header">
-            <a href="index.html" class="logo">
+            <div class="responsive-nav-open-icon" id="open-nav">
+                <i class="la la-navicon" style="font-weight: bold;font-size: 30px"></i>
+            </div>
+            <a href="#" class="logo">
                 لوحة التحكم
             </a>
-
+            <div>
+            </div>
         </div>
+
+        <script>
+            const myDiv = document.getElementById('open-nav');
+            const sidebar = document.getElementsByClassName('sidebar');
+
+            myDiv.addEventListener('click', () => {
+                if (sidebar[0].style.display === 'block') {
+                    sidebar[0].style.display = 'none';
+                } else {
+                    sidebar[0].style.display = 'block';
+                }
+            });
+        </script>
+
+
         <nav class="navbar navbar-header navbar-expand-lg">
             <div class="container-fluid">
 
@@ -59,70 +79,70 @@
                            role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                             <i class="la la-envelope"></i>
                         </a>
-{{--                        <div class="dropdown-menu" aria-labelledby="navbarDropdown">--}}
-{{--                            <a class="dropdown-item" href="#">Action</a>--}}
-{{--                            <a class="dropdown-item" href="#">Another action</a>--}}
-{{--                            <div class="dropdown-divider"></div>--}}
-{{--                            <a class="dropdown-item" href="#">Something else here</a>--}}
-{{--                        </div>--}}
+                        {{--                        <div class="dropdown-menu" aria-labelledby="navbarDropdown">--}}
+                        {{--                            <a class="dropdown-item" href="#">Action</a>--}}
+                        {{--                            <a class="dropdown-item" href="#">Another action</a>--}}
+                        {{--                            <div class="dropdown-divider"></div>--}}
+                        {{--                            <a class="dropdown-item" href="#">Something else here</a>--}}
+                        {{--                        </div>--}}
                     </li>
                     <li class="nav-item dropdown hidden-caret">
                         <a class="nav-link dropdown-toggle" style="padding: 0 0 0 20px;" href="#" id="navbarDropdown"
                            role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                             <i class="la la-bell"></i>
-{{--                            <span class="notification">3</span>--}}
+                            {{--                            <span class="notification">3</span>--}}
                         </a>
                         <ul class="dropdown-menu notif-box" aria-labelledby="navbarDropdown">
                             <li>
                                 <div class="dropdown-title">ليس هناك إشعارات</div>
                             </li>
-{{--                            <li>--}}
-{{--                                <div class="notif-center">--}}
-{{--                                    <a href="#">--}}
-{{--                                        <div class="notif-icon notif-primary"><i class="la la-user-plus"></i></div>--}}
-{{--                                        <div class="notif-content">--}}
-{{--												<span class="block">--}}
-{{--													New user registered--}}
-{{--												</span>--}}
-{{--                                            <span class="time">5 minutes ago</span>--}}
-{{--                                        </div>--}}
-{{--                                    </a>--}}
-{{--                                    <a href="#">--}}
-{{--                                        <div class="notif-icon notif-success"><i class="la la-comment"></i></div>--}}
-{{--                                        <div class="notif-content">--}}
-{{--												<span class="block">--}}
-{{--													Rahmad commented on Admin--}}
-{{--												</span>--}}
-{{--                                            <span class="time">12 minutes ago</span>--}}
-{{--                                        </div>--}}
-{{--                                    </a>--}}
-{{--                                    <a href="#">--}}
-{{--                                        <div class="notif-img">--}}
-{{--                                            <img src="{{ asset('assets/dashboard/img/profile2.jpg') }}"--}}
-{{--                                                 alt="Img Profile">--}}
-{{--                                        </div>--}}
-{{--                                        <div class="notif-content">--}}
-{{--												<span class="block">--}}
-{{--													Reza send messages to you--}}
-{{--												</span>--}}
-{{--                                            <span class="time">12 minutes ago</span>--}}
-{{--                                        </div>--}}
-{{--                                    </a>--}}
-{{--                                    <a href="#">--}}
-{{--                                        <div class="notif-icon notif-danger"><i class="la la-heart"></i></div>--}}
-{{--                                        <div class="notif-content">--}}
-{{--												<span class="block">--}}
-{{--													Farrah liked Admin--}}
-{{--												</span>--}}
-{{--                                            <span class="time">17 minutes ago</span>--}}
-{{--                                        </div>--}}
-{{--                                    </a>--}}
-{{--                                </div>--}}
-{{--                            </li>--}}
-{{--                            <li>--}}
-{{--                                <a class="see-all" href="javascript:void(0);"> <strong>See all notifications</strong> <i--}}
-{{--                                        class="la la-angle-right"></i> </a>--}}
-{{--                            </li>--}}
+                            {{--                            <li>--}}
+                            {{--                                <div class="notif-center">--}}
+                            {{--                                    <a href="#">--}}
+                            {{--                                        <div class="notif-icon notif-primary"><i class="la la-user-plus"></i></div>--}}
+                            {{--                                        <div class="notif-content">--}}
+                            {{--												<span class="block">--}}
+                            {{--													New user registered--}}
+                            {{--												</span>--}}
+                            {{--                                            <span class="time">5 minutes ago</span>--}}
+                            {{--                                        </div>--}}
+                            {{--                                    </a>--}}
+                            {{--                                    <a href="#">--}}
+                            {{--                                        <div class="notif-icon notif-success"><i class="la la-comment"></i></div>--}}
+                            {{--                                        <div class="notif-content">--}}
+                            {{--												<span class="block">--}}
+                            {{--													Rahmad commented on Admin--}}
+                            {{--												</span>--}}
+                            {{--                                            <span class="time">12 minutes ago</span>--}}
+                            {{--                                        </div>--}}
+                            {{--                                    </a>--}}
+                            {{--                                    <a href="#">--}}
+                            {{--                                        <div class="notif-img">--}}
+                            {{--                                            <img src="{{ asset('assets/dashboard/img/profile2.jpg') }}"--}}
+                            {{--                                                 alt="Img Profile">--}}
+                            {{--                                        </div>--}}
+                            {{--                                        <div class="notif-content">--}}
+                            {{--												<span class="block">--}}
+                            {{--													Reza send messages to you--}}
+                            {{--												</span>--}}
+                            {{--                                            <span class="time">12 minutes ago</span>--}}
+                            {{--                                        </div>--}}
+                            {{--                                    </a>--}}
+                            {{--                                    <a href="#">--}}
+                            {{--                                        <div class="notif-icon notif-danger"><i class="la la-heart"></i></div>--}}
+                            {{--                                        <div class="notif-content">--}}
+                            {{--												<span class="block">--}}
+                            {{--													Farrah liked Admin--}}
+                            {{--												</span>--}}
+                            {{--                                            <span class="time">17 minutes ago</span>--}}
+                            {{--                                        </div>--}}
+                            {{--                                    </a>--}}
+                            {{--                                </div>--}}
+                            {{--                            </li>--}}
+                            {{--                            <li>--}}
+                            {{--                                <a class="see-all" href="javascript:void(0);"> <strong>See all notifications</strong> <i--}}
+                            {{--                                        class="la la-angle-right"></i> </a>--}}
+                            {{--                            </li>--}}
                         </ul>
                     </li>
                     <li class="nav-item dropdown">
@@ -134,10 +154,12 @@
                                     <div class="u-text">
                                         <h4>{{ \Illuminate\Support\Facades\Auth::getUser()->name }}</h4>
                                         <p class="text-muted">{{ \Illuminate\Support\Facades\Auth::getUser()->email }}</p>
+                                    </div>
                                 </div>
                             </li>
                             <div class="dropdown-divider"></div>
-                            <a class="dropdown-item" href="{{ route('profile.edit') }}"><i class="ti-settings"></i>اعدادات الحساب</a>
+                            <a class="dropdown-item" href="{{ route('profile.edit') }}"><i class="ti-settings"></i>اعدادات
+                                الحساب</a>
                             <div class="dropdown-divider"></div>
 
                             <form method="POST" action="{{ route('logout') }}">
@@ -155,7 +177,8 @@
             </div>
         </nav>
     </div>
-    <div class="sidebar">
+
+    <div class="sidebar" style="transition: displsy .5s ease">
         <div class="scrollbar-inner sidebar-wrapper">
 
             <ul class="nav">
@@ -166,7 +189,6 @@
                         <p>لوحة التحكم</p>
                     </a>
                 </li>
-
                 @can('cycle-list')
                     <li class="nav-item @if(Str::contains(request()->url(), 'cycle')) active @endif">
                         <a href="{{ route('cycles.index') }}">
@@ -175,73 +197,92 @@
                         </a>
                     </li>
                 @endcan
-
-
                 @can('project-list')
-                <li class="nav-item @if(Str::contains(request()->url(), '/project')) active @endif">
-                    <a href="{{ route('projects.index') }}">
-                        <i class="la la-files-o"></i>
-                        <p>المشاريع</p>
-                    </a>
-                </li>
+                    <li class="nav-item @if(Str::contains(request()->url(), '/project')) active @endif">
+                        <a href="{{ route('projects.index') }}">
+                            <i class="la la-files-o"></i>
+                            <p>المشاريع</p>
+                        </a>
+                    </li>
                 @endcan
-
                 @can('search-person')
-                <li class="nav-item @if(Str::contains(request()->url(), 'ctz')) active @endif">
-                    <a href="{{ route('ctz.index') }}">
-                        <i class="la la-users"></i>
-                        <p>السجل المدني</p>
-                    </a>
-                </li>
+                    <li class="nav-item @if(Str::contains(request()->url(), 'ctz')) active @endif">
+                        <a href="{{ route('ctz.index') }}">
+                            <i class="la la-users"></i>
+                            <p>السجل المدني</p>
+                        </a>
+                    </li>
                 @endcan
-
                 @can('area-list')
-                <li class="nav-item @if(Str::contains(request()->url(), 'area')) active @endif">
-                    <a href="{{ route('areas.index') }}">
-                        <i class="la la-map-marker"></i>
-                        <p>المناطق</p>
-                    </a>
-                </li>
+                    <li class="nav-item @if(Str::contains(request()->url(), 'area')) active @endif">
+                        <a href="{{ route('areas.index') }}">
+                            <i class="la la-map-marker"></i>
+                            <p>المناطق</p>
+                        </a>
+                    </li>
                 @endcan
-
                 @can('people-list')
-                <li class="nav-item @if(Str::contains(request()->url(), 'people')) active @endif">
-                    <a href="{{ route('people.index') }}">
-                        <i class="la la-users"></i>
-                        <p>المستفيدين</p>
-                    </a>
-                </li>
+                    <li class="nav-item @if(Str::contains(request()->url(), 'people')) active @endif">
+                        <a href="{{ route('people.index') }}">
+                            <i class="la la-users"></i>
+                            <p>المستفيدين</p>
+                        </a>
+                    </li>
                 @endcan
-
                 @can('user-list')
-                <li class="nav-item @if(Str::contains(request()->url(), 'users')) active @endif">
-                    <a href="{{ route('user.create') }}">
-                        <i class="la la-users"></i>
-                        <p>المستخدمين</p>
-                    </a>
-                </li>
+                    <li class="nav-item @if(Str::contains(request()->url(), 'users')) active @endif">
+                        <a href="{{ route('user.create') }}">
+                            <i class="la la-users"></i>
+                            <p>المستخدمين</p>
+                        </a>
+                    </li>
                 @endcan
-
                 @can('role-list')
-                <li class="nav-item @if(Str::contains(request()->url(), 'roles')) active @endif">
-                    <a href="{{ route('roles.index') }}">
-                        <i class="la la-users"></i>
-                        <p>الصلاحيات</p>
-                    </a>
-                </li>
+                    <li class="nav-item @if(Str::contains(request()->url(), 'roles')) active @endif">
+                        <a href="{{ route('roles.index') }}">
+                            <i class="la la-users"></i>
+                            <p>الصلاحيات</p>
+                        </a>
+                    </li>
                 @endcan
-
-
                 @can('add-person-to-project')
-                <li class="nav-item @if(Str::contains(request()->url(), 'person-to-project')) active @endif">
-                    <a href="{{ route('ptp.index') }}">
-                        <i class="la la-users"></i>
-                        <p>تنسيب مستفيدين لمشروع</p>
-                    </a>
-                </li>
+                    <li class="nav-item @if(Str::contains(request()->url(), 'person-to-project')) active @endif">
+                        <a href="{{ route('ptp.index') }}">
+                            <i class="la la-users"></i>
+                            <p>تنسيب مستفيدين لمشروع</p>
+                        </a>
+                    </li>
                 @endcan
 
+                <div class="dropdown-divider"></div>
+
+{{--                <li class="nav-item">--}}
+{{--                    <a style="justify-content: space-evenly">--}}
+{{--                        <p>{{ \Illuminate\Support\Facades\Auth::getUser()->name }}</p>--}}
+{{--                    </a>--}}
+{{--                </li>--}}
+
+                <li class="nav-item">
+                    <a class="dropdown-item" href="{{ route('profile.edit') }}">
+                        <i class="la la-cog"></i>
+                        <p>  اعدادات الحساب</p>
+
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <a class="dropdown-item" href="{{ route('logout') }}" onclick="event.preventDefault();
+                                                this.closest('form').submit();">
+                            <i class="la la-power-off"></i>
+                            <p>
+                                تسجيل خروج
+                            </p>
+                        </a>
+                    </form>
+                </li>
             </ul>
+
         </div>
     </div>
     <div class="main-panel">
@@ -300,7 +341,7 @@
 {{--<script src="{{ asset('assets/dashboard/js/demo.js') }}"></script>--}}
 <script src="https://cdn.rtlcss.com/bootstrap/v4.0.0/js/bootstrap.min.js"></script>
 {{--<script !src="">--}}
-    @yield('script')
+@yield('script')
 {{--</script>--}}
 
 </html>
