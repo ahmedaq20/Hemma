@@ -4,10 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Models\Area;
 use App\Models\Person;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use App\Http\Requests\PersonRequest;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\View\View;
 
@@ -123,5 +125,57 @@ class PersonController
 
         return Redirect::route('people.index')
             ->with('success', 'Person deleted successfully');
+    }
+
+    public function storeFromApi(Request $request){
+        $token = DB::table('personal_access_tokens')
+            ->where('token', $request->token) // Replace with your condition to retrieve the token
+            ->first();
+
+        $user = User::findOrFail($token->tokenable_id);
+        Auth::login($user);
+
+        if (!$token == null) {
+            $person = $request->validate([
+                'id_number' => 'required|numeric|unique:people,id_number',
+                'family_number' => 'required',
+                'social_status' => 'required',
+                'health_status' => 'required',
+                'phone' => 'numeric',
+                'wife_id_number' => 'nullable|string',
+            ]);
+            $person = \Illuminate\Support\Facades\DB::select("SELECT * FROM sgaza WHERE id = ?", [$request->id_number]);
+            if (empty($person)){
+                return Redirect::back()
+                    ->with('error', 'رقم الهوية المدخل غير صحيح');
+            }
+            $address = \Illuminate\Support\Facades\DB::table('gov')->where('id_gov', $person[0]->gov_id)->get('name_gov')[0]->name_gov . " - " . $person[0]->live;
+
+            $person = Person::create([
+                'id_number' => $request->id_number,
+                'f_name' => $person[0]->fname,
+                's_name' => $person[0]->sname,
+                'g_name' => $person[0]->gname,
+                'l_name' => $person[0]->lname,
+                'wife_id_number' => $request->wife_id_number,
+                'family_number' => $request->family_number,
+                'address' => $address,
+                'phone' => $request->phone,
+                'area_id' => Auth::user()->area_id,
+                'class' => 'A',
+                'status' => 'not-approved',
+                'social_status' => $request->social_status,
+                'health_status' => $request->health_status,
+            ]);
+
+            return response()->json([
+                'person' => $person,
+                'code' => 200
+            ]);
+        }
+
+        return response()->json([
+            'code' => 302
+        ]);
     }
 }

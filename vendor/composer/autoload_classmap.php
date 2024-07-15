@@ -7,7 +7,8 @@ $baseDir = dirname($vendorDir);
 
 return array(
     'App\\Exports\\PersonToProjectsExport' => $baseDir . '/app/Exports/PersonToProjectsExport.php',
-    'App\\Http\\Controllers\\API\\PersonController' => $baseDir . '/app/Http/Controllers/API/PersonController.php',
+    'App\\Http\\Controllers\\API\\AuthController' => $baseDir . '/app/Http/Controllers/API/AuthController.php',
+    'App\\Http\\Controllers\\API\\BaseController' => $baseDir . '/app/Http/Controllers/API/BaseController.php',
     'App\\Http\\Controllers\\AreaController' => $baseDir . '/app/Http/Controllers/AreaController.php',
     'App\\Http\\Controllers\\CycleController' => $baseDir . '/app/Http/Controllers/CycleController.php',
     'App\\Http\\Controllers\\PersonController' => $baseDir . '/app/Http/Controllers/PersonController.php',

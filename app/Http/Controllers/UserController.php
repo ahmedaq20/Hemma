@@ -5,32 +5,35 @@ namespace App\Http\Controllers;
 use App\Models\Area;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
 use Spatie\Permission\Models\Role;
 
 class UserController
 {
-    public function create(){
+    public function create()
+    {
         $users = User::all();
-        $roles = Role::pluck('name','name')->all();
+        $roles = Role::pluck('name', 'name')->all();
         $areas = Area::all();
         return view('user.index', compact('users', 'areas', 'roles'));
     }
 
-    public function store(Request $request) {
+    public function store(Request $request)
+    {
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'username'  => ['required', 'max:15', 'string', 'unique:'.User::class],
+            'username' => ['required', 'max:15', 'string', 'unique:' . User::class],
             'password' => ['required'],
-            'area_id'  => 'required|exists:areas,id',
-            'phone'  => 'required|numeric',
+            'area_id' => 'required|exists:areas,id',
+            'phone' => 'required|numeric',
         ]);
         $request->merge([
             'email' => $request->username . '@almawasi-ass.com',
         ]);
 
-//        dd($request->all());
         $user = User::create([
             'name' => $request->name,
             'username' => $request->username,
@@ -40,6 +43,35 @@ class UserController
             'password' => Hash::make($request->password),
         ]);
 
+        $user->createToken('auth_token')->plainTextToken;
+
         return redirect()->route('user.create')->with('success', 'تمت إضافة المستخدم ' . $request->name . ' بنجاح');
+    }
+
+    public function getToken(Request $request)
+    {
+        $username = $request->username;
+        $user = User::where('username', $username)
+            ->first();
+
+        if (!$user == null && Hash::check($request->password, $user->password)) {
+            Auth::login($user);
+
+            $token = DB::table('personal_access_tokens')
+                ->where('tokenable_id', $user->id) // Replace with your condition to retrieve the token
+                ->value('token');
+
+            if (Auth::check()) {
+                return response()->json([
+                    'user' => $user,
+                    'token' => $token,
+                ]);
+            } else {
+                return response()->json([
+                    'error' => 'User authentication failed after login attempt.',
+                    'code' => 401
+                ]);
+            }
+        }
     }
 }

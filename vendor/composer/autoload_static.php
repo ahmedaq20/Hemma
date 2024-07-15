@@ -574,7 +574,8 @@ class ComposerStaticInita04341811e04bc05ef181c44d0dd29cf
 
     public static $classMap = array (
         'App\\Exports\\PersonToProjectsExport' => __DIR__ . '/../..' . '/app/Exports/PersonToProjectsExport.php',
-        'App\\Http\\Controllers\\API\\PersonController' => __DIR__ . '/../..' . '/app/Http/Controllers/API/PersonController.php',
+        'App\\Http\\Controllers\\API\\AuthController' => __DIR__ . '/../..' . '/app/Http/Controllers/API/AuthController.php',
+        'App\\Http\\Controllers\\API\\BaseController' => __DIR__ . '/../..' . '/app/Http/Controllers/API/BaseController.php',
         'App\\Http\\Controllers\\AreaController' => __DIR__ . '/../..' . '/app/Http/Controllers/AreaController.php',
         'App\\Http\\Controllers\\CycleController' => __DIR__ . '/../..' . '/app/Http/Controllers/CycleController.php',
         'App\\Http\\Controllers\\PersonController' => __DIR__ . '/../..' . '/app/Http/Controllers/PersonController.php',
