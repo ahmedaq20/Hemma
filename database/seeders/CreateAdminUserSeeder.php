@@ -23,7 +23,7 @@ class CreateAdminUserSeeder extends Seeder
             'password' => bcrypt('sohaib@alaqad')
         ]);
 
-        $role = Role::create(['name' => 'Admin']);
+        $role = Role::create(['name' => 'مدير النظام']);
 
         $permissions = Permission::pluck('id','id')->all();
 
