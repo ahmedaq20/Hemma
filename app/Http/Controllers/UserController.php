@@ -72,6 +72,11 @@ class UserController
                     'code' => 401
                 ]);
             }
+
         }
+        return response()->json([
+            'error' => '',
+            'code' => 401
+        ]);
     }
 }
