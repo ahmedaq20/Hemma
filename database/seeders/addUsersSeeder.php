@@ -107,6 +107,7 @@ class addUsersSeeder extends Seeder
             ]);
 
             $user->assignRole([2]);
+            $user->createToken('auth_token')->plainTextToken;
         }
 
 
