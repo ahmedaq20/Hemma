@@ -12,7 +12,7 @@
                         <div style="display: flex; justify-content: space-between; align-items: center;">
 
                             <span id="card_title">
-                                تنسيب مستفيدين لمشروع في منطقة {{ Auth::user()->area->name }}
+                                تنسيب مستفيدين لمشروع في منطقة {{ Auth::user()->area ? Auth::user()->area->name : " الجميع" }}
                             </span>
                         </div>
                     </div>
