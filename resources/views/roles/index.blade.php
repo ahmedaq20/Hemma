@@ -85,7 +85,7 @@
 </div>
 @endsession
 
-<table class="table table-bordered">
+<table  class="table table-bordered">
     <tr>
         <th width="100px">No</th>
         <th>Name</th>

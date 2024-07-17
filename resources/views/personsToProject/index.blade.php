@@ -75,7 +75,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <table class="table table-striped mt-4">
+                            <table id="data-table" class="table table-striped mt-4">
                             <thead>
                             <tr>
                                 <th scope="col">#</th>

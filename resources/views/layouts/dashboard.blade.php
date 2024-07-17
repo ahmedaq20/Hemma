@@ -13,6 +13,8 @@
     <link rel="stylesheet" href="{{ asset('assets/dashboard/css/demo.css') }}">
     <link rel="icon" type="image/png" href="{{ asset('assets/front/img/favicon.ico') }}"/>
 
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.0.8/css/dataTables.dataTables.min.css">
+
 
     <style>
         body {
@@ -28,6 +30,9 @@
             bottom: 0;
             width: 100%;
             text-align: center;
+        }
+        .dataTables_wrapper .dataTable thead th {
+            text-align: right !important;
         }
         @yield('style')
     </style>
@@ -256,16 +261,16 @@
 
                 <div class="dropdown-divider"></div>
 
-{{--                <li class="nav-item">--}}
-{{--                    <a style="justify-content: space-evenly">--}}
-{{--                        <p>{{ \Illuminate\Support\Facades\Auth::getUser()->name }}</p>--}}
-{{--                    </a>--}}
-{{--                </li>--}}
+                {{--                <li class="nav-item">--}}
+                {{--                    <a style="justify-content: space-evenly">--}}
+                {{--                        <p>{{ \Illuminate\Support\Facades\Auth::getUser()->name }}</p>--}}
+                {{--                    </a>--}}
+                {{--                </li>--}}
 
                 <li class="nav-item">
                     <a class="dropdown-item" href="{{ route('profile.edit') }}">
                         <i class="la la-cog"></i>
-                        <p>  اعدادات الحساب</p>
+                        <p> اعدادات الحساب</p>
 
                     </a>
                 </li>
@@ -292,14 +297,14 @@
                 @yield('content')
             </div>
         </div>
-        <footer class="footer">
-            <div class="container-fluid">
-                <div class="copyright ml-auto">
-                    2024, made with <i class="la la-heart heart text-danger"></i> by <a
-                        href="https://www.facebook.com/sohaibaqad">sohaib alaqad</a>
-                </div>
-            </div>
-        </footer>
+        {{--        <footer class="footer">--}}
+        {{--            <div class="container-fluid">--}}
+        {{--                <div class="copyright ml-auto">--}}
+        {{--                    2024, made with <i class="la la-heart heart text-danger"></i> by <a--}}
+        {{--                        href="https://www.facebook.com/sohaibaqad">sohaib alaqad</a>--}}
+        {{--                </div>--}}
+        {{--            </div>--}}
+        {{--        </footer>--}}
     </div>
 </div>
 </div>
@@ -340,8 +345,31 @@
 <script src="{{ asset('assets/dashboard/js/ready.min.js') }}"></script>
 {{--<script src="{{ asset('assets/dashboard/js/demo.js') }}"></script>--}}
 <script src="https://cdn.rtlcss.com/bootstrap/v4.0.0/js/bootstrap.min.js"></script>
-{{--<script !src="">--}}
-@yield('script')
-{{--</script>--}}
+
+<script src="https://cdn.datatables.net/2.0.8/js/dataTables.min.js"></script>
+
+<script !src="">
+    @yield('script')
+
+    var halfScreenHeight = window.innerHeight / 2;
+
+    let table = new DataTable('#data-table', {
+        rtl: true,
+        scrollY: halfScreenHeight + "px",
+        scroller: true,
+        "language": {
+            "emptyTable": "لا توجد بيانات متاحة في الجدول",
+            "info": "إظهار _START_ إلى _END_ من أصل _TOTAL_ مدخل",
+            "infoEmpty": "إظهار 0 إلى 0 من أصل 0 مدخل",
+            "infoFiltered": "(مفلترة من أصل _MAX_ مدخل)",
+            "lengthMenu": "عرض _MENU_ مدخل لكل صفحة",
+            "loadingRecords": "جارٍ التحميل...",
+            "processing": "جارٍ المعالجة...",
+            "search": " بحث : ",
+            "zeroRecords": "لم يتم العثور على سجلات مطابقة",
+        },
+        "dom": '<"float-left"f><"float-right"l>t<"float-right"p><"float-left"i>',
+    });
+</script>
 
 </html>

@@ -12,7 +12,7 @@
 
 
     <div class="container mt-5 mb-5">
-        <table class="table table-striped mt-4">
+        <table id="data-table" class="table table-striped mt-4">
             <thead>
             <tr>
                 <th scope="col">#</th>
