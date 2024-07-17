@@ -95,7 +95,7 @@
                         </div>
                     </div>
                 </div>
-                {!! $people->withQueryString()->links() !!}
+{{--                {!! $people->withQueryString()->links() !!}--}}
             </div>
         </div>
     </div>

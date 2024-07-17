@@ -21,13 +21,13 @@ class PersonController
     public function index(Request $request): View
     {
         if (Auth::user()->hasRole('مدير النظام')){
-            $people = Person::paginate();
+            $people = Person::all();
         }else{
-            $people = Person::where('area_id', Auth::user()->area_id)->paginate();
+            $people = Person::where('area_id', Auth::user()->area_id)->get();
         }
 
         return view('person.index', compact('people'))
-            ->with('i', ($request->input('page', 1) - 1) * $people->perPage());
+            ->with('i');
     }
 
     /**

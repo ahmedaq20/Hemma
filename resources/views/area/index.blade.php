@@ -62,7 +62,7 @@
                         </div>
                     </div>
                 </div>
-                {!! $areas->withQueryString()->links() !!}
+{{--                {!! $areas->withQueryString()->links() !!}--}}
             </div>
         </div>
     </div>

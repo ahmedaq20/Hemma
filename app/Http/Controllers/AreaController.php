@@ -16,10 +16,10 @@ class AreaController
      */
     public function index(Request $request): View
     {
-        $areas = Area::paginate();
+        $areas = Area::all();
+        $i = 0;
 
-        return view('area.index', compact('areas'))
-            ->with('i', ($request->input('page', 1) - 1) * $areas->perPage());
+        return view('area.index', compact('areas', 'i'));
     }
 
     /**
