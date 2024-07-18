@@ -11,6 +11,7 @@ use App\Http\Requests\PersonRequest;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Redirect;
+use Illuminate\Support\Facades\Session;
 use Illuminate\View\View;
 
 class PersonController
@@ -46,6 +47,7 @@ class PersonController
      */
     public function store(Request $request): RedirectResponse
     {
+
         $person = $request->validate([
             'id_number' => 'required|numeric|unique:people,id_number',
             'family_number' => 'required',
@@ -56,11 +58,26 @@ class PersonController
             'wife_id_number' => 'nullable|string',
         ]);
 
+        if ($request->social_status == 'married' && $request->wife_id_number == null){
+            Session::flash('reload_js', true);
+            return Redirect::back()
+                ->with('error', 'ادخل رقم هوية الزوجة');
+        }
 
         $person = \Illuminate\Support\Facades\DB::select("SELECT * FROM sgaza WHERE id = ?", [$request->id_number]);
         if (empty($person)){
+            Session::flash('reload_js', true);
             return Redirect::back()
                 ->with('error', 'رقم الهوية المدخل غير صحيح');
+        }
+
+        if ($request->wife_id_number != null){
+            $wife = \Illuminate\Support\Facades\DB::select("SELECT * FROM sgaza WHERE id = ?", [$request->wife_id_number]);
+            if (empty($wife)){
+                Session::flash('reload_js', true);
+                return Redirect::back()
+                    ->with('error', 'رقم هوية الزوجة المدخل غير صحيح');
+            }
         }
 
         $address = \Illuminate\Support\Facades\DB::table('gov')->where('id_gov', $person[0]->gov_id)->get('name_gov')[0]->name_gov . " - " . $person[0]->live;
@@ -80,6 +97,7 @@ class PersonController
 			'status' => 'not-approved',
             'social_status' => $request->social_status,
             'health_status' => $request->health_status,
+            'created_by' => Auth::user()->id,
         ]);
 
 
@@ -144,11 +162,28 @@ class PersonController
                 'phone' => 'numeric',
                 'wife_id_number' => 'nullable|string',
             ]);
+            if ($request->social_status == 'married' && $request->wife_id_number == null){
+                Session::flash('reload_js', true);
+                return Redirect::back()
+                    ->with('error', 'ادخل رقم هوية الزوجة');
+            }
+
             $person = \Illuminate\Support\Facades\DB::select("SELECT * FROM sgaza WHERE id = ?", [$request->id_number]);
             if (empty($person)){
                 return Redirect::back()
                     ->with('error', 'رقم الهوية المدخل غير صحيح');
             }
+
+
+            if ($request->wife_id_number != null){
+                $wife = \Illuminate\Support\Facades\DB::select("SELECT * FROM sgaza WHERE id = ?", [$request->wife_id_number]);
+                if (empty($wife)){
+                    Session::flash('reload_js', true);
+                    return Redirect::back()
+                        ->with('error', 'رقم هوية الزوجة المدخل غير صحيح');
+                }
+            }
+
             $address = \Illuminate\Support\Facades\DB::table('gov')->where('id_gov', $person[0]->gov_id)->get('name_gov')[0]->name_gov . " - " . $person[0]->live;
 
             $person = Person::create([
@@ -166,6 +201,7 @@ class PersonController
                 'status' => 'not-approved',
                 'social_status' => $request->social_status,
                 'health_status' => $request->health_status,
+                'created_by' => Auth::user()->id,
             ]);
 
             return response()->json([

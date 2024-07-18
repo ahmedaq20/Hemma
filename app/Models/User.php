@@ -24,7 +24,8 @@ class User extends Authenticatable
         'password',
         'username',
         'phone',
-        'area_id'
+        'area_id',
+        'created_by'
     ];
 
     /**

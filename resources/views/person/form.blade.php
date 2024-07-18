@@ -70,7 +70,7 @@
         <div class="form-group mb-2 mb20">
             <label for="health_status" class="form-label">الحالة الصحية</label>
             <select name="health_status" class="form-control @error('health_status') is-invalid @enderror" id="health_status">
-                <option value="0">الحالة الإجتماعية</option>
+                <option value="0">الحالة الصحية</option>
                 <option value="good">جيدة</option>
                 <option value="open_heart">قلب مفتوح </option>
                 <option value="kidney">فشل كلوي</option>

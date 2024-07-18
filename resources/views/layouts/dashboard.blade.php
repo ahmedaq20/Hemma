@@ -349,6 +349,13 @@
 <script src="https://cdn.datatables.net/2.0.8/js/dataTables.min.js"></script>
 
 <script !src="">
+
+    if ("{{ Session::has('reload_js') && Session::get('reload_js') || $errors->any()}}") {
+        setTimeout(function() {
+            window.location.reload();
+        },  3000 );
+    }
+
     @yield('script')
 
     var halfScreenHeight = window.innerHeight / 2;
