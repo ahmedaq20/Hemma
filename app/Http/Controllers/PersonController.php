@@ -82,6 +82,7 @@ class PersonController
 
         $address = \Illuminate\Support\Facades\DB::table('gov')->where('id_gov', $person[0]->gov_id)->get('name_gov')[0]->name_gov . " - " . $person[0]->live;
 
+
         $person = Person::create([
             'id_number' => $request->id_number,
 			'f_name' => $person[0]->fname,
@@ -143,6 +144,16 @@ class PersonController
 
         return Redirect::route('people.index')
             ->with('success', 'Person deleted successfully');
+    }
+
+    public function changeStatus($id)
+    {
+
+        $person = Person::findOrFail($id);
+        $person->status = 'approved';
+        $person->save();
+
+        return response()->json(['success' => 'Status updated successfully']);
     }
 
     public function storeFromApi(Request $request){

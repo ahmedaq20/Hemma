@@ -37,7 +37,7 @@ class Person extends Model
      *
      * @var array<int, string>
      */
-    protected $fillable = ['id_number', 'f_name', 's_name', 'g_name', 'l_name', 'wife_id_number', 'family_number', 'address', 'phone', 'area_id', 'class','social_status','health_status', 'status'];
+    protected $fillable = ['id_number', 'f_name', 's_name', 'g_name', 'l_name', 'wife_id_number', 'family_number', 'address', 'phone', 'area_id', 'class','social_status','health_status', 'status', 'created_by'];
 
 
     /**

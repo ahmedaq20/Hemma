@@ -16,11 +16,12 @@
                                 الأشخاص
                             </span>
 
-                             <div class="float-right">
-                                <a href="{{ route('people.create') }}" class="btn btn-primary btn-sm float-right"  data-placement="left">
-                                  إضافة جديد
+                            <div class="float-right">
+                                <a href="{{ route('people.create') }}" class="btn btn-primary btn-sm float-right"
+                                   data-placement="left">
+                                    إضافة جديد
                                 </a>
-                              </div>
+                            </div>
                         </div>
                     </div>
 
@@ -28,77 +29,114 @@
                         <div class="table-responsive">
                             <table id="data-table" class="table table-striped table-hover">
                                 <thead class="thead">
-                                    <tr>
-                                        <th>#</th>
+                                <tr>
+                                    <th>#</th>
 
-									<th >رقم الهوية</th>
-									<th >الأسم </th>
-									<th >الحالة الإجتماعية </th>
-									<th >رقم هوية الزوجة</th>
-									<th >عدد أفراد الأسرة</th>
-									<th >العنوان</th>
-									<th >رقم الجوال</th>
+                                    <th>رقم الهوية</th>
+                                    <th>الأسم</th>
+                                    <th>الحالة الإجتماعية</th>
+                                    <th>رقم هوية الزوجة</th>
+                                    <th>عدد أفراد الأسرة</th>
+                                    <th>العنوان</th>
+                                    <th>رقم الجوال</th>
 
 
-									<th >الحالة</th>
+                                    <th>الحالة</th>
 
-                                        <th></th>
-                                    </tr>
+                                    <th></th>
+                                </tr>
                                 </thead>
                                 <tbody>
-                                    @foreach ($people as $person)
-                                        <tr>
-                                            <td>{{ ++$i }}</td>
+                                @foreach ($people as $person)
+                                    <tr>
+                                        <td>{{ ++$i }}</td>
 
-										<td >{{ $person->id_number }}</td>
-										<td >{{ $person->f_name }} {{ $person->s_name }} {{ $person->g_name }} {{ $person->l_name }}</td>
+                                        <td>{{ $person->id_number }}</td>
+                                        <td>{{ $person->f_name }} {{ $person->s_name }} {{ $person->g_name }} {{ $person->l_name }}</td>
 
-                                            @if($person->social_status == "married")
-                                                <td >متزوج</td>
-                                            @elseif($person->social_status == "unmarried")
-                                                <td >أعزب</td>
-                                            @elseif($person->social_status == "divorced")
-                                                <td >مطلق</td>
-                                            @elseif($person->social_status == "widow")
-                                                <td >أرمل</td>
-                                            @else
-                                                <td ></td>
-                                            @endif
+                                        @if($person->social_status == "married")
+                                            <td>متزوج</td>
+                                        @elseif($person->social_status == "unmarried")
+                                            <td>أعزب</td>
+                                        @elseif($person->social_status == "divorced")
+                                            <td>مطلق</td>
+                                        @elseif($person->social_status == "widow")
+                                            <td>أرمل</td>
+                                        @else
+                                            <td></td>
+                                        @endif
 
-										<td >{{ $person->wife_id_number }}</td>
-										<td >{{ $person->family_number }}</td>
-										<td >{{ $person->address }}</td>
-										<td >{{ $person->phone }}</td>
+                                        <td>{{ $person->wife_id_number }}</td>
+                                        <td>{{ $person->family_number }}</td>
+                                        <td>{{ $person->address }}</td>
+                                        <td>{{ $person->phone }}</td>
 
 
-										<td >
+                                        <td>
                                             @if($person->status == "approved")
-                                                <span class="badge badge-success">مقبول</span>
+                                                <span class="badge badge-success"
+                                                      id="status-badge-{{ $person->id }}">مقبول</span>
                                             @else
-                                                <span class="badge badge-warning">قيد التدقيق</span>
+                                                <span class="badge badge-warning"
+                                                      data-toggle="modal"
+                                                      data-target="#editingModal"
+                                                      data-user-id="{{ $person->id }}"
+                                                      id="status-badge-{{ $person->id }}"
+                                                >قيد التدقيق</span>
                                             @endif
                                         </td>
 
-                                            <td>
-                                                <form action="{{ route('people.destroy', $person->id) }}" method="POST">
-                                                    <a class="btn btn-sm btn-primary " href="{{ route('people.show', $person->id) }}"><i class="fa fa-fw fa-eye"></i></a>
-                                                    <a class="btn btn-sm btn-success" href="{{ route('people.edit', $person->id) }}"><i class="fa fa-fw fa-edit"></i></a>
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="submit" class="btn btn-danger btn-sm" onclick="event.preventDefault(); confirm('Are you sure to delete?') ? this.closest('form').submit() : false;"><i class="fa fa-fw fa-trash"></i></button>
-                                                </form>
-                                            </td>
-                                        </tr>
-                                    @endforeach
+                                        <td>
+                                            <form action="{{ route('people.destroy', $person->id) }}" method="POST">
+                                                <a class="btn btn-sm btn-primary "
+                                                   href="{{ route('people.show', $person->id) }}"><i
+                                                        class="fa fa-fw fa-eye"></i></a>
+                                                <a class="btn btn-sm btn-success"
+                                                   href="{{ route('people.edit', $person->id) }}"><i
+                                                        class="fa fa-fw fa-edit"></i></a>
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="btn btn-danger btn-sm"
+                                                        onclick="event.preventDefault(); confirm('Are you sure to delete?') ? this.closest('form').submit() : false;">
+                                                    <i class="fa fa-fw fa-trash"></i></button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                @endforeach
                                 </tbody>
                             </table>
                         </div>
                     </div>
                 </div>
-{{--                {!! $people->withQueryString()->links() !!}--}}
+                {{--                {!! $people->withQueryString()->links() !!}--}}
             </div>
         </div>
     </div>
+
+
+
+    <!-- Modal -->
+    <div class="modal fade" id="editingModal" tabindex="-1" role="dialog" aria-labelledby="editingModalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editingModalLabel">تدقيق بيانات مستفيد</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    أنت على وشك قبول بيانات هذا المستفيد <br> هل أنت متأكد من صحة بياناته ؟
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">إلغاء</button>
+                    <button type="submit" class="btn btn-primary" id="acceptBtn"> قبول</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
 @endsection
 
 @if($message = Session::get('success'))
@@ -117,3 +155,45 @@
         });
     @endsection
 @endif
+
+@section('script')
+{{--    <script>--}}
+
+
+        $(document).ready(function () {
+            // Event listener for when modal is shown
+            $('#editingModal').on('show.bs.modal', function (event) {
+                var button = $(event.relatedTarget); // Button that triggered the modal
+                var userId = button.data('user-id'); // Extract user ID from data attribute
+
+                // Update modal content dynamically based on user ID
+                var modal = $(this);
+                modal.find('.modal-body').html('أنت على وشك قبول بيانات هذا المستفيد <br> هل أنت متأكد من صحة بياناته ؟');
+
+                // Event listener for accept button inside modal
+                $('#acceptBtn').click(function () {
+
+                    $.ajax({
+                        url: '/users/' + userId + '/status',
+                        type: 'PUT',
+                        data: {
+                            _token: '{{ csrf_token() }}',
+                        },
+                        success: function (response) {
+                            // Update the status badge
+                            var badge = $('#status-badge-' + userId);
+                            badge.removeClass('badge-warning').addClass('badge-success');
+                            badge.text('مقبول');
+                            $('#editingModal').modal('hide');
+                        },
+                        error: function (xhr, status, error) {
+                            alert('Error updating status');
+                        }
+                    });
+                });
+            });
+        });
+
+{{--    </script>--}}
+
+@endsection
