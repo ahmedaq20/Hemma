@@ -182,6 +182,9 @@
                         success: function (response) {
                             // Update the status badge
                             var badge = $('#status-badge-' + userId);
+                            badge.removeAttr('data-target');
+                            badge.removeAttr('data-toggle');
+                            badge.removeAttr('data-user-id');
                             badge.removeClass('badge-warning').addClass('badge-success');
                             badge.text('مقبول');
                             $('#editingModal').modal('hide');

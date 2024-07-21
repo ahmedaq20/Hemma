@@ -1,7 +1,44 @@
 @extends('layouts.front')
 
 @section('title', 'الرئسية')
+
+@section('style')
+
+@endsection
 @section('content')
+
+    <!-- Donation Modal -->
+    <div class="modal fade" id="donationModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content" style="border-radius: 20px">
+                <div class="modal-body">
+                    <div class="row">
+
+                        <!-- Image Column (Visible on small screens) -->
+                        <div class="col-12 d-block d-md-none mb-3">
+                            <img src="https://vid.alarabiya.net/images/2023/12/29/bd4d4584-d728-4766-a3ca-bd56cc528d4b/bd4d4584-d728-4766-a3ca-bd56cc528d4b_16x9_1200x676.jpg" class="img-fluid" alt="Responsive image" style="width: 100%; border-radius: 20px;">
+                        </div>
+
+                        <div class="col-md-6 d-flex flex-column justify-content-center">
+                            <div style="margin: auto;width: 90%;height: 90%;display: flex;flex-direction: column;align-items: flex-start;justify-content: space-between;">
+                                <h3 class="modal-title" id="exampleModalLabel">تبرع لأطفال غزة</h3>
+                                <p>ساهم في دعم مشاريع الأيتام وتوفير حياة كريمة لهم تبعث في نفوسهم الطمأنينة والاستقرار في مختلف مناطق غزة</p>
+                                <p>إغاثة غزة، شعور لا بد أنه راود ضمير كل إنسان حي، فما يحدث في  قطاع غزة لا يمكن وصفه، وما يبث إلى العالم هو كارثة حقيقية لا يتخيلها عقل، فكيف هو الأمر في الواقع؟ وكيف يستطيع أهل غزة الصمود والنجاة؟!</p>
+                                <a class="side-donate-btn" href="#" style="background-color: #ff151a">
+                                    تبرع
+                                    <i class="icofont-heart-alt"></i>
+                                </a>
+                            </div>
+
+                        </div>
+                        <div class="col-md-6 d-none d-md-block">
+                            <img style="max-width: 120%;height: 100%; border-radius: 20px" src="https://vid.alarabiya.net/images/2023/12/29/bd4d4584-d728-4766-a3ca-bd56cc528d4b/bd4d4584-d728-4766-a3ca-bd56cc528d4b_16x9_1200x676.jpg" class="img-fluid" alt="Responsive image">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <div class="banner-area-two three">
         <div class="banner-slider owl-theme owl-carousel">
@@ -66,9 +103,6 @@
         </div>
     </div>
 
-
-
-
     <div class="about-area pt-100 pb-70" id="about-us">
         <div class="container">
             <div class="row align-items-center">
@@ -88,10 +122,12 @@
               جمعية اهالي المواصي الخيرية  هي مؤسسة أهلية  خيرية غير حكومية تأسست عام 1996 م في محافظة خانيونس ونطاقها قطاع غزة
             </span>
                         <p>
-                            تم ترخيصها من قبل وزارة الداخلية الفلسطينية  تحت ترخيص  رقم 1995، وحصلت على ترخيص وزارة الشؤون الأجتماعية  عام 2002 م  تحت ترخيص رقم  (275 )
+                            تم ترخيصها من قبل وزارة الداخلية الفلسطينية تحت ترخيص رقم 1995، وحصلت على ترخيص وزارة الشؤون
+                            الأجتماعية عام 2002 م تحت ترخيص رقم (275 )
                         </p>
                         <p>
-                            مقرها في محافظة خانيونس – المواصي وتعمل الجمعية في  المجال الإغاثي والزراعي والصحي والتعليمي والاجتماعي والثقافي والرياضي .
+                            مقرها في محافظة خانيونس – المواصي وتعمل الجمعية في المجال الإغاثي والزراعي والصحي والتعليمي
+                            والاجتماعي والثقافي والرياضي .
 
                         </p>
                         <div class="about-btn-area">
@@ -102,11 +138,6 @@
             </div>
         </div>
     </div>
-
-
-
-
-
 
     <section class="gallery-area two pt-100 pb-70" id="partner">
         <div class="container-fluid">
@@ -279,7 +310,6 @@
         </div>
     </section>
 
-
     <section class="blog-area three pt-100 pb-70" id="news">
         <div class="container">
             <div class="section-title">
@@ -370,4 +400,13 @@
         </div>
     </section>
 
+@endsection
+
+@section('js')
+    <script>
+
+        $(document).ready(function () {
+            $('#donationModal').modal('show');
+        });
+    </script>
 @endsection

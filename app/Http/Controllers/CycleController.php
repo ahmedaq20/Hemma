@@ -38,7 +38,8 @@ class CycleController
             'description' => $request->description,
         ]);
 
-        return redirect()->route('cycles.index');
+        return redirect()->route('cycles.index')
+            ->with('success', 'تم إضافة الدورة بنجاح');
 
     }
 
@@ -63,7 +64,18 @@ class CycleController
      */
     public function update(Request $request, Cycle $cycle)
     {
-        //
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'description' => 'nullable|string',
+        ]);
+
+        $cycle->update([
+            'name' => $request->name,
+            'description' => $request->description,
+        ]);
+
+        return redirect()->route('cycles.index')
+            ->with('success', 'تم تعديل الدورة بنجاح');
     }
 
     /**
@@ -71,6 +83,8 @@ class CycleController
      */
     public function destroy(Cycle $cycle)
     {
-        //
+        $cycle->delete();
+        return redirect()->route('cycles.index')
+            ->with('success', 'تم حذف الدورة بنجاح');
     }
 }

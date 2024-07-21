@@ -50,7 +50,8 @@ class ProjectController
             'beneficiaries_number' => $request->beneficiaries_number,
         ]);
 
-        return redirect()->route('projects.index');
+        return redirect()->route('projects.index')
+            ->with('success', 'تم إضافة المشروع بنجاح.');
     }
 
     /**
@@ -60,7 +61,11 @@ class ProjectController
     {
         $project = Project::findOrFail($project->id);
 
-        $persons = $project->persons()->where('area_id', Auth::user()->area_id)->get();
+        if (Auth::user()->hasRole('مدير النظام')){
+            $persons = $project->persons()->get();
+        }else{
+            $persons = $project->persons()->where('area_id', Auth::user()->area_id)->get();
+        }
 
         return view('project.show', compact('project', 'persons'));
     }
@@ -78,7 +83,21 @@ class ProjectController
      */
     public function update(Request $request, Project $project)
     {
-        //
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'cycle_id' => 'required|exists:cycles,id',
+            'beneficiaries_number' => 'required|numeric',
+        ]);
+
+        $project->update([
+            'name' => $request->name,
+            'description' => $request->description,
+            'cycle_id' => $request->cycle_id,
+            'beneficiaries_number' => $request->beneficiaries_number,
+        ]);
+
+        return redirect()->route('projects.index')
+            ->with('success', 'تم تعديل المشروع بنجاح.');
     }
 
     /**
@@ -86,7 +105,8 @@ class ProjectController
      */
     public function destroy(Project $project)
     {
-        //
+        $project->delete();
+        return redirect()->route('projects.index')->with('success', 'تم حذف المشروع بنجاح');
     }
 
     public function export($id)
@@ -104,7 +124,7 @@ class ProjectController
         }
         $export = new PersonToProjectsExport($personsArray);
         $fileName = 'مشروع ' . $project->name . ' لمنطقة ' . Auth::user()->area->name . ' ' .Carbon::now()->format('d-m-Y');
-        
+
         return Excel::download($export, $fileName . '.xlsx');
     }
 }

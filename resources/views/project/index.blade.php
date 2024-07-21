@@ -36,16 +36,75 @@
                             <i class="la la-eye"></i>
                         </a>
 
-                        <a href="#" class="btn btn-warning mr-4">
-                            <i class="la la-edit"></i>
-                        </a>
+                        <button class="btn btn-warning"
+                                data-toggle="modal"
+                                data-target="#editProjectModal{{ $project->id }}">
+                            <i class="la la-edit"></i></button>
 
 
-                        <a href="#" class="btn btn-danger">
-                            <i class="la la-trash" ></i>
-                        </a>
+                        <form action="{{ route('projects.destroy', $project) }}" method="POST" style="display:inline;">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn btn-danger"><i class="la la-trash" ></i></button>
+                        </form>
                     </td>
                 </tr>
+
+                <!-- Edit Project Modal -->
+                <div class="modal fade" id="editProjectModal{{ $project->id }}" tabindex="-1" role="dialog" aria-labelledby="editProjectModalLabel{{ $project->id }}" aria-hidden="true">
+                    <div class="modal-dialog" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="editProjectModalLabel{{ $project->id }}">Edit Project</h5>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <form method="post" action="{{ route('projects.update', $project) }}">
+                                @csrf
+                                @method('PUT')
+                                <div class="modal-body">
+                                    <div class="form-group">
+                                        <label for="name">Project Name<span class="text-danger">*</span></label>
+                                        <input type="text" name="name" required class="form-control" value="{{ $project->name }}">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="description">Description</label>
+                                        <textarea name="description" class="form-control" rows="5">{{ $project->description }}</textarea>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="cycle_id">Cycle <span class="text-danger">*</span></label>
+                                        <select class="form-control" name="cycle_id">
+                                            @foreach($cycles as $cycle)
+                                                <option value="{{ $cycle->id }}" @if($cycle->id == $project->cycle_id) selected @endif>{{ $cycle->name }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="beneficiaries_number">Beneficiaries Number<span class="text-danger">*</span></label>
+                                        <input type="number" name="beneficiaries_number" required class="form-control" value="{{ $project->beneficiaries_number }}">
+                                    </div>
+
+{{--                                    @foreach($areas as $area)--}}
+{{--                                        <div class="form-group">--}}
+{{--                                            <label for="{{ $area->id }}-beneficiaries_number">Beneficiaries in {{ $area->name }}<span class="text-danger">*</span></label>--}}
+{{--                                            <input type="number" name="{{ $area->id }}-beneficiaries_number" required class="form-control" value="{{ old($area->id . '-beneficiaries_number', $project->where('area_id', $area->id)->first()->pivot->number ?? '') }}">--}}
+{{--                                        </div>--}}
+{{--                                    @endforeach--}}
+
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
+                                    <button type="submit" class="btn btn-primary">Save</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
             @endforeach
             </tbody>
         </table>
@@ -88,12 +147,12 @@
                             <input type="number" name="beneficiaries_number" required class="form-control form-control" id="beneficiaries-number" placeholder="عدد المستفيدين">
                         </div>
 
-                        @foreach($areas as $area)
-                            <div class="form-group">
-                                <label for="{{ $area->id }}-beneficiaries-number">عدد المستفيدين في منطقة {{ $area->name }}<span class="text-danger">*</span></label>
-                                <input type="number" name="{{ $area->id }}-beneficiaries_number" required class="form-control form-control" id="{{ $area->id }}-beneficiaries-number" placeholder="عدد المستفيدين في منطقة {{ $area->name }}">
-                            </div>
-                        @endforeach
+{{--                        @foreach($areas as $area)--}}
+{{--                            <div class="form-group">--}}
+{{--                                <label for="{{ $area->id }}-beneficiaries-number">عدد المستفيدين في منطقة {{ $area->name }}<span class="text-danger">*</span></label>--}}
+{{--                                <input type="number" name="{{ $area->id }}-beneficiaries_number" required class="form-control form-control" id="{{ $area->id }}-beneficiaries-number" placeholder="عدد المستفيدين في منطقة {{ $area->name }}">--}}
+{{--                            </div>--}}
+{{--                        @endforeach--}}
 
                     </div>
                     <div class="modal-footer">
@@ -105,4 +164,25 @@
         </div>
     </div>
 
+
+
+
 @endsection
+
+
+@if($message = Session::get('success'))
+    @section('script')
+        $.notify({
+        icon: 'la la-bell',
+        title: 'تمت العملية بنجاح',
+        message: '{{ $message }}',
+        },{
+        type: 'success',
+        placement: {
+        from: "bottom",
+        align: "left"
+        },
+        time: 1000,
+        });
+    @endsection
+@endif

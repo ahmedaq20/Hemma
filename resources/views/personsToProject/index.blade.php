@@ -75,7 +75,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <table id="data-table" class="table table-striped mt-4">
+                            <table class="table table-striped mt-4">
                             <thead>
                             <tr>
                                 <th scope="col">#</th>
@@ -118,7 +118,7 @@
 
 @if ($errors->any())
     @section('script')
-        <script>
+{{--        <script>--}}
             @foreach ($errors->all() as $error)
             $.notify({
                 icon: 'la la-bell',
@@ -133,12 +133,12 @@
                 time: 1000,
             });
             @endforeach
-        </script>
+{{--        </script>--}}
     @endsection
 @endif
 @if($message = Session::get('success'))
     @section('script')
-        <script>
+{{--        <script>--}}
 
 
             $.notify({
@@ -153,12 +153,12 @@
                 },
                 time: 1000,
             });
-        </script>
+{{--        </script>--}}
     @endsection
 @endif
 
 @section('script')
-    <script>
+{{--    <script>--}}
         $(document).ready(function() {
             $('#cycle-id').change(function() {
                 var cycleId = $(this).val();
@@ -221,5 +221,5 @@
 
 
 
-    </script>
+{{--    </script>--}}
 @endsection

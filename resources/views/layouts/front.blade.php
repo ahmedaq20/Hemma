@@ -43,6 +43,7 @@
 
 
     <style>
+        @yield('style')
         /* Add CSS here */
         .slider-container {
             width: 100%;
@@ -352,5 +353,7 @@
 
 <script src="{{ asset('assets/front/js/custom.js') }}"></script>
 <script type="text/javascript"  src="http://s7.addthis.com/js/300/addthis_widget.js#pubid=ra-62519fc273574f03"></script>
+
+@yield('js')
 </body>
 </html>

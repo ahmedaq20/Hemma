@@ -13,7 +13,12 @@ class PersonsToProjectController
 {
     public function index(){
         $cycles = Cycle::all();
-        $persons = Person::where('area_id', Auth::user()->area_id)->get();
+
+        if (Auth::user()->hasRole('مدير النظام')){
+            $persons = Person::all();
+        }else{
+            $persons = Person::where('area_id', Auth::user()->area_id)->get();
+        }
         return view('personsToProject.index', compact('cycles', 'persons'));
     }
 
