@@ -10,11 +10,13 @@ Route::get('/', function () {
     return view('home');
 });
 
-Route::get('/dashboard', function () {
-    return view('dashboard.index');
-})->middleware(['auth', 'verified'])->name('dashboard');
+//Route::get('/dashboard', function () {
+//    return view('dashboard.index');
+//})->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
+
+    Route::get('dashboard', [\App\Http\Controllers\DashboardController::class, 'index'])->name('dashboard');
     Route::resource('cycles', \App\Http\Controllers\CycleController::class);
     Route::resource('projects', \App\Http\Controllers\ProjectController::class);
     Route::resource('areas', \App\Http\Controllers\AreaController::class);
@@ -77,3 +79,7 @@ Route::middleware('auth')->group(function () {
 
 require __DIR__.'/auth.php';
 
+Route::get('rr', function (){
+    $role = \Spatie\Permission\Models\Role::findByName('مدير النظام');
+    $role->givePermissionTo('data-check');
+});

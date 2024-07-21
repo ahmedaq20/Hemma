@@ -77,12 +77,16 @@
                                                 <span class="badge badge-success"
                                                       id="status-badge-{{ $person->id }}">مقبول</span>
                                             @else
-                                                <span class="badge badge-warning"
-                                                      data-toggle="modal"
-                                                      data-target="#editingModal"
-                                                      data-user-id="{{ $person->id }}"
-                                                      id="status-badge-{{ $person->id }}"
-                                                >قيد التدقيق</span>
+                                                @can('data-check')
+                                                    <span class="badge badge-warning"
+                                                          data-toggle="modal"
+                                                          data-target="#editingModal"
+                                                          data-user-id="{{ $person->id }}"
+                                                          id="status-badge-{{ $person->id }}"
+                                                    >قيد التدقيق</span>
+                                                @else
+                                                    <span class="badge badge-warning">قيد التدقيق</span>
+                                                @endcan
                                             @endif
                                         </td>
 
@@ -115,27 +119,30 @@
 
 
 
-    <!-- Modal -->
-    <div class="modal fade" id="editingModal" tabindex="-1" role="dialog" aria-labelledby="editingModalLabel"
-         aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="editingModalLabel">تدقيق بيانات مستفيد</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    أنت على وشك قبول بيانات هذا المستفيد <br> هل أنت متأكد من صحة بياناته ؟
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">إلغاء</button>
-                    <button type="submit" class="btn btn-primary" id="acceptBtn"> قبول</button>
+    @can('data-check')
+        <!-- Modal check user-->
+        <div class="modal fade" id="editingModal" tabindex="-1" role="dialog" aria-labelledby="editingModalLabel"
+             aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="editingModalLabel">تدقيق بيانات مستفيد</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        أنت على وشك قبول بيانات هذا المستفيد <br> هل أنت متأكد من صحة بياناته ؟
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">إلغاء</button>
+                        <button type="submit" class="btn btn-primary" id="acceptBtn"> قبول</button>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
+    @endcan
+
 
 @endsection
 

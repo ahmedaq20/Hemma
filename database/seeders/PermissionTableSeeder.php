@@ -40,6 +40,7 @@ class PermissionTableSeeder extends Seeder
             'user-delete',
             'search-person',
             'add-person-to-project',
+            'data-check', // check persons data and change person status
         ];
 
         foreach ($permissions as $permission) {
