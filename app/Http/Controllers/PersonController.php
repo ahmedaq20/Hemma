@@ -130,12 +130,37 @@ class PersonController
     /**
      * Update the specified resource in storage.
      */
-    public function update(PersonRequest $request, Person $person): RedirectResponse
+    public function update(Request $request, Person $person): RedirectResponse
     {
-        $person->update($request->validated());
+
+        $personNew = $request->validate([
+            'family_number' => 'required',
+            'social_status' => 'required',
+            'health_status' => 'required',
+            'phone' => 'numeric',
+            'area_id' => 'required|exists:areas,id',
+            'wife_id_number' => 'nullable|string',
+        ]);
+
+        if ($request->social_status == 'married' && $request->wife_id_number == null){
+            Session::flash('reload_js', true);
+            return Redirect::back()
+                ->with('error', 'ادخل رقم هوية الزوجة');
+        }
+
+        if ($request->wife_id_number != null){
+            $wife = \Illuminate\Support\Facades\DB::select("SELECT * FROM sgaza WHERE id = ?", [$request->wife_id_number]);
+            if (empty($wife)){
+                Session::flash('reload_js', true);
+                return Redirect::back()
+                    ->with('error', 'رقم هوية الزوجة المدخل غير صحيح');
+            }
+        }
+
+        $person->update($personNew);
 
         return Redirect::route('people.index')
-            ->with('success', 'Person updated successfully');
+            ->with('success', 'تم تحديث المستفيد بنجاح');
     }
 
     public function destroy($id): RedirectResponse
@@ -143,7 +168,7 @@ class PersonController
         Person::find($id)->delete();
 
         return Redirect::route('people.index')
-            ->with('success', 'Person deleted successfully');
+            ->with('success', 'تم حذف المستفيد بنجاح');
     }
 
     public function changeStatus($id)

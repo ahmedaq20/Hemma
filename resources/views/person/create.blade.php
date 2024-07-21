@@ -32,58 +32,58 @@
 
 @endsection
 
-@if($errors->any())
-    @section('script')
-            @foreach ($errors->all() as $error)
-                $.notify({
-                    icon: 'la la-exclamation',
-                    title: 'خطأ',
-                    message: '{{$error}}',
-                }, {
-                    type: 'warning',
-                    placement: {
-                        from: "bottom",
-                        align: "left"
-                    },
-                    time: 1000,
-                });
-            @endforeach
-    @endsection
-@endif
+{{--@if($errors->any())--}}
+{{--    @section('script')--}}
+{{--            @foreach ($errors->all() as $error)--}}
+{{--                $.notify({--}}
+{{--                    icon: 'la la-exclamation',--}}
+{{--                    title: 'خطأ',--}}
+{{--                    message: '{{$error}}',--}}
+{{--                }, {--}}
+{{--                    type: 'warning',--}}
+{{--                    placement: {--}}
+{{--                        from: "bottom",--}}
+{{--                        align: "left"--}}
+{{--                    },--}}
+{{--                    time: 1000,--}}
+{{--                });--}}
+{{--            @endforeach--}}
+{{--    @endsection--}}
+{{--@endif--}}
 
-@if (session('error'))
-    @section('script')
-            $.notify({
-                icon: 'la la-exclamation',
-                title: 'خطأ',
-                message: '{{session('error')}}',
-            }, {
-                type: 'danger',
-                placement: {
-                    from: "bottom",
-                    align: "left"
-                },
-                time: 1000,
-            });
-    @endsection
-@endif
+{{--@if (session('error'))--}}
+{{--    @section('script')--}}
+{{--            $.notify({--}}
+{{--                icon: 'la la-exclamation',--}}
+{{--                title: 'خطأ',--}}
+{{--                message: '{{session('error')}}',--}}
+{{--            }, {--}}
+{{--                type: 'danger',--}}
+{{--                placement: {--}}
+{{--                    from: "bottom",--}}
+{{--                    align: "left"--}}
+{{--                },--}}
+{{--                time: 1000,--}}
+{{--            });--}}
+{{--    @endsection--}}
+{{--@endif--}}
 
-@if (session('success'))
-    @section('script')
-            $.notify({
-                icon: 'la la-bell',
-                title: 'تمت الإضافة بنجاح',
-                message: '{{session('success')}}',
-            }, {
-                type: 'success',
-                placement: {
-                    from: "bottom",
-                    align: "left"
-                },
-                time: 1000,
-            });
-    @endsection
-@endif
+{{--@if (session('success'))--}}
+{{--    @section('script')--}}
+{{--            $.notify({--}}
+{{--                icon: 'la la-bell',--}}
+{{--                title: 'تمت الإضافة بنجاح',--}}
+{{--                message: '{{session('success')}}',--}}
+{{--            }, {--}}
+{{--                type: 'success',--}}
+{{--                placement: {--}}
+{{--                    from: "bottom",--}}
+{{--                    align: "left"--}}
+{{--                },--}}
+{{--                time: 1000,--}}
+{{--            });--}}
+{{--    @endsection--}}
+{{--@endif--}}
 
 @section('script')
         $(document).ready(function() {

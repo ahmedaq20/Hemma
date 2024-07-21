@@ -32,6 +32,7 @@
             width: 100%;
             text-align: center;
         }
+
         .dataTables_wrapper .dataTable thead th {
             text-align: right !important;
         }
@@ -351,10 +352,57 @@
 
 <script !src="">
 
+    @if($errors->any())
+    @foreach ($errors->all() as $error)
+    $.notify({
+        icon: 'la la-exclamation',
+        title: 'خطأ',
+        message: '{{$error}}',
+    }, {
+        type: 'warning',
+        placement: {
+            from: "bottom",
+            align: "left"
+        },
+        time: 1000,
+    });
+    @endforeach
+    @endif
+
+    @if (session('error'))
+    $.notify({
+        icon: 'la la-exclamation',
+        title: 'خطأ',
+        message: '{{session('error')}}',
+    }, {
+        type: 'danger',
+        placement: {
+            from: "bottom",
+            align: "left"
+        },
+        time: 1000,
+    });
+    @endif
+
+    @if (session('success'))
+    $.notify({
+        icon: 'la la-bell',
+        title: 'تمت الإضافة بنجاح',
+        message: '{{session('success')}}',
+    }, {
+        type: 'success',
+        placement: {
+            from: "bottom",
+            align: "left"
+        },
+        time: 1000,
+    });
+    @endif
+
     if ("{{ Session::has('reload_js') && Session::get('reload_js') || $errors->any()}}") {
-        setTimeout(function() {
+        setTimeout(function () {
             window.location.reload();
-        },  3000 );
+        }, 3000);
     }
 
     @yield('script')

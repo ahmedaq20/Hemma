@@ -139,22 +139,22 @@
 
 @endsection
 
-@if($message = Session::get('success'))
-    @section('script')
-        $.notify({
-        icon: 'la la-bell',
-        title: 'تمت العملية بنجاح',
-        message: '{{ $message }}',
-        },{
-        type: 'success',
-        placement: {
-        from: "bottom",
-        align: "left"
-        },
-        time: 1000,
-        });
-    @endsection
-@endif
+{{--@if($message = Session::get('success'))--}}
+{{--    @section('script')--}}
+{{--        $.notify({--}}
+{{--        icon: 'la la-bell',--}}
+{{--        title: 'تمت العملية بنجاح',--}}
+{{--        message: '{{ $message }}',--}}
+{{--        },{--}}
+{{--        type: 'success',--}}
+{{--        placement: {--}}
+{{--        from: "bottom",--}}
+{{--        align: "left"--}}
+{{--        },--}}
+{{--        time: 1000,--}}
+{{--        });--}}
+{{--    @endsection--}}
+{{--@endif--}}
 
 @section('script')
 {{--    <script>--}}
