@@ -236,7 +236,7 @@ class PersonController
                 return response()->json([
                     'errors' => $validator->errors(),
                     'code' => 422 // Unprocessable Entity
-                ], 422);
+                ]);
             }
 
             $idNumber = $request->input('id_number');
