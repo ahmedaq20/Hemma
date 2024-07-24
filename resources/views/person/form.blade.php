@@ -55,7 +55,7 @@
             {!! $errors->first('social_status', '<div class="invalid-feedback" roles="alert"><strong>:message</strong></div>') !!}
         </div>
 
-<div class="row form-group">
+<div class="row form-group" id="wifes">
         @livewire('search-person', [
             '_id' => 'marriedInput1',
             'id' => 'wife_id_number',

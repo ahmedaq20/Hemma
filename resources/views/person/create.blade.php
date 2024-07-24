@@ -197,11 +197,13 @@
             var marriedInputDiv2 = document.getElementById('marriedInput2');
             var marriedInputDiv3 = document.getElementById('marriedInput3');
             var marriedInputDiv4 = document.getElementById('marriedInput4');
+            var wifes = document.getElementById('wifes');
 
     marriedInputDiv1.style.display = 'none';
     marriedInputDiv2.style.display = 'none';
     marriedInputDiv3.style.display = 'none';
     marriedInputDiv4.style.display = 'none';
+    wifes.style.display = 'none';
 
             socialStatusSelect.addEventListener('change', function () {
                 var selectedValue = socialStatusSelect.value;
@@ -211,11 +213,13 @@
                     marriedInputDiv2.style.display = 'block';
                     marriedInputDiv3.style.display = 'block';
                     marriedInputDiv4.style.display = 'block';
+                    wifes.style.display = 'flex';
                 } else {
                     marriedInputDiv1.style.display = 'none';
                     marriedInputDiv2.style.display = 'none';
                     marriedInputDiv3.style.display = 'none';
                     marriedInputDiv4.style.display = 'none';
+                    wifes.style.display = 'none';
                     document.getElementById('wife_id_number').value = "";
                     document.getElementById('wife_id_number2').value = "";
                     document.getElementById('wife_id_number3').value = "";
