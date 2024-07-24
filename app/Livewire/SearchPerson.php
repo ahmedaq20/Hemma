@@ -2,6 +2,9 @@
 
 namespace App\Livewire;
 
+use Illuminate\Support\Facades\Redirect;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Session;
 use Livewire\Component;
 
 class SearchPerson extends Component
@@ -16,23 +19,37 @@ class SearchPerson extends Component
     public $id ;
     public $_id ;
     public $label ;
-
+    public $number ;
+    public $oldName ;
     protected $personName;
 
-    public function mount($id, $label, $_id = null)
+    public $isDisabled = false;
+
+    public function mount($id, $label, $number,$oldName = null, $_id = null, $id_number = null, $wife_id_number = null, $wife_id_number2 = null, $wife_id_number3 = null, $wife_id_number4 = null )
     {
         $this->_id = $_id;
         $this->id = $id;
         $this->label = $label;
+        $this->number = $number;
+        $this->oldName = $oldName;
+        $this->id_number = $id_number ?? $number;
+        $this->wife_id_number = $wife_id_number ?? $number;
+        $this->wife_id_number2 = $wife_id_number2 ?? $number;
+        $this->wife_id_number3 = $wife_id_number3 ?? $number;
+        $this->wife_id_number4 = $wife_id_number4 ?? $number;
+        $this->personName = $this->oldName;
+        $this->isDisabled = Route::currentRouteName() === 'people.edit' && $id == 'id_number';
+
     }
 
     public function searchPerson()
     {
+
         $searchValue = $this->id_number ?? $this->wife_id_number ?? $this->wife_id_number2 ?? $this->wife_id_number3 ?? $this->wife_id_number4;
 
         if (!$searchValue) {
             $this->personName = 'من فضلك ادخل رقم هوية';
-            return;
+            return ;
         }
         $person = \Illuminate\Support\Facades\DB::select("SELECT * FROM sgaza WHERE id = ?", [$searchValue]);
         if (!empty($person)) {

@@ -24,7 +24,9 @@
 
         @livewire('search-person', [
             'id' => 'id_number',
-            'label' => 'رقم هوية المستفيد'
+            'label' => 'رقم هوية المستفيد',
+            'number' => $person?->id_number ,
+            'oldName' => $person->f_name . " " . $person->s_name . " " . $person->g_name . " " . $person->l_name,
         ])
 
 
@@ -55,28 +57,32 @@
             {!! $errors->first('social_status', '<div class="invalid-feedback" roles="alert"><strong>:message</strong></div>') !!}
         </div>
 
-<div class="row form-group" id="wifes">
-        @livewire('search-person', [
-            '_id' => 'marriedInput1',
-            'id' => 'wife_id_number',
-            'label' => 'رقم هوية الزوجة الاولى / الزوج'
-        ])
-        @livewire('search-person', [
-            '_id' => 'marriedInput2',
-            'id' => 'wife_id_number2',
-            'label' => 'رقم هوية الزوجة الثانية'
-        ])
-                @livewire('search-person', [
-          '_id' => 'marriedInput3',
-          'id' => 'wife_id_number3',
-          'label' => 'رقم هوية الزوجة الثالثة'
-        ])
-                @livewire('search-person', [
-        '_id' => 'marriedInput4',
-        'id' => 'wife_id_number4',
-        'label' => 'رقم هوية الزوجة الرابعة'
-        ])
-</div>
+        <div class="row form-group" id="wifes">
+            @livewire('search-person', [
+                '_id' => 'marriedInput1',
+                'id' => 'wife_id_number',
+                'label' => 'رقم هوية الزوجة الاولى / الزوج',
+                'number' => $person?->wife_id_number ,
+            ])
+            @livewire('search-person', [
+                '_id' => 'marriedInput2',
+                'id' => 'wife_id_number2',
+                'label' => 'رقم هوية الزوجة الثانية',
+                'number' => $person?->wife_id_number2 ,
+            ])
+            @livewire('search-person', [
+      '_id' => 'marriedInput3',
+      'id' => 'wife_id_number3',
+      'label' => 'رقم هوية الزوجة الثالثة',
+      'number' => $person?->wife_id_number3 ,
+    ])
+            @livewire('search-person', [
+    '_id' => 'marriedInput4',
+    'id' => 'wife_id_number4',
+    'label' => 'رقم هوية الزوجة الرابعة',
+    'number' => $person?->wife_id_number4 ,
+    ])
+        </div>
 
         {{--        <div class="form-group mb-2 mb20" style="display: none;" id="marriedInput1">--}}
         {{--            <label for="wife_id_number" class="form-label"> رقم هوية الزوجة الاولى / الزوج</label>--}}

@@ -163,11 +163,16 @@ class PersonController
 
         $personNew = $request->validate([
             'family_number' => 'required',
+            'number_of_children_0_2' => 'required',
+            'number_of_children_2_6' => 'required',
             'social_status' => 'required',
             'health_status' => 'required',
             'phone' => 'numeric',
             'area_id' => 'required|exists:areas,id',
             'wife_id_number' => 'nullable|string',
+            'wife_id_number2' => 'nullable|string',
+            'wife_id_number3' => 'nullable|string',
+            'wife_id_number4' => 'nullable|string',
         ]);
 
         if ($request->social_status == 'married' && $request->wife_id_number == null){
@@ -258,9 +263,6 @@ class PersonController
                     'error' => 'رقم الهوية هذا مضاف كزوجة لمستفيد مسجل لدينا',
                     'code' => 400 // Unprocessable Entity
                 ]);
-//                Session::flash('reload_js', true);
-//                return Redirect::back()
-//                    ->with('error', 'رقم الهوية هذا مضاف كزوجة لمستفيد مسجل لدينا');
             }
 
 
@@ -269,9 +271,6 @@ class PersonController
                     'error' => 'ادخل رقم هوية الزوجة',
                     'code' => 400 // Unprocessable Entity
                 ]);
-//                Session::flash('reload_js', true);
-//                return Redirect::back()
-//                    ->with('error', 'ادخل رقم هوية الزوجة');
             }
 
             $person = \Illuminate\Support\Facades\DB::select("SELECT * FROM sgaza WHERE id = ?", [$request->id_number]);
@@ -280,8 +279,6 @@ class PersonController
                     'error' => 'رقم الهوية المدخل غير صحيح',
                     'code' => 400 // Unprocessable Entity
                 ]);
-//                return Redirect::back()
-//                    ->with('error', 'رقم الهوية المدخل غير صحيح');
             }
 
 
@@ -292,9 +289,6 @@ class PersonController
                         'error' => 'رقم هوية الزوجة المدخل غير صحيح',
                         'code' => 400 // Unprocessable Entity
                     ]);
-//                    Session::flash('reload_js', true);
-//                    return Redirect::back()
-//                        ->with('error', 'رقم هوية الزوجة المدخل غير صحيح');
                 }
             }
 
