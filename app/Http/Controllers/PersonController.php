@@ -220,7 +220,7 @@ class PersonController
                 'number_of_children_2_6' => 'required',
                 'social_status' => 'required',
                 'health_status' => 'required',
-                'phone' => 'numeric',
+                'phone' => 'numeric|unique:people,phone',
                 'area_id' => 'required|exists:areas,id',
                 'wife_id_number' => 'nullable|string',
                 'wife_id_number2' => 'nullable|string',
