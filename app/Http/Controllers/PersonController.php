@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\View\View;
 
 class PersonController
@@ -212,7 +213,7 @@ class PersonController
         Auth::login($user);
 
         if (!$token == null) {
-            $person = $request->validate([
+            $rules = [
                 'id_number' => 'required|numeric|unique:people,id_number',
                 'family_number' => 'required',
                 'number_of_children_0_2' => 'required',
@@ -225,7 +226,18 @@ class PersonController
                 'wife_id_number2' => 'nullable|string',
                 'wife_id_number3' => 'nullable|string',
                 'wife_id_number4' => 'nullable|string',
-            ]);
+            ];
+
+            // Create a Validator instance
+            $validator = Validator::make($request->all(), $rules);
+
+            // Check if validation fails
+            if ($validator->fails()) {
+                return response()->json([
+                    'errors' => $validator->errors(),
+                    'code' => 422 // Unprocessable Entity
+                ], 422);
+            }
 
             $idNumber = $request->input('id_number');
             $exists = Person::where(function($query) use ($idNumber) {
@@ -236,31 +248,48 @@ class PersonController
             })->exists();
 
             if ($exists) {
-                Session::flash('reload_js', true);
-                return Redirect::back()
-                    ->with('error', 'رقم الهوية هذا مضاف كزوجة لمستفيد مسجل لدينا');
+
+                return response()->json([
+                    'error' => 'رقم الهوية هذا مضاف كزوجة لمستفيد مسجل لدينا',
+                    'code' => 400 // Unprocessable Entity
+                ]);
+//                Session::flash('reload_js', true);
+//                return Redirect::back()
+//                    ->with('error', 'رقم الهوية هذا مضاف كزوجة لمستفيد مسجل لدينا');
             }
 
 
             if ($request->social_status == 'married' && $request->wife_id_number == null){
-                Session::flash('reload_js', true);
-                return Redirect::back()
-                    ->with('error', 'ادخل رقم هوية الزوجة');
+                return response()->json([
+                    'error' => 'ادخل رقم هوية الزوجة',
+                    'code' => 400 // Unprocessable Entity
+                ]);
+//                Session::flash('reload_js', true);
+//                return Redirect::back()
+//                    ->with('error', 'ادخل رقم هوية الزوجة');
             }
 
             $person = \Illuminate\Support\Facades\DB::select("SELECT * FROM sgaza WHERE id = ?", [$request->id_number]);
             if (empty($person)){
-                return Redirect::back()
-                    ->with('error', 'رقم الهوية المدخل غير صحيح');
+                return response()->json([
+                    'error' => 'رقم الهوية المدخل غير صحيح',
+                    'code' => 400 // Unprocessable Entity
+                ]);
+//                return Redirect::back()
+//                    ->with('error', 'رقم الهوية المدخل غير صحيح');
             }
 
 
             if ($request->wife_id_number != null){
                 $wife = \Illuminate\Support\Facades\DB::select("SELECT * FROM sgaza WHERE id = ?", [$request->wife_id_number]);
                 if (empty($wife)){
-                    Session::flash('reload_js', true);
-                    return Redirect::back()
-                        ->with('error', 'رقم هوية الزوجة المدخل غير صحيح');
+                    return response()->json([
+                        'error' => 'رقم هوية الزوجة المدخل غير صحيح',
+                        'code' => 400 // Unprocessable Entity
+                    ]);
+//                    Session::flash('reload_js', true);
+//                    return Redirect::back()
+//                        ->with('error', 'رقم هوية الزوجة المدخل غير صحيح');
                 }
             }
 

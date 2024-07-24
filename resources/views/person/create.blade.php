@@ -198,6 +198,11 @@
             var marriedInputDiv3 = document.getElementById('marriedInput3');
             var marriedInputDiv4 = document.getElementById('marriedInput4');
 
+    marriedInputDiv1.style.display = 'none';
+    marriedInputDiv2.style.display = 'none';
+    marriedInputDiv3.style.display = 'none';
+    marriedInputDiv4.style.display = 'none';
+
             socialStatusSelect.addEventListener('change', function () {
                 var selectedValue = socialStatusSelect.value;
 
