@@ -37,7 +37,7 @@
             text-align: right !important;
         }
 
-        .banner{
+        .banner {
             background-color: #9be8b8;
             width: 100%;
             z-index: 6;
@@ -46,7 +46,7 @@
             top: 0;
         }
 
-        .banner p{
+        .banner p {
             margin: 10px 0 10px 0;
             font-weight: bold;
         }
@@ -57,12 +57,16 @@
 
         @yield('style')
     </style>
+
+    @livewireStyles
 </head>
 <body>
 
 <div class="banner">
-    <p>  الموقع تحت الإنشاء في حال حدوث اي مشكلة يرجة التواصل عبر الواتساب
-        <a target="_blank" href="https://api.whatsapp.com/send?phone=970597746573&text=%D9%84%D8%AF%D9%8A%20%D9%85%D8%B4%D9%83%D9%84%D8%A9%20%D9%81%D9%8A%20%D9%84%D9%88%D8%AD%D8%A9%20%D8%A7%D9%84%D8%AA%D8%AD%D9%83%D9%85%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B5%D8%A9%20%D8%A8%D8%AC%D9%85%D8%B9%D9%8A%D8%A9%20%D8%A3%D9%87%D8%A7%D9%84%D9%8A%20%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B5%D9%8A%20%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%D9%8A%D8%A9">   أضغط هنا </a>
+    <p> الموقع تحت الإنشاء في حال حدوث اي مشكلة يرجة التواصل عبر الواتساب
+        <a target="_blank"
+           href="https://api.whatsapp.com/send?phone=970597746573&text=%D9%84%D8%AF%D9%8A%20%D9%85%D8%B4%D9%83%D9%84%D8%A9%20%D9%81%D9%8A%20%D9%84%D9%88%D8%AD%D8%A9%20%D8%A7%D9%84%D8%AA%D8%AD%D9%83%D9%85%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B5%D8%A9%20%D8%A8%D8%AC%D9%85%D8%B9%D9%8A%D8%A9%20%D8%A3%D9%87%D8%A7%D9%84%D9%8A%20%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B5%D9%8A%20%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%D9%8A%D8%A9">
+            أضغط هنا </a>
     </p>
 </div>
 
@@ -358,6 +362,8 @@
         </div>
     </div>
 </div>
+
+@livewireScripts
 </body>
 <script src="{{ asset('assets/dashboard/js/core/jquery.3.2.1.min.js') }}"></script>
 <script src="{{ asset('assets/dashboard/js/plugin/jquery-ui-1.12.1.custom/jquery-ui.min.js') }}"></script>

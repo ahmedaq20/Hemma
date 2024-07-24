@@ -51,12 +51,34 @@ class PersonController
         $person = $request->validate([
             'id_number' => 'required|numeric|unique:people,id_number',
             'family_number' => 'required',
+            'number_of_children_0_2' => 'required',
+            'number_of_children_2_6' => 'required',
             'social_status' => 'required',
             'health_status' => 'required',
             'phone' => 'numeric',
             'area_id' => 'required|exists:areas,id',
             'wife_id_number' => 'nullable|string',
+            'wife_id_number2' => 'nullable|string',
+            'wife_id_number3' => 'nullable|string',
+            'wife_id_number4' => 'nullable|string',
         ]);
+
+        $idNumber = $request->input('id_number');
+        $exists = Person::where(function($query) use ($idNumber) {
+            $query->where('wife_id_number', $idNumber)
+                ->orWhere('wife_id_number2', $idNumber)
+                ->orWhere('wife_id_number3', $idNumber)
+                ->orWhere('wife_id_number4', $idNumber);
+        })->exists();
+
+        if ($exists) {
+            Session::flash('reload_js', true);
+            return Redirect::back()
+                ->with('error', 'رقم الهوية هذا مضاف كزوجة لمستفيد مسجل لدينا');
+        }
+
+
+
 
         if ($request->social_status == 'married' && $request->wife_id_number == null){
             Session::flash('reload_js', true);
@@ -193,11 +215,33 @@ class PersonController
             $person = $request->validate([
                 'id_number' => 'required|numeric|unique:people,id_number',
                 'family_number' => 'required',
+                'number_of_children_0_2' => 'required',
+                'number_of_children_2_6' => 'required',
                 'social_status' => 'required',
                 'health_status' => 'required',
                 'phone' => 'numeric',
+                'area_id' => 'required|exists:areas,id',
                 'wife_id_number' => 'nullable|string',
+                'wife_id_number2' => 'nullable|string',
+                'wife_id_number3' => 'nullable|string',
+                'wife_id_number4' => 'nullable|string',
             ]);
+
+            $idNumber = $request->input('id_number');
+            $exists = Person::where(function($query) use ($idNumber) {
+                $query->where('wife_id_number', $idNumber)
+                    ->orWhere('wife_id_number2', $idNumber)
+                    ->orWhere('wife_id_number3', $idNumber)
+                    ->orWhere('wife_id_number4', $idNumber);
+            })->exists();
+
+            if ($exists) {
+                Session::flash('reload_js', true);
+                return Redirect::back()
+                    ->with('error', 'رقم الهوية هذا مضاف كزوجة لمستفيد مسجل لدينا');
+            }
+
+
             if ($request->social_status == 'married' && $request->wife_id_number == null){
                 Session::flash('reload_js', true);
                 return Redirect::back()

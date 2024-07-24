@@ -29,7 +29,6 @@
         <span class="sr-only">Loading...</span>
     </div>
 
-
 @endsection
 
 {{--@if($errors->any())--}}
@@ -86,74 +85,139 @@
 {{--@endif--}}
 
 @section('script')
-        $(document).ready(function() {
-            $('#submitButton').click(function() {
-                let id_number = $('#id_number').val();
-                $.ajax({
-                    url: "{{ route('ctz.result.json') }}",
-                    type: "POST",
-                    data: {
-                        id_number: id_number,
-                        _token: '{{ csrf_token() }}'
-                    },
-                    success: function(response) {
+    {{--        $(document).ready(function() {--}}
+    {{--            $('#submitButton').click(function() {--}}
+    {{--                let id_number = $('#id_number').val();--}}
+    {{--                $.ajax({--}}
+    {{--                    url: "{{ route('ctz.result.json') }}",--}}
+    {{--                    type: "POST",--}}
+    {{--                    data: {--}}
+    {{--                        id_number: id_number,--}}
+    {{--                        _token: '{{ csrf_token() }}'--}}
+    {{--                    },--}}
+    {{--                    success: function(response) {--}}
 
-                        if (response.length > 0) {
-                            let person = response[0];
-                            let displayText = `
-                                <p>الأسم: ${person.fname} ${person.sname} ${person.gname} ${person.lname}</p>
-                            `;
-                            $('#resultContainer').html(displayText);
-                        } else {
-                            $('#resultContainer').html("لا يوجد بيانات");
-                        }
-                    },
-                    error: function(xhr, status, error) {
-                        console.error(xhr.responseText);
-                    }
-                });
-            });
-            $('#submitButton1').click(function() {
-                let id_number = $('#wife_id_number').val();
-                $.ajax({
-                    url: "{{ route('ctz.result.json') }}",
-                    type: "POST",
-                    data: {
-                        id_number: id_number,
-                        _token: '{{ csrf_token() }}'
-                    },
-                    success: function(response) {
+    {{--                        if (response.length > 0) {--}}
+    {{--                            let person = response[0];--}}
+    {{--                            let displayText = `--}}
+    {{--                                <p>الأسم: ${person.fname} ${person.sname} ${person.gname} ${person.lname}</p>--}}
+    {{--                            `;--}}
+    {{--                            $('#resultContainer').html(displayText);--}}
+    {{--                        } else {--}}
+    {{--                            $('#resultContainer').html("لا يوجد بيانات");--}}
+    {{--                        }--}}
+    {{--                    },--}}
+    {{--                    error: function(xhr, status, error) {--}}
+    {{--                        console.error(xhr.responseText);--}}
+    {{--                    }--}}
+    {{--                });--}}
+    {{--            });--}}
+    {{--            $('#submitButton1').click(function() {--}}
+    {{--                let id_number = $('#wife_id_number').val();--}}
+    {{--                $.ajax({--}}
+    {{--                    url: "{{ route('ctz.result.json') }}",--}}
+    {{--                    type: "POST",--}}
+    {{--                    data: {--}}
+    {{--                        id_number: id_number,--}}
+    {{--                        _token: '{{ csrf_token() }}'--}}
+    {{--                    },--}}
+    {{--                    success: function(response) {--}}
 
-                        if (response.length > 0) {
-                            let person = response[0];
-                            let displayText = `
-                                <p>الأسم: ${person.fname} ${person.sname} ${person.gname} ${person.lname}</p>
-                            `;
-                            $('#resultContainer1').html(displayText);
-                        } else {
-                            $('#resultContainer1').html("لا يوجد بيانات");
-                        }
-                    },
-                    error: function(xhr, status, error) {
-                        console.error(xhr.responseText);
-                    }
-                });
-            });
-        });
+    {{--                        if (response.length > 0) {--}}
+    {{--                            let person = response[0];--}}
+    {{--                            let displayText = `--}}
+    {{--                                <p>الأسم: ${person.fname} ${person.sname} ${person.gname} ${person.lname}</p>--}}
+    {{--                            `;--}}
+    {{--                            $('#resultContainer1').html(displayText);--}}
+    {{--                        } else {--}}
+    {{--                            $('#resultContainer1').html("لا يوجد بيانات");--}}
+    {{--                        }--}}
+    {{--                    },--}}
+    {{--                    error: function(xhr, status, error) {--}}
+    {{--                        console.error(xhr.responseText);--}}
+    {{--                    }--}}
+    {{--                });--}}
+    {{--            });--}}
+    {{--        });--}}
 
-        document.addEventListener('DOMContentLoaded', function() {
+{{--    <script>--}}
+
+
+{{--        $(document).ready(function () {--}}
+{{--            function handleButtonClick(button, inputField, resultContainer) {--}}
+{{--                let id_number = $(inputField).val();--}}
+{{--                $.ajax({--}}
+{{--                    url: "{{ route('ctz.result.json') }}",--}}
+{{--                    type: "POST",--}}
+{{--                    data: {--}}
+{{--                        id_number: id_number,--}}
+{{--                        _token: '{{ csrf_token() }}'--}}
+{{--                    },--}}
+{{--                    success: function (response) {--}}
+{{--                        if (response.length > 0) {--}}
+{{--                            let person = response[0];--}}
+{{--                            let displayText = `<p>الأسم: ${person.fname} ${person.sname} ${person.gname} ${person.lname}</p>`;--}}
+{{--                            $(resultContainer).html(displayText);--}}
+{{--                        } else {--}}
+{{--                            $(resultContainer).html("لا يوجد بيانات");--}}
+{{--                        }--}}
+{{--                    },--}}
+{{--                    error: function (xhr, status, error) {--}}
+{{--                        console.error(xhr.responseText);--}}
+{{--                    }--}}
+{{--                });--}}
+{{--            }--}}
+
+{{--            $('.submitButton').click(function () {--}}
+{{--                let buttonId = $(this).attr('id');--}}
+{{--                switch (buttonId) {--}}
+{{--                    case 'submitButton':--}}
+{{--                            handleButtonClick(this, '#id_number', '#resultContainer');--}}
+{{--                        break;--}}
+{{--                    case 'submitButton1':--}}
+{{--                        handleButtonClick(this, '#wife_id_number', '#resultContainer2');--}}
+{{--                        break;--}}
+{{--                    case 'submitButton2':--}}
+{{--                        handleButtonClick(this, '#wife_id_number2', '#resultContainer3');--}}
+{{--                        break;--}}
+{{--                    case 'submitButton3':--}}
+{{--                        handleButtonClick(this, '#wife_id_number3', '#resultContainer4');--}}
+{{--                        break;--}}
+{{--                    case 'submitButton4':--}}
+{{--                        handleButtonClick(this, '#wife_id_number4', '#resultContainer5');--}}
+{{--                        break;--}}
+{{--                }--}}
+{{--            });--}}
+{{--        });--}}
+
+
+        document.addEventListener('DOMContentLoaded', function () {
             var socialStatusSelect = document.getElementById('social_status');
-            var marriedInputDiv = document.getElementById('marriedInput');
+            var marriedInputDiv1 = document.getElementById('marriedInput1');
+            var marriedInputDiv2 = document.getElementById('marriedInput2');
+            var marriedInputDiv3 = document.getElementById('marriedInput3');
+            var marriedInputDiv4 = document.getElementById('marriedInput4');
 
-            socialStatusSelect.addEventListener('change', function() {
+            socialStatusSelect.addEventListener('change', function () {
                 var selectedValue = socialStatusSelect.value;
 
                 if (selectedValue === 'married') {
-                    marriedInputDiv.style.display = 'block';
+                    marriedInputDiv1.style.display = 'block';
+                    marriedInputDiv2.style.display = 'block';
+                    marriedInputDiv3.style.display = 'block';
+                    marriedInputDiv4.style.display = 'block';
                 } else {
-                    marriedInputDiv.style.display = 'none';
+                    marriedInputDiv1.style.display = 'none';
+                    marriedInputDiv2.style.display = 'none';
+                    marriedInputDiv3.style.display = 'none';
+                    marriedInputDiv4.style.display = 'none';
                     document.getElementById('wife_id_number').value = "";
+                    document.getElementById('wife_id_number2').value = "";
+                    document.getElementById('wife_id_number3').value = "";
+                    document.getElementById('wife_id_number4').value = "";
                 }
             });
         });
+
+{{--    </script>--}}
 @endsection
