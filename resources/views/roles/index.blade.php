@@ -115,10 +115,9 @@
 
                 var url = $(this).attr('href');
                 var role = $(this).data('role');
-                var modalId = $(this).data('target');
 
                     $.ajax({
-                        url: 'http://127.0.0.1:8000/roles/' + role.id,
+                        url: url,
                         type: 'GET',
                         dataType: 'json',
                         success: function(response) {
