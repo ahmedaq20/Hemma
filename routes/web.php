@@ -46,11 +46,24 @@ Route::middleware('auth')->group(function () {
 
         $person = \Illuminate\Support\Facades\DB::select("SELECT * FROM sgaza WHERE id = ?", [$id]);
 
+        $relation = DB::table('sgaza as s')
+            ->leftJoin('relations as r', 'r.CF_ID_RELATIVE', '=', 's.id')
+            ->select(
+                's.*',
+                'r.CF_RELATIVE_CD as relation_mumber',
+            )
+            ->where('r.CF_ID_NUM', $person[0]->id)
+            ->get();
+
+
         if (!empty($person)) {
             $personR = $person[0];
-            return view('ctz.search', compact('personR'));
+            return view('ctz.search', compact('personR', 'relation'));
         } else {
-            return view('ctz.search', ['personR' => null]);
+            return view('ctz.search', [
+                'personR' => null,
+                'relation' => null,
+            ]);
         }
     })->name('ctz.result');
 
