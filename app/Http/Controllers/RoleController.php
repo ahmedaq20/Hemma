@@ -30,7 +30,7 @@ class RoleController implements HasMiddleware
      */
     public function index(Request $request): View
     {
-        $roles = Role::orderBy('id','DESC')->paginate(5);
+        $roles = Role::orderBy('id','DESC')->get();
         return view('roles.index',compact('roles'))
             ->with('i', ($request->input('page', 1) - 1) * 5);
     }
@@ -68,7 +68,7 @@ class RoleController implements HasMiddleware
         $role->syncPermissions($permissionsID);
 
         return redirect()->route('roles.index')
-            ->with('success','Role created successfully');
+            ->with('success','تم إنشاء دور جديد بنجاح ');
     }
     /**
      * Display the specified resource.
@@ -76,14 +76,18 @@ class RoleController implements HasMiddleware
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id): View
+    public function show($id)
     {
         $role = Role::find($id);
-        $rolePermissions = Permission::join("role_has_permissions","role_has_permissions.permission_id","=","permissions.id")
-            ->where("role_has_permissions.role_id",$id)
+        if (!$role) {
+            return response(['error' => 'Role not found'], 404);
+        }
+
+        $rolePermissions = Permission::join("role_has_permissions", "role_has_permissions.permission_id", "=", "permissions.id")
+            ->where("role_has_permissions.role_id", $id)
             ->get();
 
-        return view('roles.show',compact('role','rolePermissions'));
+        return response(['role' => $role, 'rolePermissions' => $rolePermissions]);
     }
 
     /**
@@ -112,7 +116,7 @@ class RoleController implements HasMiddleware
      */
     public function update(Request $request, $id): RedirectResponse
     {
-        $this->validate($request, [
+        $request->validate([
             'name' => 'required',
             'permission' => 'required',
         ]);
@@ -129,7 +133,7 @@ class RoleController implements HasMiddleware
         $role->syncPermissions($permissionsID);
 
         return redirect()->route('roles.index')
-            ->with('success','Role updated successfully');
+            ->with('success','تم تعديل الدور بنجاح');
     }
     /**
      * Remove the specified resource from storage.
@@ -141,6 +145,6 @@ class RoleController implements HasMiddleware
     {
         DB::table("roles")->where('id',$id)->delete();
         return redirect()->route('roles.index')
-            ->with('success','Role deleted successfully');
+            ->with('success','تم حذف الدور بنجاح');
     }
 }

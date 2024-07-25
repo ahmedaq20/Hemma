@@ -5,76 +5,59 @@
 @endsection
 
 @section('content')
-{{--    <section class="content container-fluid">--}}
-{{--        <div class="">--}}
-{{--            <div class="col-md-12">--}}
+    <section class="content container-fluid">
+        <div class="row">
+            <div class="col-md-12">
 
-{{--                <div class="card card-default">--}}
-{{--                    <div class="card-header" style="background-color: #ff646d;">--}}
-{{--                        <span class="card-title">تعديل منطقة</span>--}}
-{{--                    </div>--}}
-{{--                    <div class="card-body bg-white">--}}
-{{--                        <form method="POST" action="{{ route('areas.update', $area->id) }}"  role="form" enctype="multipart/form-data">--}}
-{{--                            {{ method_field('PATCH') }}--}}
-{{--                            @csrf--}}
+                <div class="card card-default">
+                    <div class="card-header" style="background-color: #ff646d;">
+                        <span class="card-title">إنشاء دور جديد</span>
+                    </div>
+                    <div class="card-body bg-white">
+                        <form method="POST" action="{{ route('roles.update', $role->id) }}" role="form">
+                            @csrf
+                            @method('PUT')
+                            <div class="form-group mb-2 ">
+                                <label for="name" class="form-label">اسم الدور</label>
+                                <input type="text" name="name" class="form-control @error('name') is-invalid @enderror" value="{{ $role->name }}"
+                                       id="name" placeholder="اسم الدور">
+                                {!! $errors->first('name', '<div class="invalid-feedback" roles="alert"><strong>:message</strong></div>') !!}
+                            </div>
 
-{{--                            @include('area.form')--}}
+                            <div class="form-group">
+                                <label for="permission" class="form-label">الصلاحيات</label>
+                                <div class="form-check">
+                                    <label class="form-check-label">
+                                        <input class="form-check-input" type="checkbox" id="check-all-permissions">
+                                        <span class="form-check-sign mr-1"></span>
+                                        تحديد الكل
+                                    </label>
+                                </div>
+                                <div  style="display: flex;flex-wrap: wrap;flex-direction: row;justify-content: space-around;">
+                                    @foreach($permission as $value)
+                                        <div class="form-check">
+                                            <label class="form-check-label" style="display: flex">
+                                                <input class="form-check-input"  {{ in_array($value->id, $rolePermissions) ? 'checked' : ''}}
+                                                       type="checkbox" name="permission[{{$value->id}}]"
+                                                       value="{{ $value->id }}">
+                                                <span class="form-check-sign mr-1"></span>
+                                                {{ trans('permission.' . $value->name) }}
+                                            </label>
+                                        </div>
+                                    @endforeach
+                                </div>
+                            </div>
 
-{{--                        </form>--}}
-{{--                    </div>--}}
-{{--                </div>--}}
-{{--            </div>--}}
-{{--        </div>--}}
-{{--    </section>--}}
+                            <div class="col-md-12 mt20 mt-2">
+                                <button type="submit" class="btn btn-primary">حفظ</button>
+                            </div>
 
-<div class="row">
-    <div class="col-lg-12 margin-tb">
-        <div class="pull-left">
-            <h2>Edit Role</h2>
-        </div>
-        <div class="pull-right">
-            <a class="btn btn-primary btn-sm mb-2" href="{{ route('roles.index') }}"><i class="fa fa-arrow-left"></i> Back</a>
-        </div>
-    </div>
-</div>
 
-@if (count($errors) > 0)
-    <div class="alert alert-danger">
-        <strong>Whoops!</strong> There were some problems with your input.<br><br>
-        <ul>
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    </div>
-@endif
-
-<form method="POST" action="{{ route('roles.update', $role->id) }}">
-    @csrf
-    @method('PUT')
-
-    <div class="row">
-        <div class="col-xs-12 col-sm-12 col-md-12">
-            <div class="form-group">
-                <strong>Name:</strong>
-                <input type="text" name="name" placeholder="Name" class="form-control" value="{{ $role->name }}">
+                        </form>
+                    </div>
+                </div>
             </div>
         </div>
-        <div class="col-xs-12 col-sm-12 col-md-12">
-            <div class="form-group">
-                <strong>Permission:</strong>
-                <br/>
-                @foreach($permission as $value)
-                    <label><input type="checkbox" name="permission[{{$value->id}}]" value="{{$value->id}}" class="name" {{ in_array($value->id, $rolePermissions) ? 'checked' : ''}}>
-                        {{ $value->name }}</label>
-                    <br/>
-                @endforeach
-            </div>
-        </div>
-        <div class="col-xs-12 col-sm-12 col-md-12 text-center">
-            <button type="submit" class="btn btn-primary btn-sm mb-3"><i class="fa-solid fa-floppy-disk"></i> Submit</button>
-        </div>
-    </div>
-</form>
+    </section>
 
 @endsection
