@@ -52,16 +52,20 @@ class PersonController
         $person = $request->validate([
             'id_number' => 'required|numeric|unique:people,id_number',
             'family_number' => 'required',
-            'number_of_children_0_2' => 'required',
-            'number_of_children_2_6' => 'required',
+            'number_of_children_0_2' => 'required|numeric',
+            'number_of_children_2_6' => 'required|numeric',
+            'number_of_children_6_18' => 'required|numeric',
             'social_status' => 'required',
             'health_status' => 'required',
-            'phone' => 'numeric',
+            'phone' => 'numeric|unique:people,phone',
+            'phone2' => 'numeric|nullable',
             'area_id' => 'required|exists:areas,id',
             'wife_id_number' => 'nullable|string',
             'wife_id_number2' => 'nullable|string',
             'wife_id_number3' => 'nullable|string',
             'wife_id_number4' => 'nullable|string',
+            'male_number' => 'required|nullable|numeric',
+            'female_number' => 'required|nullable|numeric',
         ]);
 
         $idNumber = $request->input('id_number');
@@ -119,14 +123,18 @@ class PersonController
 			'family_number' => $request->family_number,
             'number_of_children_0_2' => $request->number_of_children_0_2,
             'number_of_children_2_6' => $request->number_of_children_2_6,
+            'number_of_children_6_18' => $request->number_of_children_6_18,
 			'address' => $address,
 			'phone' => $request->phone,
+			'phone2' => $request->phone2,
 			'area_id' => $request->area_id,
 			'class' => 'A',
 			'status' => 'not-approved',
             'social_status' => $request->social_status,
             'health_status' => $request->health_status,
             'created_by' => Auth::user()->id,
+            'male_number' => $request->male_number,
+            'female_number' => $request->female_number,
         ]);
 
 
@@ -163,16 +171,20 @@ class PersonController
 
         $personNew = $request->validate([
             'family_number' => 'required',
-            'number_of_children_0_2' => 'required',
-            'number_of_children_2_6' => 'required',
+            'number_of_children_0_2' => 'required|numeric',
+            'number_of_children_2_6' => 'required|numeric',
+            'number_of_children_6_18' => 'required|numeric',
             'social_status' => 'required',
             'health_status' => 'required',
             'phone' => 'numeric',
+            'phone2' => 'numeric|nullable',
             'area_id' => 'required|exists:areas,id',
             'wife_id_number' => 'nullable|string',
             'wife_id_number2' => 'nullable|string',
             'wife_id_number3' => 'nullable|string',
             'wife_id_number4' => 'nullable|string',
+            'male_number' => 'required|nullable|numeric',
+            'female_number' => 'required|nullable|numeric',
         ]);
 
         if ($request->social_status == 'married' && $request->wife_id_number == null){
@@ -226,16 +238,20 @@ class PersonController
             $rules = [
                 'id_number' => 'required|numeric|unique:people,id_number',
                 'family_number' => 'required',
-                'number_of_children_0_2' => 'required',
-                'number_of_children_2_6' => 'required',
+                'number_of_children_0_2' => 'required|numeric',
+                'number_of_children_2_6' => 'required|numeric',
+                'number_of_children_6_18' => 'required|numeric',
                 'social_status' => 'required',
                 'health_status' => 'required',
                 'phone' => 'numeric|unique:people,phone',
+                'phone2' => 'numeric|nullable',
                 'area_id' => 'required|exists:areas,id',
                 'wife_id_number' => 'nullable|string',
                 'wife_id_number2' => 'nullable|string',
                 'wife_id_number3' => 'nullable|string',
                 'wife_id_number4' => 'nullable|string',
+                'male_number' => 'required|nullable|numeric',
+                'female_number' => 'required|nullable|numeric',
             ];
 
             // Create a Validator instance
@@ -307,14 +323,18 @@ class PersonController
                 'family_number' => $request->family_number,
                 'number_of_children_0_2' => $request->number_of_children_0_2,
                 'number_of_children_2_6' => $request->number_of_children_2_6,
+                'number_of_children_6_18' => $request->number_of_children_6_18,
                 'address' => $address,
                 'phone' => $request->phone,
+                'phone2' => $request->phone2,
                 'area_id' => Auth::user()->area_id,
                 'class' => 'A',
                 'status' => 'not-approved',
                 'social_status' => $request->social_status,
                 'health_status' => $request->health_status,
                 'created_by' => Auth::user()->id,
+                'male_number' => $request->male_number,
+                'female_number' => $request->female_number,
             ]);
 
             return response()->json([

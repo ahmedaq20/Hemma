@@ -147,12 +147,12 @@
                             <input type="number" name="beneficiaries_number" required class="form-control form-control" id="beneficiaries-number" placeholder="عدد المستفيدين">
                         </div>
 
-{{--                        @foreach($areas as $area)--}}
-{{--                            <div class="form-group">--}}
-{{--                                <label for="{{ $area->id }}-beneficiaries-number">عدد المستفيدين في منطقة {{ $area->name }}<span class="text-danger">*</span></label>--}}
-{{--                                <input type="number" name="{{ $area->id }}-beneficiaries_number" required class="form-control form-control" id="{{ $area->id }}-beneficiaries-number" placeholder="عدد المستفيدين في منطقة {{ $area->name }}">--}}
-{{--                            </div>--}}
-{{--                        @endforeach--}}
+                        @foreach($areas as $area)
+                            <div class="form-group">
+                                <label for="beneficiaries-number-{{ $area->id }}">عدد المستفيدين في منطقة {{ $area->name }}<span class="text-danger">*</span></label>
+                                <input type="number" name="beneficiaries_numberـ{{ $area->id }}" required class="form-control form-control" id="beneficiaries-number-{{ $area->id }}" placeholder="عدد المستفيدين في منطقة {{ $area->name }}">
+                            </div>
+                        @endforeach
 
                     </div>
                     <div class="modal-footer">
@@ -169,20 +169,3 @@
 
 @endsection
 
-
-@if($message = Session::get('success'))
-    @section('script')
-        $.notify({
-        icon: 'la la-bell',
-        title: 'تمت العملية بنجاح',
-        message: '{{ $message }}',
-        },{
-        type: 'success',
-        placement: {
-        from: "bottom",
-        align: "left"
-        },
-        time: 1000,
-        });
-    @endsection
-@endif

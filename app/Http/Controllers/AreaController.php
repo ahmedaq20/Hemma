@@ -40,7 +40,7 @@ class AreaController
         Area::create($request->validated());
 
         return Redirect::route('areas.index')
-            ->with('success', 'Area created successfully.');
+            ->with('success', ' تم إضافة منطقة بنجاح');
     }
 
     /**
@@ -69,7 +69,7 @@ class AreaController
         $area->update($request->validated());
 
         return Redirect::route('areas.index')
-            ->with('success', 'Area updated successfully');
+            ->with('success', 'تم تعديل منطقة بنجاح');
     }
 
     public function destroy($id): RedirectResponse
@@ -77,6 +77,6 @@ class AreaController
         Area::find($id)->delete();
 
         return Redirect::route('areas.index')
-            ->with('success', 'Area deleted successfully');
+            ->with('success', 'تم حذف منطقة بنجاح');
     }
 }

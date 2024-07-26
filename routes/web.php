@@ -18,8 +18,10 @@ Route::middleware('auth')->group(function () {
     Route::resource('areas', \App\Http\Controllers\AreaController::class);
     Route::resource('people', \App\Http\Controllers\PersonController::class);
 
-    Route::get('users', [\App\Http\Controllers\UserController::class, 'create'])->name('user.create');
+    Route::get('users', [\App\Http\Controllers\UserController::class, 'index'])->name('user.index');
     Route::post('users', [\App\Http\Controllers\UserController::class, 'store'])->name('user.store');
+    Route::put('users/{user}', [\App\Http\Controllers\UserController::class, 'update'])->name('user.update');
+    Route::delete('users/{user}', [\App\Http\Controllers\UserController::class, 'destroy'])->name('user.destroy');
 
     Route::resource('roles', \App\Http\Controllers\RoleController::class);
 

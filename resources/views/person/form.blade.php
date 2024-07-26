@@ -206,7 +206,7 @@
             <div class="col-md-4 mb-2 mb20">
                 <div class="form-group">
                     <label for="family_number" class="form-label">عدد أفراد الأسرة</label>
-                    <input type="text" name="family_number"
+                    <input type="number" name="family_number"
                            class="form-control @error('family_number') is-invalid @enderror"
                            value="{{ old('family_number', $person?->family_number) }}" id="family_number"
                            placeholder="عدد أفراد الأسرة">
@@ -216,8 +216,33 @@
 
             <div class="col-md-4 mb-2 mb20">
                 <div class="form-group">
+                    <label for="male_number" class="form-label">عدد الذكور</label>
+                    <input type="number" name="male_number"
+                           class="form-control @error('male_number') is-invalid @enderror"
+                           value="{{ old('male_number', $person?->male_number) }}" id="male_number"
+                           placeholder="عدد الذكور">
+                    {!! $errors->first('male_number', '<div class="invalid-feedback" roles="alert"><strong>:message</strong></div>') !!}
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-2 mb20">
+                <div class="form-group">
+                    <label for="female_number" class="form-label">عدد الإناث</label>
+                    <input type="number" name="female_number"
+                           class="form-control @error('female_number') is-invalid @enderror"
+                           value="{{ old('female_number', $person?->female_number) }}" id="female_number"
+                           placeholder="عدد الإناث">
+                    {!! $errors->first('female_number', '<div class="invalid-feedback" roles="alert"><strong>:message</strong></div>') !!}
+                </div>
+            </div>
+        </div>
+
+
+        <div class="row">
+            <div class="col-md-4 mb-2 mb20">
+                <div class="form-group">
                     <label for="number_of_children_0_2" class="form-label">عدد الأبناء أقل من سنتين</label>
-                    <input type="text" name="number_of_children_0_2"
+                    <input type="number" name="number_of_children_0_2"
                            class="form-control @error('number_of_children_0_2') is-invalid @enderror"
                            value="{{ old('number_of_children_0_2', $person?->number_of_children_0_2) }}"
                            id="number_of_children_0_2"
@@ -229,7 +254,7 @@
             <div class="col-md-4 mb-2 mb20">
                 <div class="form-group">
                     <label for="number_of_children_2_6" class="form-label">عدد الأبناء من 2 - 6 سنوات</label>
-                    <input type="text" name="number_of_children_2_6"
+                    <input type="number" name="number_of_children_2_6"
                            class="form-control @error('number_of_children_2_6') is-invalid @enderror"
                            value="{{ old('number_of_children_2_6', $person?->number_of_children_2_6) }}"
                            id="number_of_children_2_6"
@@ -237,15 +262,43 @@
                     {!! $errors->first('number_of_children_2_6', '<div class="invalid-feedback" roles="alert"><strong>:message</strong></div>') !!}
                 </div>
             </div>
+
+            <div class="col-md-4 mb-2 mb20">
+                <div class="form-group">
+                    <label for="number_of_children_6_18" class="form-label">عدد الأبناء من 6 - 18 سنة</label>
+                    <input type="number" name="number_of_children_6_18"
+                           class="form-control @error('number_of_children_6_18') is-invalid @enderror"
+                           value="{{ old('number_of_children_6_18', $person?->number_of_children_6_18) }}"
+                           id="number_of_children_6_18"
+                           placeholder="عدد الأبناء من 6 - 18 سنة">
+                    {!! $errors->first('number_of_children_6_18', '<div class="invalid-feedback" roles="alert"><strong>:message</strong></div>') !!}
+                </div>
+            </div>
         </div>
 
 
-        <div class="form-group mb-2 mb20">
-            <label for="phone" class="form-label">رقم الجوال</label>
-            <input type="text" name="phone" class="form-control @error('phone') is-invalid @enderror"
-                   value="{{ old('phone', $person?->phone) }}" id="phone" placeholder="رقم الجوال">
-            {!! $errors->first('phone', '<div class="invalid-feedback" roles="alert"><strong>:message</strong></div>') !!}
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group mb-2 mb20">
+                    <label for="phone" class="form-label">رقم الجوال</label>
+                    <input type="text" name="phone" class="form-control @error('phone') is-invalid @enderror"
+                           value="{{ old('phone', $person?->phone) }}" id="phone" placeholder="رقم الجوال">
+                    {!! $errors->first('phone', '<div class="invalid-feedback" roles="alert"><strong>:message</strong></div>') !!}
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-group mb-2 mb20">
+                    <label for="phone2" class="form-label">رقم جوال بديل</label>
+                    <input type="text" name="phone2" class="form-control @error('phone2') is-invalid @enderror"
+                           value="{{ old('phone2', $person?->phone2) }}" id="phone2" placeholder="رقم جوال بديل">
+                    {!! $errors->first('phone2', '<div class="invalid-feedback" roles="alert"><strong>:message</strong></div>') !!}
+                </div>
+            </div>
         </div>
+
+
+
 
         @if (\Illuminate\Support\Facades\Auth::user()->hasRole('مدير النظام'))
             <div class="form-group mb-2 mb20">

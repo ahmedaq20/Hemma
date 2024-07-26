@@ -8,12 +8,13 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Redirect;
 use Illuminate\Validation\Rules;
 use Spatie\Permission\Models\Role;
 
 class UserController
 {
-    public function create()
+    public function index()
     {
         $users = User::all();
         $roles = Role::pluck('name', 'name')->all();
@@ -29,6 +30,8 @@ class UserController
             'password' => ['required'],
             'area_id' => 'required|exists:areas,id',
             'phone' => 'required|numeric',
+            'roles' => 'required|array',
+            'roles.*' => 'exists:roles,name',
         ]);
         $request->merge([
             'email' => $request->username . '@almawasi-ass.com',
@@ -43,10 +46,41 @@ class UserController
             'password' => Hash::make($request->password),
         ]);
 
+        $user->assignRole($request->roles);
+
         $user->createToken('auth_token')->plainTextToken;
 
-        return redirect()->route('user.create')->with('success', 'تمت إضافة المستخدم ' . $request->name . ' بنجاح');
+        return redirect()->route('user.index')->with('success', 'تمت إضافة المستخدم ' . $request->name . ' بنجاح');
     }
+
+    public function update(Request $request, User $user)
+    {
+        $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'phone' => 'required|numeric',
+            'roles' => 'required|array',
+            'roles.*' => 'exists:roles,name',
+        ]);
+
+        $user->update([
+            'name' => $request->name,
+            'area_id' => $request->area_id,
+            'phone' => $request->phone,
+        ]);
+
+        $user->roles()->detach();
+        $user->assignRole($request->roles);
+
+        return redirect()->back()->with('success', 'تم تعديل المستخدم ' . $request->name . ' بنجاح');
+    }
+
+    public function destroy(User $user)
+    {
+        $user = User::findOrFail($user->id)->delete();
+
+        return Redirect::back()->with('success', 'تم حذف المستخدم بنجاح');
+    }
+
 
     public function getToken(Request $request)
     {

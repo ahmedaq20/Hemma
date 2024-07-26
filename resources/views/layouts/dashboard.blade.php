@@ -268,7 +268,7 @@
                 @endcan
                 @can('user-list')
                     <li class="nav-item @if(Str::contains(request()->url(), 'users')) active @endif">
-                        <a href="{{ route('user.create') }}">
+                        <a href="{{ route('user.index') }}">
                             <i class="la la-users"></i>
                             <p>المستخدمين</p>
                         </a>
