@@ -150,7 +150,15 @@ class ProjectController
             ];
         }
         $export = new PersonToProjectsExport($personsArray);
-        $fileName = 'مشروع ' . $project->name . ' لمنطقة ' . Auth::user()->area->name . ' ' .Carbon::now()->format('d-m-Y');
+
+
+        if (Auth::user()->area == null){
+            $areaName = ' الجميع ';
+        }else {
+            $areaName = Auth::user()->area->name;
+        }
+
+        $fileName = 'مشروع ' . $project->name . ' لمنطقة ' . $areaName . ' ' .Carbon::now()->format('d-m-Y');
 
         return Excel::download($export, $fileName . '.xlsx');
     }
