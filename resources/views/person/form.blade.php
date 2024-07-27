@@ -318,6 +318,21 @@
             <input type="hidden" name="area_id" value="{{ \Illuminate\Support\Facades\Auth::user()->area_id }}">
         @endif
 
+        <div class="form-group mb-2 mb20">
+            <label for="zone" class="form-label">المربع</label>
+            <select name="zone" class="form-control @error('zone') is-invalid @enderror" id="zone">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+            </select>
+            {!! $errors->first('zone', '<div class="invalid-feedback" roles="alert"><strong>:message</strong></div>') !!}
+        </div>
+
     </div>
     <div class="col-md-12 mt20 mt-2">
         <button type="submit" class="btn btn-primary">حفظ</button>
