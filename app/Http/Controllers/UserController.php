@@ -37,6 +37,12 @@ class UserController
             'email' => $request->username . '@almawasi-ass.com',
         ]);
 
+        if ($request->area_id == 'null'){
+            $request->merge([
+                'area_id' => null
+            ]);
+        }
+
         $user = User::create([
             'name' => $request->name,
             'username' => $request->username,
@@ -61,6 +67,12 @@ class UserController
             'roles' => 'required|array',
             'roles.*' => 'exists:roles,name',
         ]);
+
+        if ($request->area_id == 'null'){
+            $request->merge([
+               'area_id' => null
+            ]);
+        }
 
         $user->update([
             'name' => $request->name,
