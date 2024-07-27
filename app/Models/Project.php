@@ -13,7 +13,12 @@ class Project extends Model
         'name',
         'description',
         'cycle_id',
-        'beneficiaries_number'
+        'beneficiaries_number',
+        'beneficiaries_number_for_area'
+    ];
+
+    protected $casts = [
+        'beneficiaries_number_for_area' => 'array',
     ];
 
     public function cycle()

@@ -41,13 +41,27 @@ class ProjectController
             'name' => 'required|string|max:255',
             'cycle_id' => 'required|exists:cycles,id',
             'beneficiaries_number' => 'required|numeric',
+            'beneficiaries_number_for_area.*' => 'required|numeric',
+            'beneficiaries_number_for_area' => [
+                'required',
+                function ($attribute, $value, $fail) use ($request) {
+                    $totalBeneficiaries = $request->input('beneficiaries_number');
+                    $sum = array_sum($value);
+
+                    if ($sum > $totalBeneficiaries) {
+                        $fail('يجب أن يكون مجموع المستفيدين في كافة المناطق أقل من أو يساوي إجمالي عدد المستفيدين.');
+                    }
+                },
+            ],
         ]);
+
 
         $project = Project::create([
             'name' => $request->name,
             'description' => $request->description,
             'cycle_id' => $request->cycle_id,
             'beneficiaries_number' => $request->beneficiaries_number,
+            'beneficiaries_number_for_area' => $request->beneficiaries_number_for_area,
         ]);
 
         return redirect()->route('projects.index')
@@ -87,6 +101,18 @@ class ProjectController
             'name' => 'required|string|max:255',
             'cycle_id' => 'required|exists:cycles,id',
             'beneficiaries_number' => 'required|numeric',
+            'beneficiaries_number_for_area.*' => 'required|numeric',
+            'beneficiaries_number_for_area' => [
+                'required',
+                function ($attribute, $value, $fail) use ($request) {
+                    $totalBeneficiaries = $request->input('beneficiaries_number');
+                    $sum = array_sum($value);
+
+                    if ($sum > $totalBeneficiaries) {
+                        $fail('يجب أن يكون مجموع المستفيدين في كافة المناطق أقل من أو يساوي إجمالي عدد المستفيدين.');
+                    }
+                },
+            ],
         ]);
 
         $project->update([
@@ -94,6 +120,7 @@ class ProjectController
             'description' => $request->description,
             'cycle_id' => $request->cycle_id,
             'beneficiaries_number' => $request->beneficiaries_number,
+            'beneficiaries_number_for_area' => $request->beneficiaries_number_for_area,
         ]);
 
         return redirect()->route('projects.index')

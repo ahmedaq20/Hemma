@@ -18,7 +18,6 @@ class AreaController
     {
         $areas = Area::all();
         $i = 0;
-
         return view('area.index', compact('areas', 'i'));
     }
 
