@@ -66,6 +66,7 @@ class PersonController
             'wife_id_number4' => 'nullable|string',
             'male_number' => 'required|nullable|numeric',
             'female_number' => 'required|nullable|numeric',
+            'zone' => 'required|integer|in:1,2,3,4,5,6,7,8'
         ]);
 
         $idNumber = $request->input('id_number');
@@ -135,6 +136,7 @@ class PersonController
             'created_by' => Auth::user()->id,
             'male_number' => $request->male_number,
             'female_number' => $request->female_number,
+            'zone' => $request->zone,
         ]);
 
 
@@ -185,6 +187,7 @@ class PersonController
             'wife_id_number4' => 'nullable|string',
             'male_number' => 'required|nullable|numeric',
             'female_number' => 'required|nullable|numeric',
+            'zone' => 'required|integer|in:1,2,3,4,5,6,7,8'
         ]);
 
         if ($request->social_status == 'married' && $request->wife_id_number == null){
@@ -252,6 +255,7 @@ class PersonController
                 'wife_id_number4' => 'nullable|string',
                 'male_number' => 'required|nullable|numeric',
                 'female_number' => 'required|nullable|numeric',
+                'zone' => 'required|integer|in:1,2,3,4,5,6,7,8'
             ];
 
             // Create a Validator instance
@@ -335,6 +339,7 @@ class PersonController
                 'created_by' => Auth::user()->id,
                 'male_number' => $request->male_number,
                 'female_number' => $request->female_number,
+                'zone' => $request->zone,
             ]);
 
             return response()->json([
