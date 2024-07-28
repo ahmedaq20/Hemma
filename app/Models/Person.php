@@ -44,6 +44,7 @@ class Person extends Model
         'number_of_children_0_2',
         'number_of_children_2_6',
         'number_of_children_6_18',
+        'older_number',
         'male_number',
         'female_number',
         'zone'

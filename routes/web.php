@@ -17,6 +17,9 @@ Route::middleware('auth')->group(function () {
     Route::resource('projects', \App\Http\Controllers\ProjectController::class);
     Route::resource('areas', \App\Http\Controllers\AreaController::class);
     Route::resource('people', \App\Http\Controllers\PersonController::class);
+    Route::resource('messages', \App\Http\Controllers\MessageController::class);
+    Route::patch('messages/{message}/mark-as-read', [\App\Http\Controllers\MessageController::class, 'markAsRead'])->name('messages.markAsRead');
+
 
     Route::get('users', [\App\Http\Controllers\UserController::class, 'index'])->name('user.index');
     Route::post('users', [\App\Http\Controllers\UserController::class, 'store'])->name('user.store');

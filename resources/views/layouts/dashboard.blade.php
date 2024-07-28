@@ -16,6 +16,9 @@
 
     <link rel="stylesheet" href="https://cdn.datatables.net/2.0.8/css/dataTables.dataTables.min.css">
 
+    <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote.min.js"></script>
+
 
     <style>
         body {
@@ -116,72 +119,72 @@
                            role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                             <i class="la la-envelope"></i>
                         </a>
-                        {{--                        <div class="dropdown-menu" aria-labelledby="navbarDropdown">--}}
-                        {{--                            <a class="dropdown-item" href="#">Action</a>--}}
-                        {{--                            <a class="dropdown-item" href="#">Another action</a>--}}
-                        {{--                            <div class="dropdown-divider"></div>--}}
-                        {{--                            <a class="dropdown-item" href="#">Something else here</a>--}}
-                        {{--                        </div>--}}
+                        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <a class="dropdown-item" href="#">توزيع طرود جديدة في المواصي</a>
+                            <a class="dropdown-item" href="#">توزيع طرود جديدة في المواصي</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="#">قائمة البريد</a>
+                        </div>
                     </li>
-                    <li class="nav-item dropdown hidden-caret">
-                        <a class="nav-link dropdown-toggle" style="padding: 0 0 0 20px;" href="#" id="navbarDropdown"
-                           role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            <i class="la la-bell"></i>
-                            {{--                            <span class="notification">3</span>--}}
-                        </a>
-                        <ul class="dropdown-menu notif-box" aria-labelledby="navbarDropdown">
-                            <li>
-                                <div class="dropdown-title">ليس هناك إشعارات</div>
-                            </li>
-                            {{--                            <li>--}}
-                            {{--                                <div class="notif-center">--}}
-                            {{--                                    <a href="#">--}}
-                            {{--                                        <div class="notif-icon notif-primary"><i class="la la-user-plus"></i></div>--}}
-                            {{--                                        <div class="notif-content">--}}
-                            {{--												<span class="block">--}}
-                            {{--													New user registered--}}
-                            {{--												</span>--}}
-                            {{--                                            <span class="time">5 minutes ago</span>--}}
-                            {{--                                        </div>--}}
-                            {{--                                    </a>--}}
-                            {{--                                    <a href="#">--}}
-                            {{--                                        <div class="notif-icon notif-success"><i class="la la-comment"></i></div>--}}
-                            {{--                                        <div class="notif-content">--}}
-                            {{--												<span class="block">--}}
-                            {{--													Rahmad commented on Admin--}}
-                            {{--												</span>--}}
-                            {{--                                            <span class="time">12 minutes ago</span>--}}
-                            {{--                                        </div>--}}
-                            {{--                                    </a>--}}
-                            {{--                                    <a href="#">--}}
-                            {{--                                        <div class="notif-img">--}}
-                            {{--                                            <img src="{{ asset('assets/dashboard/img/profile2.jpg') }}"--}}
-                            {{--                                                 alt="Img Profile">--}}
-                            {{--                                        </div>--}}
-                            {{--                                        <div class="notif-content">--}}
-                            {{--												<span class="block">--}}
-                            {{--													Reza send messages to you--}}
-                            {{--												</span>--}}
-                            {{--                                            <span class="time">12 minutes ago</span>--}}
-                            {{--                                        </div>--}}
-                            {{--                                    </a>--}}
-                            {{--                                    <a href="#">--}}
-                            {{--                                        <div class="notif-icon notif-danger"><i class="la la-heart"></i></div>--}}
-                            {{--                                        <div class="notif-content">--}}
-                            {{--												<span class="block">--}}
-                            {{--													Farrah liked Admin--}}
-                            {{--												</span>--}}
-                            {{--                                            <span class="time">17 minutes ago</span>--}}
-                            {{--                                        </div>--}}
-                            {{--                                    </a>--}}
-                            {{--                                </div>--}}
-                            {{--                            </li>--}}
-                            {{--                            <li>--}}
-                            {{--                                <a class="see-all" href="javascript:void(0);"> <strong>See all notifications</strong> <i--}}
-                            {{--                                        class="la la-angle-right"></i> </a>--}}
-                            {{--                            </li>--}}
-                        </ul>
-                    </li>
+{{--                    <li class="nav-item dropdown hidden-caret">--}}
+{{--                        <a class="nav-link dropdown-toggle" style="padding: 0 0 0 20px;" href="#" id="navbarDropdown"--}}
+{{--                           role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">--}}
+{{--                            <i class="la la-bell"></i>--}}
+{{--                            --}}{{--                            <span class="notification">3</span>--}}
+{{--                        </a>--}}
+{{--                        <ul class="dropdown-menu notif-box" aria-labelledby="navbarDropdown">--}}
+{{--                            <li>--}}
+{{--                                <div class="dropdown-title">ليس هناك إشعارات</div>--}}
+{{--                            </li>--}}
+{{--                            --}}{{--                            <li>--}}
+{{--                            --}}{{--                                <div class="notif-center">--}}
+{{--                            --}}{{--                                    <a href="#">--}}
+{{--                            --}}{{--                                        <div class="notif-icon notif-primary"><i class="la la-user-plus"></i></div>--}}
+{{--                            --}}{{--                                        <div class="notif-content">--}}
+{{--                            --}}{{--												<span class="block">--}}
+{{--                            --}}{{--													New user registered--}}
+{{--                            --}}{{--												</span>--}}
+{{--                            --}}{{--                                            <span class="time">5 minutes ago</span>--}}
+{{--                            --}}{{--                                        </div>--}}
+{{--                            --}}{{--                                    </a>--}}
+{{--                            --}}{{--                                    <a href="#">--}}
+{{--                            --}}{{--                                        <div class="notif-icon notif-success"><i class="la la-comment"></i></div>--}}
+{{--                            --}}{{--                                        <div class="notif-content">--}}
+{{--                            --}}{{--												<span class="block">--}}
+{{--                            --}}{{--													Rahmad commented on Admin--}}
+{{--                            --}}{{--												</span>--}}
+{{--                            --}}{{--                                            <span class="time">12 minutes ago</span>--}}
+{{--                            --}}{{--                                        </div>--}}
+{{--                            --}}{{--                                    </a>--}}
+{{--                            --}}{{--                                    <a href="#">--}}
+{{--                            --}}{{--                                        <div class="notif-img">--}}
+{{--                            --}}{{--                                            <img src="{{ asset('assets/dashboard/img/profile2.jpg') }}"--}}
+{{--                            --}}{{--                                                 alt="Img Profile">--}}
+{{--                            --}}{{--                                        </div>--}}
+{{--                            --}}{{--                                        <div class="notif-content">--}}
+{{--                            --}}{{--												<span class="block">--}}
+{{--                            --}}{{--													Reza send messages to you--}}
+{{--                            --}}{{--												</span>--}}
+{{--                            --}}{{--                                            <span class="time">12 minutes ago</span>--}}
+{{--                            --}}{{--                                        </div>--}}
+{{--                            --}}{{--                                    </a>--}}
+{{--                            --}}{{--                                    <a href="#">--}}
+{{--                            --}}{{--                                        <div class="notif-icon notif-danger"><i class="la la-heart"></i></div>--}}
+{{--                            --}}{{--                                        <div class="notif-content">--}}
+{{--                            --}}{{--												<span class="block">--}}
+{{--                            --}}{{--													Farrah liked Admin--}}
+{{--                            --}}{{--												</span>--}}
+{{--                            --}}{{--                                            <span class="time">17 minutes ago</span>--}}
+{{--                            --}}{{--                                        </div>--}}
+{{--                            --}}{{--                                    </a>--}}
+{{--                            --}}{{--                                </div>--}}
+{{--                            --}}{{--                            </li>--}}
+{{--                            --}}{{--                            <li>--}}
+{{--                            --}}{{--                                <a class="see-all" href="javascript:void(0);"> <strong>See all notifications</strong> <i--}}
+{{--                            --}}{{--                                        class="la la-angle-right"></i> </a>--}}
+{{--                            --}}{{--                            </li>--}}
+{{--                        </ul>--}}
+{{--                    </li>--}}
                     <li class="nav-item dropdown">
                         <a class="dropdown-toggle profile-pic" data-toggle="dropdown" href="#" aria-expanded="false">
                             <span>{{ \Illuminate\Support\Facades\Auth::getUser()->name }}</span></span> </a>
@@ -245,7 +248,7 @@
                 @can('search-person')
                     <li class="nav-item @if(Str::contains(request()->url(), 'ctz')) active @endif">
                         <a href="{{ route('ctz.index') }}">
-                            <i class="la la-users"></i>
+                            <i class="la la-search"></i>
                             <p>السجل المدني</p>
                         </a>
                     </li>
@@ -277,19 +280,27 @@
                 @can('role-list')
                     <li class="nav-item @if(Str::contains(request()->url(), 'roles')) active @endif">
                         <a href="{{ route('roles.index') }}">
-                            <i class="la la-users"></i>
-                            <p>الصلاحيات</p>
+                            <i class="la la-lock"></i>
+                            <p>الادوار و الصلاحيات</p>
                         </a>
                     </li>
                 @endcan
                 @can('add-person-to-project')
                     <li class="nav-item @if(Str::contains(request()->url(), 'person-to-project')) active @endif">
                         <a href="{{ route('ptp.index') }}">
-                            <i class="la la-users"></i>
+                            <i class="la la-plus-square-o"></i>
                             <p>تنسيب مستفيدين لمشروع</p>
                         </a>
                     </li>
                 @endcan
+
+                    <li class="nav-item @if(Str::contains(request()->url(), 'messages')) active @endif">
+                        <a href="{{ route('messages.index') }}">
+                            <i class="la la-envelope"></i>
+                            <p>البريد والمراسلات</p>
+                        </a>
+                    </li>
+
 
                 <div class="dropdown-divider"></div>
 
