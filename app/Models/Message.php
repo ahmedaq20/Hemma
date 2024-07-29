@@ -27,9 +27,9 @@ class Message extends Model
         return $this->belongsTo(User::class, 'sender_id');
     }
 
-    public function recipient()
+    public function recipients()
     {
-        return $this->belongsTo(User::class, 'recipient_id');
+        return $this->belongsToMany(User::class, 'message_recipients', 'message_id', 'recipient_id');
     }
 
     public function parent()

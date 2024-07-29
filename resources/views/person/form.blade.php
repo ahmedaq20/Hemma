@@ -239,7 +239,7 @@
 
 
         <div class="row">
-            <div class="col-md-4 mb-2 mb20">
+            <div class="col-md-3 mb-2 mb20">
                 <div class="form-group">
                     <label for="number_of_children_0_2" class="form-label">عدد الأبناء أقل من سنتين</label>
                     <input type="number" name="number_of_children_0_2"
@@ -251,7 +251,7 @@
                 </div>
             </div>
 
-            <div class="col-md-4 mb-2 mb20">
+            <div class="col-md-3 mb-2 mb20">
                 <div class="form-group">
                     <label for="number_of_children_2_6" class="form-label">عدد الأبناء من 2 - 6 سنوات</label>
                     <input type="number" name="number_of_children_2_6"
@@ -263,7 +263,7 @@
                 </div>
             </div>
 
-            <div class="col-md-4 mb-2 mb20">
+            <div class="col-md-3 mb-2 mb20">
                 <div class="form-group">
                     <label for="number_of_children_6_18" class="form-label">عدد الأبناء من 6 - 18 سنة</label>
                     <input type="number" name="number_of_children_6_18"
@@ -272,6 +272,18 @@
                            id="number_of_children_6_18"
                            placeholder="عدد الأبناء من 6 - 18 سنة">
                     {!! $errors->first('number_of_children_6_18', '<div class="invalid-feedback" roles="alert"><strong>:message</strong></div>') !!}
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-2 mb20">
+                <div class="form-group">
+                    <label for="older_number" class="form-label">عدد المسننين</label>
+                    <input type="number" name="older_number"
+                           class="form-control @error('older_number') is-invalid @enderror"
+                           value="{{ old('older_number', $person?->older_number) }}"
+                           id="older_number"
+                           placeholder="عدد المسننين">
+                    {!! $errors->first('older_number', '<div class="invalid-feedback" roles="alert"><strong>:message</strong></div>') !!}
                 </div>
             </div>
         </div>

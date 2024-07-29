@@ -60,4 +60,14 @@ class User extends Authenticatable
     {
         return $this->belongsTo(Area::class);
     }
+
+    public function sentMessages()
+    {
+        return $this->hasMany(Message::class, 'sender_id');
+    }
+
+    public function receivedMessages()
+    {
+        return $this->belongsToMany(Message::class, 'message_recipients', 'recipient_id', 'message_id');
+    }
 }

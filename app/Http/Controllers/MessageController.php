@@ -6,6 +6,8 @@ use App\Models\Attachment;
 use App\Models\Message;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class MessageController
 {
@@ -14,8 +16,12 @@ class MessageController
      */
     public function index()
     {
-        $messages = Message::where('recipient_id', \Auth::user()->id)
-            ->orderby('created_at', 'desc')->get();
+        $userId = Auth::id(); // Get the authenticated user's ID
+
+        $messages = Message::whereHas('recipients', function ($query) use ($userId) {
+            $query->where('recipient_id', $userId);
+        })->orderby('created_at', 'desc')->get();
+
         return view('messages.index', compact('messages'));
     }
 
@@ -35,13 +41,18 @@ class MessageController
     {
         $request->validate([
             'sender_id' => 'required|exists:users,id',
-            'recipient_id' => 'required|exists:users,id',
+            'recipient_id' => 'required|array|min:1',
+            'recipient_id.*' => 'exists:users,id',
             'subject' => 'required|string|max:255',
-            'content' => 'required|string',
+            'content' => 'string',
             'attachments.*' => 'file',
         ]);
 
-        $message = Message::create($request->only(['sender_id', 'recipient_id', 'subject', 'content', 'parent_id']));
+        $message = Message::create($request->only(['sender_id', 'subject', 'content', 'parent_id']));
+
+        // Attach the recipients
+        $message->recipients()->attach($request->recipient_id);
+
 
         if ($request->hasFile('attachments')) {
             foreach ($request->file('attachments') as $file) {
@@ -62,10 +73,8 @@ class MessageController
      */
     public function show(Message $message)
     {
-        if (is_null($message->read_at)) {
-            $message->update(['read_at' => now()]);
-        }
-        $message->load(['sender', 'recipient', 'attachments']);
+        $this->markAsRead($message);
+        $message->load(['sender', 'recipients', 'attachments']);
         return view('messages.show', compact('message'));
     }
 
@@ -114,9 +123,13 @@ class MessageController
 
     public function markAsRead(Message $message)
     {
-        if (is_null($message->read_at)) {
-            $message->update(['read_at' => now()]);
-        }
+
+        $user = Auth::user();
+
+        DB::table('message_recipients')
+            ->where('message_id', $message->id)
+            ->where('recipient_id', $user->id)
+            ->update(['read_at' => now()]);
 
         return redirect()->route('messages.index')->with('success', 'Message marked as read.');
     }
