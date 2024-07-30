@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\FailedRowsExport;
+use App\Imports\PersonsImport;
 use App\Models\Area;
 use App\Models\Person;
 use App\Models\User;
@@ -14,6 +16,7 @@ use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\View\View;
+use Maatwebsite\Excel\Facades\Excel;
 
 class PersonController
 {
@@ -356,5 +359,24 @@ class PersonController
         return response()->json([
             'code' => 302
         ]);
+    }
+
+    public function import(Request $request)
+    {
+        $request->validate([
+            'file' => 'required|mimes:xlsx,csv'
+        ]);
+
+        $file = $request->file('file');
+        Excel::import(new PersonsImport($request->area_id), $file);
+
+        $failedRows = Session::get('failedRows', []);
+
+        if (!empty($failedRows)) {
+            return Excel::download(new FailedRowsExport($failedRows), 'failed_rows.xlsx');
+        }
+
+
+        return redirect()->back()->with('success', 'Data imported successfully.');
     }
 }

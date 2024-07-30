@@ -21,6 +21,55 @@
                                    data-placement="left">
                                     إضافة جديد
                                 </a>
+
+                                <a href="" class="btn btn-success btn-sm float-right mr-3"
+                                   data-toggle="modal" data-target="#importPersonsModal"
+                                   data-placement="left">
+                                     إستيراد
+                                </a>
+
+                                <!-- Modal -->
+                                <div class="modal fade" id="importPersonsModal" tabindex="-1" role="dialog" aria-labelledby="importPersonsModalLabel" aria-hidden="true">
+                                    <div class="modal-dialog" role="document">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title" id="importPersonsModalLabel">إستيراد من ملف اكسل</h5>
+                                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                    <span aria-hidden="true">&times;</span>
+                                                </button>
+                                            </div>
+
+                                            <form action="{{ route('user.import') }}" method="POST" enctype="multipart/form-data">
+                                                @csrf
+                                                <div class="form-group mb-2 mb20">
+                                                    <label for="area_id" class="form-label">المنطقة</label>
+                                                    <select name="area_id" class="form-control" id="area_id" required>
+                                                        @foreach(\App\Models\Area::all() as $area)
+                                                            <option
+                                                                value="{{ $area->id }}">{{ $area->name }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                    {!! $errors->first('area_id', '<div class="invalid-feedback" roles="alert"><strong>:message</strong></div>') !!}
+                                                </div>
+
+                                                <div class="modal-body">
+                                                    <input type="file" name="file" accept=".xlsx,.csv">
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="submit" class="btn btn-primary">استيراد</button>
+                                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">إلغاء</button>
+                                                </div>
+                                            </form>
+
+                                        </div>
+                                    </div>
+                                </div>
+{{--                                <form action="{{ route('user.import') }}" method="POST" enctype="multipart/form-data">--}}
+{{--                                    @csrf--}}
+{{--                                    <input type="file" name="file" accept=".xlsx,.csv">--}}
+{{--                                    <button type="submit">Import</button>--}}
+{{--                                </form>--}}
+
                             </div>
                         </div>
                     </div>

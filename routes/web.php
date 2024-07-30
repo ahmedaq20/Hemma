@@ -89,26 +89,29 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     Route::put('/users/{id}/status', [\App\Http\Controllers\PersonController::class, 'changeStatus']);
+
+    Route::post('/import', [\App\Http\Controllers\PersonController::class, 'import'])->name('user.import');
+
 });
 
 require __DIR__.'/auth.php';
 
-Route::get('create/permission', function (){
-    return null;
-
-    $permissionName = 'data-check';
-    $guardName = 'web';
-
-    // Check if the permission exists, if not, create it
-    if (!\Spatie\Permission\Models\Permission::where('name', $permissionName)->where('guard_name', $guardName)->exists()) {
-        \Spatie\Permission\Models\Permission::create(['name' => $permissionName, 'guard_name' => $guardName]);
-    }
-
-    // Find the role by name
-    $role = \Spatie\Permission\Models\Role::findByName('مدير النظام', $guardName);
-
-    // Give the permission to the role
-    $role->givePermissionTo($permissionName);
-
-    return 'Permission assigned successfully!';
-});
+//Route::get('create/permission', function (){
+//    return null;
+//
+//    $permissionName = 'data-check';
+//    $guardName = 'web';
+//
+//    // Check if the permission exists, if not, create it
+//    if (!\Spatie\Permission\Models\Permission::where('name', $permissionName)->where('guard_name', $guardName)->exists()) {
+//        \Spatie\Permission\Models\Permission::create(['name' => $permissionName, 'guard_name' => $guardName]);
+//    }
+//
+//    // Find the role by name
+//    $role = \Spatie\Permission\Models\Role::findByName('مدير النظام', $guardName);
+//
+//    // Give the permission to the role
+//    $role->givePermissionTo($permissionName);
+//
+//    return 'Permission assigned successfully!';
+//});

@@ -13,12 +13,12 @@ return new class extends Migration
     {
         Schema::create('people', function (Blueprint $table) {
             $table->id();
-            $table->integer('id_number')->unique();
+            $table->string('id_number')->unique();
             $table->string('f_name');
             $table->string('s_name');
             $table->string('g_name');
             $table->string('l_name');
-            $table->integer('wife_id_number')->nullable();
+            $table->string('wife_id_number')->nullable();
             $table->integer('family_number');
             $table->string('address')->nullable();
             $table->string('phone')->nullable()->unique();
