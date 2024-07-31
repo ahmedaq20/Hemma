@@ -35,7 +35,7 @@
                         </td>
                         <td>{{ $message->sender->name }} @if($message->sender_id === Auth::user()->id) (أنت)@endif</td>
                         <td>{{ \Illuminate\Support\Str::words($message->subject, 15) }}</td>
-                        <td style="text-align: end;">{{ $message->created_at->format('M d H:i') }}</td>
+                        <td style="text-align: end;">{{ $message->created_at->format('M d H:i A') }}</td>
                         <td style="text-align: end;">
                             @if(is_null($message->read_at))
                                 <form action="{{ route('messages.markAsRead', $message) }}" method="POST" style="display:inline-block;">

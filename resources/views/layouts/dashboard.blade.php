@@ -84,6 +84,15 @@
         @yield('style')
     </style>
 
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <style>
+        #map {
+            height: 500px;
+            width: 100%;
+        }
+    </style>
+
     @livewireStyles
 </head>
 <body>
@@ -415,6 +424,107 @@
 <script src="https://cdn.rtlcss.com/bootstrap/v4.0.0/js/bootstrap.min.js"></script>
 
 <script src="https://cdn.datatables.net/2.0.8/js/dataTables.min.js"></script>
+
+
+{{--<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>--}}
+{{--<script>--}}
+{{--    // Initialize the map--}}
+{{--    var map = L.map('map').setView([31.3536, 34.2997], 13);--}}
+
+{{--    // Add a tile layer to the map--}}
+{{--    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {--}}
+{{--        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'--}}
+{{--    }).addTo(map);--}}
+
+{{--    // Define the coordinates for the box--}}
+{{--    var bounds = [[31.3536, 34.2997], [31.3536, 34.2997]];--}}
+
+{{--    // Add a rectangle to the map using the coordinates--}}
+{{--    L.rectangle(bounds, {color: "#ff7800", weight: 1}).addTo(map);--}}
+
+{{--    // Fit the map to the rectangle's bounds--}}
+{{--    map.fitBounds(bounds);--}}
+{{--</script>--}}
+
+
+
+
+{{--<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDIJ9XX2ZvRKCJcFRrl-lRanEtFUow4piM"></script>--}}
+{{--<script>--}}
+{{--    // Convert coordinates to decimal--}}
+{{--    const lat = 31.3536;--}}
+{{--    const lng = 34.2997;--}}
+
+{{--    // Initialize the map--}}
+{{--    function initMap() {--}}
+{{--        var center = {lat: lat, lng: lng};--}}
+{{--        var map = new google.maps.Map(document.getElementById('map'), {--}}
+{{--            zoom: 13,--}}
+{{--            center: center--}}
+{{--        });--}}
+
+{{--        // Define the coordinates for the box (adjust as necessary)--}}
+{{--        var bounds = {--}}
+{{--            north: lat + 0.01,--}}
+{{--            south: lat - 0.01,--}}
+{{--            east: lng + 0.01,--}}
+{{--            west: lng - 0.01--}}
+{{--        };--}}
+
+{{--        // Add a rectangle to the map--}}
+{{--        var rectangle = new google.maps.Rectangle({--}}
+{{--            bounds: bounds,--}}
+{{--            editable: true,--}}
+{{--            draggable: true--}}
+{{--        });--}}
+
+{{--        rectangle.setMap(map);--}}
+{{--        map.fitBounds(rectangle.getBounds());--}}
+{{--    }--}}
+
+{{--    // Load the map--}}
+{{--    window.onload = initMap;--}}
+{{--</script>--}}
+
+
+<script>
+    // Initialize the map
+    function initMap() {
+        var map = new google.maps.Map(document.getElementById('map'), {
+            zoom: 13,
+            mapTypeId: 'satellite',
+            center: {lat: 31.364045, lng: 34.320431}
+        });
+
+        // Define the coordinates for the path
+        var pathCoordinates = [
+
+            {lat: 31.368918, lng: 34.311504},
+            {lat: 31.374817, lng: 34.305711},
+            {lat: 31.377858, lng: 34.300861},
+            {lat: 31.389472, lng: 34.315925},
+            {lat: 31.385699, lng: 34.315882},
+            {lat: 31.377565, lng: 34.324851},
+            {lat: 31.368918, lng: 34.311504},
+        ];
+
+        // Create the path
+        var path = new google.maps.Polyline({
+            path: pathCoordinates,
+            geodesic: true,
+            strokeColor: '#FF0000',
+            strokeOpacity: 1.0,
+            strokeWeight: 2
+        });
+
+        path.setMap(map);
+    }
+
+    // Load the map
+    keylessGoogleMapsApi({ callback: initMap });
+</script>
+<script src="https://cdn.jsdelivr.net/gh/somanchiu/Keyless-Google-Maps-API@v6.6/mapsJavaScriptAPI.js" async defer></script>
+
 
 <script !src="">
 

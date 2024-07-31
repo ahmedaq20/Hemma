@@ -301,9 +301,9 @@
 
             <div class="col-md-6">
                 <div class="form-group mb-2 mb20">
-                    <label for="phone2" class="form-label">رقم جوال بديل</label>
+                    <label for="phone2" class="form-label">اسم المندوب</label>
                     <input type="text" name="phone2" class="form-control @error('phone2') is-invalid @enderror"
-                           value="{{ old('phone2', $person?->phone2) }}" id="phone2" placeholder="رقم جوال بديل">
+                           value="{{ old('phone2', $person?->phone2) }}" id="phone2" placeholder="اسم المندوب">
                     {!! $errors->first('phone2', '<div class="invalid-feedback" roles="alert"><strong>:message</strong></div>') !!}
                 </div>
             </div>

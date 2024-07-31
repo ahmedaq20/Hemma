@@ -31,10 +31,16 @@ class PersonsImport implements ToModel
                 return null;
             }
 
+            $existingPerson = Person::where('id_number', $row[2])->first();
+            if ($existingPerson) {
+                $this->failedRows[] = array_merge($row, ['هذا المستفيد موجود مسبقاً']);
+                return null;
+            }
+
             $address = \Illuminate\Support\Facades\DB::table('gov')->where('id_gov', $person[0]->gov_id)->get('name_gov')[0]->name_gov . " - " . $person[0]->live;
 
-            $existingUser = Person::where('phone', $row[5])->first();
-            if ($existingUser) {
+            $existingPhone = Person::where('phone', $row[5])->first();
+            if ($existingPhone) {
                 $this->failedRows[] = array_merge($row, ['رقم الجوال متكرر']);
                 return null;
             }
