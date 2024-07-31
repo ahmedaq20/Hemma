@@ -10,7 +10,7 @@
         <div class="form-group mb-2 mb20">
             <label for="map_paths" class="form-label">حدود المنطقة على الخريطة</label>
             <textarea name="map_paths" class="form-control @error('map_paths') is-invalid @enderror" id="map_paths" required>
-             {{ old('map_paths', isset($area) ? $area->map_paths : '') }}
+             {{ old('map_paths', isset($area) ? json_encode($area->map_paths) : '') }}
             </textarea>
             {!! $errors->first('map_paths', '<div class="invalid-feedback" roles="alert"><strong>:message</strong></div>') !!}
         </div>

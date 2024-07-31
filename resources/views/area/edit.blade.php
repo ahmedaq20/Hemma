@@ -78,7 +78,7 @@
 
     // Initialize the map with existing coordinates if available
     @if(old('map_paths') || isset($area))
-        var existingCoordinates = {!! old('map_paths', isset($area) ? $area->map_paths : '[]') !!};
+        var existingCoordinates = {!! old('map_paths', $area->map_paths ?? []) ?: '[]' !!};
         if (existingCoordinates.length > 0) {
         var latlngs = existingCoordinates.map(function(coord) {
         return L.latLng(coord.lat, coord.lng);
