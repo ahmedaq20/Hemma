@@ -25,7 +25,11 @@ class Area extends Model
      *
      * @var array<int, string>
      */
-    protected $fillable = ['name'];
+    protected $fillable = ['name', 'map_paths'];
+
+    protected $casts = [
+        'map_paths' => 'array'
+    ];
 
     public function users()
     {

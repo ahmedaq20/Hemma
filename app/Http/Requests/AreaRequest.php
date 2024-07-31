@@ -23,6 +23,7 @@ class AreaRequest extends FormRequest
     {
         return [
 			'name' => 'required|string',
+            'map_paths' => 'required|json'
         ];
     }
 }

@@ -15,9 +15,11 @@
     <link rel="icon" type="image/png" href="{{ asset('assets/front/img/favicon.ico') }}"/>
 
     <link rel="stylesheet" href="https://cdn.datatables.net/2.0.8/css/dataTables.dataTables.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/tinymce/7.2.1/tinymce.min.js" integrity="sha512-zmlLhIesl+uwwzjoUz/izUsSjAMVb/7fH2ffCbJvYLepAvdvAq1T6ev9edZR8jwRKfM0OTaUyFVO1D7wAwXCEw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tinymce/7.2.1/tinymce.min.js"
+            integrity="sha512-zmlLhIesl+uwwzjoUz/izUsSjAMVb/7fH2ffCbJvYLepAvdvAq1T6ev9edZR8jwRKfM0OTaUyFVO1D7wAwXCEw=="
+            crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             tinymce.init({
                 selector: 'textarea#content',
                 width: 2000,
@@ -85,9 +87,9 @@
     </style>
 
 
-    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
     <style>
-        #map {
+        #map, #mapforpath {
             height: 500px;
             width: 100%;
         }
@@ -158,65 +160,65 @@
                             <a class="dropdown-item" href="#">قائمة البريد</a>
                         </div>
                     </li>
-{{--                    <li class="nav-item dropdown hidden-caret">--}}
-{{--                        <a class="nav-link dropdown-toggle" style="padding: 0 0 0 20px;" href="#" id="navbarDropdown"--}}
-{{--                           role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">--}}
-{{--                            <i class="la la-bell"></i>--}}
-{{--                            --}}{{--                            <span class="notification">3</span>--}}
-{{--                        </a>--}}
-{{--                        <ul class="dropdown-menu notif-box" aria-labelledby="navbarDropdown">--}}
-{{--                            <li>--}}
-{{--                                <div class="dropdown-title">ليس هناك إشعارات</div>--}}
-{{--                            </li>--}}
-{{--                            --}}{{--                            <li>--}}
-{{--                            --}}{{--                                <div class="notif-center">--}}
-{{--                            --}}{{--                                    <a href="#">--}}
-{{--                            --}}{{--                                        <div class="notif-icon notif-primary"><i class="la la-user-plus"></i></div>--}}
-{{--                            --}}{{--                                        <div class="notif-content">--}}
-{{--                            --}}{{--												<span class="block">--}}
-{{--                            --}}{{--													New user registered--}}
-{{--                            --}}{{--												</span>--}}
-{{--                            --}}{{--                                            <span class="time">5 minutes ago</span>--}}
-{{--                            --}}{{--                                        </div>--}}
-{{--                            --}}{{--                                    </a>--}}
-{{--                            --}}{{--                                    <a href="#">--}}
-{{--                            --}}{{--                                        <div class="notif-icon notif-success"><i class="la la-comment"></i></div>--}}
-{{--                            --}}{{--                                        <div class="notif-content">--}}
-{{--                            --}}{{--												<span class="block">--}}
-{{--                            --}}{{--													Rahmad commented on Admin--}}
-{{--                            --}}{{--												</span>--}}
-{{--                            --}}{{--                                            <span class="time">12 minutes ago</span>--}}
-{{--                            --}}{{--                                        </div>--}}
-{{--                            --}}{{--                                    </a>--}}
-{{--                            --}}{{--                                    <a href="#">--}}
-{{--                            --}}{{--                                        <div class="notif-img">--}}
-{{--                            --}}{{--                                            <img src="{{ asset('assets/dashboard/img/profile2.jpg') }}"--}}
-{{--                            --}}{{--                                                 alt="Img Profile">--}}
-{{--                            --}}{{--                                        </div>--}}
-{{--                            --}}{{--                                        <div class="notif-content">--}}
-{{--                            --}}{{--												<span class="block">--}}
-{{--                            --}}{{--													Reza send messages to you--}}
-{{--                            --}}{{--												</span>--}}
-{{--                            --}}{{--                                            <span class="time">12 minutes ago</span>--}}
-{{--                            --}}{{--                                        </div>--}}
-{{--                            --}}{{--                                    </a>--}}
-{{--                            --}}{{--                                    <a href="#">--}}
-{{--                            --}}{{--                                        <div class="notif-icon notif-danger"><i class="la la-heart"></i></div>--}}
-{{--                            --}}{{--                                        <div class="notif-content">--}}
-{{--                            --}}{{--												<span class="block">--}}
-{{--                            --}}{{--													Farrah liked Admin--}}
-{{--                            --}}{{--												</span>--}}
-{{--                            --}}{{--                                            <span class="time">17 minutes ago</span>--}}
-{{--                            --}}{{--                                        </div>--}}
-{{--                            --}}{{--                                    </a>--}}
-{{--                            --}}{{--                                </div>--}}
-{{--                            --}}{{--                            </li>--}}
-{{--                            --}}{{--                            <li>--}}
-{{--                            --}}{{--                                <a class="see-all" href="javascript:void(0);"> <strong>See all notifications</strong> <i--}}
-{{--                            --}}{{--                                        class="la la-angle-right"></i> </a>--}}
-{{--                            --}}{{--                            </li>--}}
-{{--                        </ul>--}}
-{{--                    </li>--}}
+                    {{--                    <li class="nav-item dropdown hidden-caret">--}}
+                    {{--                        <a class="nav-link dropdown-toggle" style="padding: 0 0 0 20px;" href="#" id="navbarDropdown"--}}
+                    {{--                           role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">--}}
+                    {{--                            <i class="la la-bell"></i>--}}
+                    {{--                            --}}{{--                            <span class="notification">3</span>--}}
+                    {{--                        </a>--}}
+                    {{--                        <ul class="dropdown-menu notif-box" aria-labelledby="navbarDropdown">--}}
+                    {{--                            <li>--}}
+                    {{--                                <div class="dropdown-title">ليس هناك إشعارات</div>--}}
+                    {{--                            </li>--}}
+                    {{--                            --}}{{--                            <li>--}}
+                    {{--                            --}}{{--                                <div class="notif-center">--}}
+                    {{--                            --}}{{--                                    <a href="#">--}}
+                    {{--                            --}}{{--                                        <div class="notif-icon notif-primary"><i class="la la-user-plus"></i></div>--}}
+                    {{--                            --}}{{--                                        <div class="notif-content">--}}
+                    {{--                            --}}{{--												<span class="block">--}}
+                    {{--                            --}}{{--													New user registered--}}
+                    {{--                            --}}{{--												</span>--}}
+                    {{--                            --}}{{--                                            <span class="time">5 minutes ago</span>--}}
+                    {{--                            --}}{{--                                        </div>--}}
+                    {{--                            --}}{{--                                    </a>--}}
+                    {{--                            --}}{{--                                    <a href="#">--}}
+                    {{--                            --}}{{--                                        <div class="notif-icon notif-success"><i class="la la-comment"></i></div>--}}
+                    {{--                            --}}{{--                                        <div class="notif-content">--}}
+                    {{--                            --}}{{--												<span class="block">--}}
+                    {{--                            --}}{{--													Rahmad commented on Admin--}}
+                    {{--                            --}}{{--												</span>--}}
+                    {{--                            --}}{{--                                            <span class="time">12 minutes ago</span>--}}
+                    {{--                            --}}{{--                                        </div>--}}
+                    {{--                            --}}{{--                                    </a>--}}
+                    {{--                            --}}{{--                                    <a href="#">--}}
+                    {{--                            --}}{{--                                        <div class="notif-img">--}}
+                    {{--                            --}}{{--                                            <img src="{{ asset('assets/dashboard/img/profile2.jpg') }}"--}}
+                    {{--                            --}}{{--                                                 alt="Img Profile">--}}
+                    {{--                            --}}{{--                                        </div>--}}
+                    {{--                            --}}{{--                                        <div class="notif-content">--}}
+                    {{--                            --}}{{--												<span class="block">--}}
+                    {{--                            --}}{{--													Reza send messages to you--}}
+                    {{--                            --}}{{--												</span>--}}
+                    {{--                            --}}{{--                                            <span class="time">12 minutes ago</span>--}}
+                    {{--                            --}}{{--                                        </div>--}}
+                    {{--                            --}}{{--                                    </a>--}}
+                    {{--                            --}}{{--                                    <a href="#">--}}
+                    {{--                            --}}{{--                                        <div class="notif-icon notif-danger"><i class="la la-heart"></i></div>--}}
+                    {{--                            --}}{{--                                        <div class="notif-content">--}}
+                    {{--                            --}}{{--												<span class="block">--}}
+                    {{--                            --}}{{--													Farrah liked Admin--}}
+                    {{--                            --}}{{--												</span>--}}
+                    {{--                            --}}{{--                                            <span class="time">17 minutes ago</span>--}}
+                    {{--                            --}}{{--                                        </div>--}}
+                    {{--                            --}}{{--                                    </a>--}}
+                    {{--                            --}}{{--                                </div>--}}
+                    {{--                            --}}{{--                            </li>--}}
+                    {{--                            --}}{{--                            <li>--}}
+                    {{--                            --}}{{--                                <a class="see-all" href="javascript:void(0);"> <strong>See all notifications</strong> <i--}}
+                    {{--                            --}}{{--                                        class="la la-angle-right"></i> </a>--}}
+                    {{--                            --}}{{--                            </li>--}}
+                    {{--                        </ul>--}}
+                    {{--                    </li>--}}
                     <li class="nav-item dropdown">
                         <a class="dropdown-toggle profile-pic" data-toggle="dropdown" href="#" aria-expanded="false">
                             <span>{{ \Illuminate\Support\Facades\Auth::getUser()->name }}</span></span> </a>
@@ -326,12 +328,12 @@
                     </li>
                 @endcan
 
-                    <li class="nav-item @if(Str::contains(request()->url(), 'messages')) active @endif">
-                        <a href="{{ route('messages.index') }}">
-                            <i class="la la-envelope"></i>
-                            <p>البريد والمراسلات</p>
-                        </a>
-                    </li>
+                <li class="nav-item @if(Str::contains(request()->url(), 'messages')) active @endif">
+                    <a href="{{ route('messages.index') }}">
+                        <i class="la la-envelope"></i>
+                        <p>البريد والمراسلات</p>
+                    </a>
+                </li>
 
 
                 <div class="dropdown-divider"></div>
@@ -425,68 +427,6 @@
 
 <script src="https://cdn.datatables.net/2.0.8/js/dataTables.min.js"></script>
 
-
-{{--<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>--}}
-{{--<script>--}}
-{{--    // Initialize the map--}}
-{{--    var map = L.map('map').setView([31.3536, 34.2997], 13);--}}
-
-{{--    // Add a tile layer to the map--}}
-{{--    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {--}}
-{{--        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'--}}
-{{--    }).addTo(map);--}}
-
-{{--    // Define the coordinates for the box--}}
-{{--    var bounds = [[31.3536, 34.2997], [31.3536, 34.2997]];--}}
-
-{{--    // Add a rectangle to the map using the coordinates--}}
-{{--    L.rectangle(bounds, {color: "#ff7800", weight: 1}).addTo(map);--}}
-
-{{--    // Fit the map to the rectangle's bounds--}}
-{{--    map.fitBounds(bounds);--}}
-{{--</script>--}}
-
-
-
-
-{{--<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDIJ9XX2ZvRKCJcFRrl-lRanEtFUow4piM"></script>--}}
-{{--<script>--}}
-{{--    // Convert coordinates to decimal--}}
-{{--    const lat = 31.3536;--}}
-{{--    const lng = 34.2997;--}}
-
-{{--    // Initialize the map--}}
-{{--    function initMap() {--}}
-{{--        var center = {lat: lat, lng: lng};--}}
-{{--        var map = new google.maps.Map(document.getElementById('map'), {--}}
-{{--            zoom: 13,--}}
-{{--            center: center--}}
-{{--        });--}}
-
-{{--        // Define the coordinates for the box (adjust as necessary)--}}
-{{--        var bounds = {--}}
-{{--            north: lat + 0.01,--}}
-{{--            south: lat - 0.01,--}}
-{{--            east: lng + 0.01,--}}
-{{--            west: lng - 0.01--}}
-{{--        };--}}
-
-{{--        // Add a rectangle to the map--}}
-{{--        var rectangle = new google.maps.Rectangle({--}}
-{{--            bounds: bounds,--}}
-{{--            editable: true,--}}
-{{--            draggable: true--}}
-{{--        });--}}
-
-{{--        rectangle.setMap(map);--}}
-{{--        map.fitBounds(rectangle.getBounds());--}}
-{{--    }--}}
-
-{{--    // Load the map--}}
-{{--    window.onload = initMap;--}}
-{{--</script>--}}
-
-
 <script>
     // Initialize the map
     function initMap() {
@@ -496,17 +436,80 @@
             center: {lat: 31.364045, lng: 34.320431}
         });
 
-        // Define the coordinates for the path
-        var pathCoordinates = [
 
-            {lat: 31.368918, lng: 34.311504},
-            {lat: 31.374817, lng: 34.305711},
-            {lat: 31.377858, lng: 34.300861},
-            {lat: 31.389472, lng: 34.315925},
-            {lat: 31.385699, lng: 34.315882},
-            {lat: 31.377565, lng: 34.324851},
-            {lat: 31.368918, lng: 34.311504},
-        ];
+        @if(isset(Auth::user()->area->map_paths)))
+        var pathCoordinates = @json(Auth::user()->area->map_paths)
+        @else
+        var pathCoordinates = [
+            {"lat": 31.294994806126663, "lng": 34.31552633643151}, {
+                "lat": 31.293108505079832,
+                "lng": 34.302594065666206
+            }, {"lat": 31.294122711731884, "lng": 34.29396808147431}, {
+                "lat": 31.298318087936106,
+                "lng": 34.286671131849296
+            }, {"lat": 31.303253518138032, "lng": 34.28237959742547}, {
+                "lat": 31.30788848477748,
+                "lng": 34.27988782525063
+            }, {"lat": 31.309654753837023, "lng": 34.281358681619174}, {
+                "lat": 31.31438593448948,
+                "lng": 34.27279874682427
+            }, {"lat": 31.31433408957658, "lng": 34.270475953817375}, {
+                "lat": 31.31335733754123,
+                "lng": 34.26780045032502
+            }, {"lat": 31.309602619869437, "lng": 34.26159046590328}, {
+                "lat": 31.309204882579085,
+                "lng": 34.25899727270007
+            }, {"lat": 31.309614650787605, "lng": 34.25666643306614}, {
+                "lat": 31.31046626401891,
+                "lng": 34.25518736243249
+            }, {"lat": 31.318908075969144, "lng": 34.24661485478282}, {
+                "lat": 31.32233362257124,
+                "lng": 34.243666268885136
+            }, {"lat": 31.323480408153692, "lng": 34.243333591148264}, {
+                "lat": 31.324367768305578,
+                "lng": 34.243305763229735
+            }, {"lat": 31.32544543459009, "lng": 34.243476754054434}, {
+                "lat": 31.326225233122923,
+                "lng": 34.24371865577996
+            }, {"lat": 31.32712201850989, "lng": 34.24421142786741}, {
+                "lat": 31.335733873604134,
+                "lng": 34.251652881503105
+            }, {"lat": 31.342589917307635, "lng": 34.242738895118244}, {
+                "lat": 31.402039443113456,
+                "lng": 34.31116104125977
+            }, {"lat": 31.39995839916716, "lng": 34.3136963993311}, {
+                "lat": 31.400154142890315,
+                "lng": 34.315415695309646
+            }, {"lat": 31.392680392172462, "lng": 34.32025708258152}, {
+                "lat": 31.39023523183233,
+                "lng": 34.32234115898609
+            }, {"lat": 31.39120374446229, "lng": 34.3303624726832}, {
+                "lat": 31.391149938467155,
+                "lng": 34.33227740228176
+            }, {"lat": 31.390599140748893, "lng": 34.333661589771516}, {
+                "lat": 31.384773709746984,
+                "lng": 34.34100908227265
+            }, {"lat": 31.37859526983935, "lng": 34.334834218025215}, {
+                "lat": 31.37479277483546,
+                "lng": 34.332424253225334
+            }, {"lat": 31.370577332901483, "lng": 34.33188647031785}, {
+                "lat": 31.355892515539033,
+                "lng": 34.32705447077752
+            }, {"lat": 31.34972921323467, "lng": 34.31858941912652}, {
+                "lat": 31.346228497562265,
+                "lng": 34.315051585435874
+            }, {"lat": 31.34070199220661, "lng": 34.31341342628002}, {
+                "lat": 31.337226713569105,
+                "lng": 34.30969052016736
+            }, {"lat": 31.32854626082491, "lng": 34.312433414161205}, {
+                "lat": 31.320393735940748,
+                "lng": 34.31548576802015
+            }, {"lat": 31.307688252056266, "lng": 34.31642085313798}, {
+                "lat": 31.295639417362075,
+                "lng": 34.315392225980766
+            }];
+        @endif
+
 
         // Create the path
         var path = new google.maps.Polyline({
@@ -521,9 +524,14 @@
     }
 
     // Load the map
-    keylessGoogleMapsApi({ callback: initMap });
+    keylessGoogleMapsApi({callback: initMap});
 </script>
 <script src="https://cdn.jsdelivr.net/gh/somanchiu/Keyless-Google-Maps-API@v6.6/mapsJavaScriptAPI.js" async defer></script>
+
+
+<script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css" />
 
 
 <script !src="">

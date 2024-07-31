@@ -39,7 +39,8 @@
                                                 </button>
                                             </div>
 
-                                            <form action="{{ route('user.import') }}" method="POST" enctype="multipart/form-data">
+                                            @if(Auth::user()->hasRole('مدير النظام'))
+                                                <form action="{{ route('user.import') }}" method="POST" enctype="multipart/form-data">
                                                 @csrf
                                                 <div class="form-group mb-2 mb20">
                                                     <label for="area_id" class="form-label">المنطقة</label>
@@ -60,7 +61,7 @@
                                                     <button type="button" class="btn btn-secondary" data-dismiss="modal">إلغاء</button>
                                                 </div>
                                             </form>
-
+                                            @endif
                                         </div>
                                     </div>
                                 </div>
