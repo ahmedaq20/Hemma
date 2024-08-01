@@ -31,6 +31,12 @@ class PersonsImport implements ToModel
                 return null;
             }
 
+            $wife = \Illuminate\Support\Facades\DB::select("SELECT * FROM sgaza WHERE id = ?", [$row[4]]);
+            if (empty($wife)) {
+                $this->failedRows[] = array_merge($row, ['الزوجة غير موجودة في السجل المدني']);
+                return null;
+            }
+
             $existingPerson = Person::where('id_number', $row[2])->first();
             if ($existingPerson) {
                 $this->failedRows[] = array_merge($row, ['هذا المستفيد موجود مسبقاً']);
@@ -62,16 +68,16 @@ class PersonsImport implements ToModel
                 'older_number' => $row[12],
                 'address' => $address,
                 'phone' => $row[5],
-                'phone2' => null,
+                'phone2' => $row[15],
                 'area_id' => $this->area_id,
                 'class' => 'A',
                 'status' => 'not-approved',
-                'social_status' => 'married',
+                'social_status' => $row[4] ? 'married' : 'unmarried',
                 'health_status' => 'good',
                 'created_by' => Auth::user()->id,
                 'male_number' => $row[6],
                 'female_number' => $row[7],
-                'zone' => null,
+                'zone' => $row[14],
             ]);
 
         }catch (\Exception $e){
