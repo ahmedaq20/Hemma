@@ -437,7 +437,7 @@
         });
 
 
-        @if(isset(Auth::user()->area->map_paths)))
+        @if(isset(Auth::user()->area->map_paths))
         var pathCoordinates = @json(Auth::user()->area->map_paths)
         @else
         var pathCoordinates = [
