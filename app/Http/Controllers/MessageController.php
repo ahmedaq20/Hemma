@@ -20,6 +20,7 @@ class MessageController
 
         $messages = Message::whereHas('recipients', function ($query) use ($userId) {
             $query->where('recipient_id', $userId);
+            $query->where('parent_id', null);
         })->orderby('created_at', 'desc')->get();
 
         return view('messages.index', compact('messages'));
@@ -45,7 +46,6 @@ class MessageController
             'recipient_id.*' => 'exists:users,id',
             'subject' => 'required|string|max:255',
             'content' => 'string',
-            'attachments.*' => 'file',
         ]);
 
         $message = Message::create($request->only(['sender_id', 'subject', 'content', 'parent_id']));
@@ -131,6 +131,6 @@ class MessageController
             ->where('recipient_id', $user->id)
             ->update(['read_at' => now()]);
 
-        return redirect()->route('messages.index')->with('success', 'Message marked as read.');
+        return redirect()->route('messages.index');
     }
 }

@@ -37,15 +37,15 @@
                         <td>{{ \Illuminate\Support\Str::words($message->subject, 15) }}</td>
                         <td style="text-align: end;">{{ $message->created_at->format('M d H:i A') }}</td>
                         <td style="text-align: end;">
-                            @if(is_null($message->read_at))
-                                <form action="{{ route('messages.markAsRead', $message) }}" method="POST" style="display:inline-block;">
-                                    @csrf
-                                    @method('PATCH')
-                                    <button type="submit" class="btn btn-outline-dark">
-                                        <i class="la la-eye"></i>
-                                    </button>
-                                </form>
-                            @endif
+{{--                            @if(is_null($message->read_at))--}}
+{{--                                <form action="{{ route('messages.markAsRead', $message) }}" method="POST" style="display:inline-block;">--}}
+{{--                                    @csrf--}}
+{{--                                    @method('PATCH')--}}
+{{--                                    <button type="submit" class="btn btn-outline-dark">--}}
+{{--                                        <i class="la la-eye"></i>--}}
+{{--                                    </button>--}}
+{{--                                </form>--}}
+{{--                            @endif--}}
                             <form action="{{ route('messages.destroy', $message) }}" method="POST" style="display:inline-block;">
                                 @csrf
                                 @method('DELETE')
