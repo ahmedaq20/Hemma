@@ -9,6 +9,9 @@ use Illuminate\Support\Facades\Session;
 Route::get('/', function () {
     return view('home');
 });
+Route::get('/donation', function () {
+    return view('donation');
+});
 
 Route::middleware('auth')->group(function () {
 

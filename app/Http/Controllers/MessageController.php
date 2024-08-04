@@ -56,7 +56,7 @@ class MessageController
 
         if ($request->hasFile('attachments')) {
             foreach ($request->file('attachments') as $file) {
-                $path = $file->store('attachments');
+                $path = $file->store('attachments' , 'public');
                 Attachment::create([
                     'message_id' => $message->id,
                     'file_path' => $path,

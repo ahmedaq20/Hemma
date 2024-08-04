@@ -24,7 +24,7 @@
                                 <h3 class="modal-title" id="exampleModalLabel">تبرع لأطفال غزة</h3>
                                 <p>ساهم في دعم مشاريع الأيتام وتوفير حياة كريمة لهم تبعث في نفوسهم الطمأنينة والاستقرار في مختلف مناطق غزة</p>
                                 <p>إغاثة غزة، شعور لا بد أنه راود ضمير كل إنسان حي، فما يحدث في  قطاع غزة لا يمكن وصفه، وما يبث إلى العالم هو كارثة حقيقية لا يتخيلها عقل، فكيف هو الأمر في الواقع؟ وكيف يستطيع أهل غزة الصمود والنجاة؟!</p>
-                                <a class="side-donate-btn" href="#" style="background-color: #ff151a">
+                                <a class="side-donate-btn" href="{{ url('/donation') }}" style="background-color: #ff151a">
                                     تبرع
                                     <i class="icofont-heart-alt"></i>
                                 </a>

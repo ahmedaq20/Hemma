@@ -200,7 +200,7 @@
                         </li>
                     </ul>
                     <div class="side-nav">
-                        <a class="donate-btn" href="#">
+                        <a class="donate-btn" href="{{ url('/donation') }}">
                             تبرع
                             <i class="icofont-heart-alt"></i>
                         </a>
