@@ -56,7 +56,15 @@ class MessageController
 
         if ($request->hasFile('attachments')) {
             foreach ($request->file('attachments') as $file) {
-                $path = $file->store('attachments' , 'public');
+                // Generate a unique file name with original name and current timestamp
+                $filename = pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
+                $extension = $file->getClientOriginalExtension();
+                $uniqueFileName = $filename . '_' . time() . '.' . $extension;
+
+                // Store the file in the public disk
+                $path = $file->storeAs('attachments', $uniqueFileName, 'public');
+
+                // Save the file path in the database
                 Attachment::create([
                     'message_id' => $message->id,
                     'file_path' => $path,
