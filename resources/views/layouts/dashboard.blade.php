@@ -311,6 +311,16 @@
                         </a>
                     </li>
                 @endcan
+
+
+                <li class="nav-item @if(Str::contains(request()->url(), 'members')) active @endif">
+                    <a href="{{ route('members.index') }}">
+                        <i class="la la-users"></i>
+                        <p>أعضاء اللجان</p>
+                    </a>
+                </li>
+
+
                 @can('role-list')
                     <li class="nav-item @if(Str::contains(request()->url(), 'roles')) active @endif">
                         <a href="{{ route('roles.index') }}">

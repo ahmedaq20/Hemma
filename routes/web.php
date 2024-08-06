@@ -22,7 +22,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('people', \App\Http\Controllers\PersonController::class);
     Route::resource('messages', \App\Http\Controllers\MessageController::class);
     Route::patch('messages/{message}/mark-as-read', [\App\Http\Controllers\MessageController::class, 'markAsRead'])->name('messages.markAsRead');
-
+    Route::resource('members', \App\Http\Controllers\MemberController::class);
 
     Route::get('users', [\App\Http\Controllers\UserController::class, 'index'])->name('user.index');
     Route::post('users', [\App\Http\Controllers\UserController::class, 'store'])->name('user.store');

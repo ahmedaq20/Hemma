@@ -70,4 +70,9 @@ class User extends Authenticatable
     {
         return $this->belongsToMany(Message::class, 'message_recipients', 'recipient_id', 'message_id');
     }
+
+    public function members()
+    {
+        return $this->hasMany(Member::class);
+    }
 }

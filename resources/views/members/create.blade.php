@@ -1,4 +1,4 @@
-@extends('layouts.dashboard.old')
+@extends('layouts.dashboard')
 
 @section('template_title')
     إضافة عضو لجنة
@@ -14,8 +14,7 @@
                         <span class="card-title">  إضافة عضو لجنة</span>
                     </div>
                     <div class="card-body bg-white">
-                        <form method="POST" action="{{ route('members.store') }}" role="form"
-                              enctype="multipart/form-data">
+                        <form method="POST" action="{{ route('members.store') }}"  role="form" enctype="multipart/form-data">
                             @csrf
 
                             @include('members.form')

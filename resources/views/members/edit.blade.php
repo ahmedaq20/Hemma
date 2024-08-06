@@ -1,4 +1,4 @@
-@extends('layouts.dashboard.old')
+@extends('layouts.dashboard')
 
 @section('template_title')
     تعديل بيانات عضو لجنة
@@ -14,8 +14,7 @@
                         <span class="card-title">  تعديل بيانات عضو لجنة</span>
                     </div>
                     <div class="card-body bg-white">
-                        <form method="POST" action="{{ route('members.update', $member) }}" role="form"
-                              enctype="multipart/form-data">
+                        <form method="POST" action="{{ route('members.update', $member) }}"  role="form" enctype="multipart/form-data">
                             {{ method_field('PATCH') }}
                             @csrf
 

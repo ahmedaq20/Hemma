@@ -1,4 +1,4 @@
-@extends('layouts.dashboard.old')
+@extends('layouts.dashboard')
 
 @section('template_title')
     أعضاء اللجنة
@@ -9,25 +9,25 @@
     <div style="display: flex; flex-wrap: wrap;justify-content: space-between">
 
 
-        @foreach ($members as $member)
-            <div class="card" style="width: 15rem;">
-                <img src="{{ Storage::url($member->photo) }}" class="card-img-top" alt="...">
-                <div class="card-body">
-                    <h5 class="card-title text-center">{{ $member->name }}</h5>
-                    <p class="card-text">{{ $member->cv }}</p>
-                    <form class="text-center" action="{{ route('members.destroy', $member) }}" method="POST">
-                        <a class="btn" style="border: none;color: green"
-                           href="{{ route('members.edit', $member) }}"><i
-                                    class="fas fa-edit"></i></a>
-                        @csrf
-                        @method('DELETE')
-                        <a type="submit" class="btn" style="border: none; color: red"
-                           onclick="event.preventDefault(); confirm('Are you sure to delete?') ? this.closest('form').submit() : false;">
-                            <i class="fas fa-trash"></i></a>
-                    </form>
-                </div>
+    @foreach ($members as $member)
+        <div class="card" style="width: 15rem;">
+            <img src="{{ Storage::url($member->photo) }}" class="card-img-top" alt="...">
+            <div class="card-body">
+                <h5 class="card-title text-center">{{ $member->name }}</h5>
+                <p class="card-text">{{ $member->cv }}</p>
+                <form class="text-center" action="{{ route('members.destroy', $member) }}" method="POST">
+                    <a class="btn" style="border: none;color: green"
+                       href="{{ route('members.edit', $member) }}"><i
+                            class="fas fa-edit"></i></a>
+                    @csrf
+                    @method('DELETE')
+                    <a type="submit" class="btn" style="border: none; color: red"
+                            onclick="event.preventDefault(); confirm('Are you sure to delete?') ? this.closest('form').submit() : false;">
+                        <i class="fas fa-trash"></i></a>
+                </form>
             </div>
-        @endforeach
+        </div>
+    @endforeach
     </div>
 @endsection
 
