@@ -1,0 +1,393 @@
+@extends('layouts.dashboard')
+
+@section('css')
+
+@endsection
+
+@section('content')
+    <!-- DataTable with Buttons -->
+    <div class="card">
+        <div class="card-datatable table-responsive pt-0">
+            <table class="datatables-basic table">
+                <thead>
+                <tr>
+                    <th></th>
+                    <th></th>
+                    <th>الأسم</th>
+                    <th>الحالة الإحتماعية</th>
+                    <th>رقم هوية الزوجة</th>
+                    <th>عدد أفراد الأسرة</th>
+                    <th>العنوان</th>
+                    <th>رقم الجوال</th>
+                    <th>الحالة</th>
+                    <th></th>
+                </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+
+
+    <!--Change Status  Modal -->
+    <div class="modal fade" id="changeStatusModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel1">إعتماد بيانات مستفيد</h5>
+                        <button
+                            type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div style="text-align: center">
+                            <i class="ti ti-circle-dashed-check text-danger" style="font-size: xxx-large"></i>
+                            <br>
+                            <br>
+                            أنت على وشك قبول بيانات هذا المستفيد
+                            <br>
+                            هل أنت متأكد من صحة بياناته ؟
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">
+                            إلغاء
+                        </button>
+                        <button type="button" class="btn btn-primary">إعتماد</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+@endsection
+
+@section('js')
+    <script !src="">
+        'use strict';
+
+        let fv, offCanvasEl;
+        let areasData = 'api/all-persons';
+
+        document.addEventListener('DOMContentLoaded', function (e) {
+            (function () {
+                const formAddNewRecord = document.getElementById('form-add-new-record');
+
+                setTimeout(() => {
+                    const newRecord = document.querySelector('.create-new');
+
+                    // To open offCanvas, to add new record
+                    if (newRecord) {
+                        newRecord.addEventListener('click', function () {
+                            window.location.href = '{{ route('people.create') }}' ;
+                        });
+                    }
+                }, 200);
+            })();
+        });
+
+        // datatable (jquery)
+        $(function () {
+            var dt_basic_table = $('.datatables-basic'), dt_basic;
+
+            // DataTable with buttons
+            // --------------------------------------------------------------------
+
+            if (dt_basic_table.length) {
+                dt_basic = dt_basic_table.DataTable({
+                    ajax: {
+                        url: areasData,
+                        dataSrc: '' // Use '' if the response is an array
+                    },
+                    columns: [
+                        { data: '' },
+                        { data: 'id' },
+                        { data: '' },
+                        { data: 'social_status' },
+                        { data: 'wife_id_number' },
+                        { data: 'family_number' },
+                        { data: 'address' },
+                        { data: 'phone' },
+                        { data: 'status' },
+                        { data: '' }
+                    ],
+                    columnDefs: [
+                        {
+                            // For Responsive
+                            className: 'control',
+                            orderable: false,
+                            searchable: false,
+                            responsivePriority: 2,
+                            targets: 0,
+                            render: function (data, type, full, meta) {
+                                return '';
+                            }
+                        },
+                        {
+                            // For Checkboxes
+                            targets: 1,
+                            orderable: true,
+                            searchable: true,
+                            responsivePriority: 3,
+                            checkboxes: true,
+                            render: function () {
+                                return '<input type="checkbox" class="dt-checkboxes form-check-input">';
+                            },
+                            checkboxes: {
+                                selectAllRender: '<input type="checkbox" class="form-check-input">'
+                            }
+                        },
+                        {
+                            // Name
+                            targets: 2,
+                            responsivePriority: 3,
+                            searchable: true,
+                            orderable: true,
+                            render: function (data, type, full, meta){
+                                var $name = full['f_name'] + ' ' + full['s_name'] + ' ' + full['g_name'] + ' ' + full['l_name'];
+                                var $wife_id_number = full['id_number'];
+                                // Creates full output for row
+                                var $row_output =
+                                    '<div class="d-flex justify-content-start align-items-center user-name">' +
+                                    '<div class="d-flex flex-column">' +
+                                    '<span class="emp_name text-truncate">' +
+                                    $name +
+                                    '</span>' +
+                                    '<small class="emp_post text-truncate text-muted">' +
+                                    $wife_id_number +
+                                    '</small>' +
+                                    '</div>' +
+                                    '</div>';
+                                return $row_output;
+                            }
+                        },
+                        {
+                            // Social Status
+                            responsivePriority: 3,
+                            targets: 3,
+                            render: function (data, type, full, meta) {
+                                var $s = full['social_status'];
+
+                                var $status = {
+                                    'married' : { title: 'متزوج', class: 'bg-label-success' },
+                                    'unmarried' : { title: 'أعزب', class: ' bg-label-warning' },
+                                    'divorced' : { title: 'مطلق', class: ' bg-label-danger' },
+                                    'widow' : { title: 'أرمل', class: ' bg-label-info' },
+                                    '' : { title: '', class: '' },
+                                };
+                                if (typeof $status[$s] === 'null') {
+                                    return data || '';
+                                }
+                                return (
+                                    '<span class="badge ' + $status[$s].class + '">' + $status[$s].title + '</span>'
+                                );
+                            }
+                        },
+                        {
+                            // Wife id number
+                            targets: 4,
+                            searchable: true,
+                            orderable: true,
+                            render: function (data, type, full, meta){
+
+                                // console.log(full);
+
+
+                                var wife_name = '';
+                                // Perform an AJAX request to get the wife's name
+                                // $.ajax({
+                                //     url: '/get-wife-name/' + data,  // Adjust this URL to match your endpoint
+                                //     method: 'GET',
+                                //     success: function(response) {
+                                //         // // Update the name once the data is received
+                                //         $('#wife-name-' + data).text(response.name);
+                                //         // wife_name = response.name;
+                                //     },
+                                //     error: function() {
+                                //         $('#wife-name-' + data).text('Name not found');
+                                //     }
+                                // });
+
+                                // Creates full output for row
+                                var $row_output =
+                                    '<div class="d-flex justify-content-start align-items-center user-name">' +
+                                    '<div class="d-flex flex-column">' +
+                                    '<span class="emp_name text-truncate" id="wife-name-' + data +'">' +
+                                    wife_name +
+                                    '</span>' +
+                                    '<small class="emp_post text-truncate text-muted">' +
+                                    data +
+                                    '</small>' +
+                                    '</div>' +
+                                    '</div>';
+                                return $row_output;
+                            }
+                        },
+                        {
+                            // Status
+                            targets: -2,
+                            render: function (data, type, full, meta) {
+                                var $s = full['status'];
+
+                                var $status = {
+                                    'not-approved' : { title: 'قيد التدقيق', class: 'bg-label-warning' },
+                                    'approved' : { title: 'مقبول', class: ' bg-label-success' },
+                                };
+                                if (typeof $status[$s] === 'null') {
+                                    return data || '';
+                                }
+                                return (
+                                    '<span class="badge ' + $status[$s].class + '">' + $status[$s].title + '</span>'
+                                );
+                            }
+                        },
+                        {
+                            // Actions
+                            targets: -1,
+                            title: 'الإجراء',
+                            orderable: false,
+                            searchable: false,
+                            render: function (data, type, full, meta) {
+                                return (
+                                    '<div class="d-inline-block">' +
+                                    '<a href="javascript:;" class="btn btn-sm btn-text-secondary rounded-pill btn-icon dropdown-toggle hide-arrow" data-bs-toggle="dropdown"><i class="ti ti-dots-vertical ti-md"></i></a>' +
+                                    '<ul class="dropdown-menu dropdown-menu-end m-0">' +
+                                    @can('data-check')
+                                    '<li><a href="javascript:;" class="dropdown-item" data-bs-toggle="modal" data-bs-target="#changeStatusModal">إعتماد البيانات</a></li>' +
+                                    @endcan
+                                    '<li><a href="javascript:;" class="dropdown-item">عرض البيانات</a></li>' +
+                                    '<div class="dropdown-divider"></div>' +
+                                    '<li><a href="javascript:;" class="dropdown-item text-danger delete-record">حذف</a></li>' +
+                                    '</ul>' +
+                                    '</div>' +
+                                    '<a href="javascript:;" class="btn btn-sm btn-text-secondary rounded-pill btn-icon item-edit"><i class="ti ti-pencil ti-md"></i></a>'
+                                );
+                            }
+                        }
+                    ],
+                    order: [[4, 'desc']],
+                    dom: '<"card-header flex-column flex-md-row"<"head-label text-center"><"dt-action-buttons text-end pt-6 pt-md-0"B>><"row"<"col-sm-12 col-md-6"l><"col-sm-12 col-md-6 d-flex justify-content-center justify-content-md-end mt-n6 mt-md-0"f>>t<"row"<"col-sm-12 col-md-6"i><"col-sm-12 col-md-6"p>>',
+                    displayLength: 7,
+                    lengthMenu: [7, 10, 25, 50, 75, 100],
+                    language: {
+                        paginate: {
+                            next: '<i class="ti ti-chevron-right ti-sm"></i>',
+                            previous: '<i class="ti ti-chevron-left ti-sm"></i>'
+                        }
+                    },
+                    buttons: [
+                        {
+                            text: '<i class="ti ti-plus me-sm-1"></i> <span class="d-none d-sm-inline-block">إضافة مستفيد</span>',
+                            className: 'create-new btn btn-primary waves-effect waves-light'
+                        }
+                    ],
+                    responsive: {
+                        details: {
+                            display: $.fn.dataTable.Responsive.display.modal({
+                                header: function (row) {
+                                    var data = row.data();
+                                    return 'تفاصيل المستفيد ' + data['name'];
+                                }
+                            }),
+                            type: 'column',
+                            renderer: function (api, rowIdx, columns) {
+                                var data = $.map(columns, function (col, i) {
+                                    return col.title !== '' // ? Do not show row in modal popup if title is blank (for check box)
+                                        ? '<tr data-dt-row="' +
+                                        col.rowIndex +
+                                        '" data-dt-column="' +
+                                        col.columnIndex +
+                                        '">' +
+                                        '<td>' +
+                                        col.title +
+                                        ':' +
+                                        '</td> ' +
+                                        '<td>' +
+                                        col.data +
+                                        '</td>' +
+                                        '</tr>'
+                                        : '';
+                                }).join('');
+
+                                return data ? $('<table class="table"/><tbody />').append(data) : false;
+                            }
+                        }
+                    },
+                    initComplete: function (settings, json) {
+                        $('.card-header').after('<hr class="my-0">');
+                    }
+                });
+                $('div.head-label').html('<h5 class="card-title mb-0">المستفيدين</h5>');
+            }
+
+            // Delete Record
+            $('.datatables-basic tbody').on('click', '.delete-record', function () {
+                // dt_basic.row($(this).parents('tr')).remove().draw();
+                var row = dt_basic.row($(this).parents('tr')); // Get the row
+                var id = row.data().id; // Assuming the id field is available
+                var name = row.data().f_name + ' ' + row.data().s_name + ' ' + row.data().g_name + ' ' + row.data().l_name;
+
+                // SweetAlert2 confirmation dialog
+                Swal.fire({
+                    title: 'أنت على وشك حذف مستفيد',
+                    text: 'هل أنت متأكد من حذف المستفيد ' + name,
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'نعم، قم بحذفه!',
+                    cancelButtonText: 'إلغاء',
+                    customClass: {
+                        confirmButton: 'btn btn-primary me-3 waves-effect waves-light',
+                        cancelButton: 'btn btn-label-secondary waves-effect waves-light'
+                    },
+                    buttonsStyling: false
+                }).then(function (result) {
+                    if (result.isConfirmed) {
+                        // Proceed with deletion via AJAX
+                        $.ajax({
+                            url: `/people/${id}`, // Adjust this URL to match your route
+                            type: 'DELETE',
+                            data: {
+                                _token: $('meta[name="csrf-token"]').attr('content') // CSRF token
+                            },
+                            success: function (result) {
+                                // Remove the row from the DataTable
+                                row.remove().draw();
+                                // Show success message
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'تم الحذف بنجاح !',
+                                    text:  'تم حذف المستفيد ' + name + ' بنجاح',
+                                    customClass: {
+                                        confirmButton: 'btn btn-success waves-effect waves-light'
+                                    }
+                                });
+                            },
+                            error: function (xhr, status, error) {
+                                // Handle the error
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: 'أوبس ! هناك خطأ',
+                                    text: 'There was an error deleting the record: ' + xhr.responseText,
+                                    customClass: {
+                                        confirmButton: 'btn btn-danger waves-effect waves-light'
+                                    }
+                                });
+                            }
+                        });
+                    }
+                });
+            });
+
+            // Filter form control to default size
+            // ? setTimeout used for multilingual table initialization
+            setTimeout(() => {
+                $('.dataTables_filter .form-control').removeClass('form-control-sm');
+                $('.dataTables_length .form-select').removeClass('form-select-sm');
+            }, 300);
+        });
+
+    </script>
+@endsection

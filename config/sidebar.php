@@ -1,0 +1,131 @@
+<?php
+
+// config/sidebar.php
+return [
+    [
+        'label' => 'لوحة التحكم',
+        'route' => 'dashboard.old',
+        'icon' => 'ti-smart-home',
+        'permission' => '',
+        'children' => [],
+    ],
+    [
+        'label' => 'الدورات',
+        'route' => 'cycles.index',
+        'icon' => 'ti-circles-relation',
+        'permission' => 'cycle-list',
+        'children' => [],
+    ],
+    [
+        'label' => 'المشاريع',
+        'route' => 'projects.index',
+        'icon' => 'ti-brand-superhuman',
+        'permission' => 'project-list',
+        'children' => [],
+    ],
+    [
+        'label' => 'السجل المدني',
+        'route' => 'ctz.index',
+        'icon' => 'ti-user-search',
+        'permission' => 'search-person',
+        'children' => [],
+    ],
+    [
+        'label' => 'المناطق',
+        'route' => 'areas.index',
+        'icon' => 'ti-map-share',
+        'permission' => 'area-list',
+        'children' => [],
+    ],
+    [
+        'label' => 'المستفيدين',
+        'route' => 'people.index',
+        'icon' => 'ti-users-group',
+        'permission' => 'people-list',
+        'children' => [],
+    ],
+    [
+        'label' => 'قطاع التعليم',
+        'route' => '',
+        'icon' => 'ti-school',
+        'permission' => 'edu-follow',
+        'children' => [
+            [
+                'label' => 'المدارس',
+                'route' => 'schools.index',
+            ],
+            [
+                'label' => 'المدرسين والموظفين',
+                'route' => '',
+            ],
+            [
+                'label' => 'الطلاب',
+                'route' => 'students.index',
+            ],
+        ],
+    ],
+    [
+        'label' => 'التكيات والمطابخ المجتمعية',
+        'route' => '',
+        'icon' => 'ti-soup',
+        'permission' => 'edu-follow',
+        'children' => [
+            [
+                'label' => 'مستودع الموارد',
+                'route' => 'resources.index',
+            ],
+            [
+                'label' => 'التكيات',
+                'route' => 'Kitchens.index',
+            ],
+            [
+                'label' => 'الطلبات',
+                'route' => '',
+            ],
+        ],
+    ],
+    [
+        'label' => 'المستخدمين',
+        'route' => 'user.index',
+        'icon' => 'ti-users ',
+        'permission' => 'user-list',
+        'children' => [],
+    ],
+    [
+        'label' => 'أعضاء اللجان',
+        'route' => 'members.index',
+        'icon' => 'ti-user-square',
+        'permission' => 'member-list',
+        'children' => [],
+    ],
+    [
+        'label' => 'الاذونات والأدوار',
+        'route' => 'roles.index',
+        'icon' => 'ti-settings',
+        'permission' => 'role-list',
+        'children' => [
+            [
+                'label' => 'الأذونات',
+                'route' => '',
+            ],
+            [
+                'label' => 'الأدوار',
+                'route' => 'roles.index',
+            ],
+        ],
+    ],
+    [
+        'label' => ' تنسيب مستفيدين لمشروع',
+        'route' => 'ptp.index',
+        'icon' => 'ti-user-share',
+        'permission' => 'add-person-to-project',
+        'children' => [],
+    ],
+    [
+        'label' => 'البريد والمراسلات',
+        'route' => 'messages.index',
+        'icon' => 'ti-messages',
+        'permission' => '',
+        'children' => [],
+    ],
+];
