@@ -7,6 +7,7 @@ use App\Imports\PersonsImport;
 use App\Models\Area;
 use App\Models\Person;
 use App\Models\User;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use App\Http\Requests\PersonRequest;
@@ -26,13 +27,23 @@ class PersonController
     public function index(Request $request): View
     {
         if (Auth::user()->hasRole('مدير النظام')){
-            $people = Person::all();
+            $people = Person::with('area:id,name')->orderBy('created_at', 'desc')->get();
         }else{
-            $people = Person::where('area_id', Auth::user()->area_id)->get();
+            $people = Person::with('area:id,name')->where('area_id', Auth::user()->area_id)->orderBy('created_at', 'desc')->get();
         }
 
-        return view('person.index', compact('people'))
+        return view('dashboard.person.index', compact('people'))
             ->with('i');
+    }
+
+    public function getPersonsJson(): JsonResponse
+    {
+        if (Auth::user()->hasRole('مدير النظام')){
+            $people = Person::with('area:id,name')->get();
+        }else{
+            $people = Person::with('area:id,name')->where('area_id', Auth::user()->area_id)->get();
+        }
+        return response()->json($people);
     }
 
     /**
@@ -43,7 +54,7 @@ class PersonController
         $person = new Person();
         $areas = Area::all();
 
-        return view('person.create', compact('person', 'areas'));
+        return view('dashboard.person.create', compact('person', 'areas'));
     }
 
     /**
@@ -86,9 +97,6 @@ class PersonController
             return Redirect::back()
                 ->with('error', 'رقم الهوية هذا مضاف كزوجة لمستفيد مسجل لدينا');
         }
-
-
-
 
         if ($request->social_status == 'married' && $request->wife_id_number == null){
             Session::flash('reload_js', true);
@@ -146,8 +154,7 @@ class PersonController
 
 
         $name = $person->f_name . ' ' . $person->s_name . ' ' . $person->g_name . ' ' . $person->l_name;
-        return Redirect::back()
-            ->with('success', 'تم إضافة المستفيد ' . $name . ' بنجاح');
+        return Redirect::back();
     }
 
     /**
@@ -217,12 +224,14 @@ class PersonController
             ->with('success', 'تم تحديث المستفيد بنجاح');
     }
 
-    public function destroy($id): RedirectResponse
+    public function destroy($id): JsonResponse
     {
         Person::find($id)->delete();
 
-        return Redirect::route('people.index')
-            ->with('success', 'تم حذف المستفيد بنجاح');
+        return response()->json(['success' => 'تم حذف المستفيد بنجاح']);
+
+//        return Redirect::route('people.index')
+//            ->with('success', 'تم حذف المستفيد بنجاح');
     }
 
     public function changeStatus($id)

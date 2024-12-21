@@ -168,7 +168,7 @@
         'use strict';
 
         let fv, offCanvasEl;
-        let areasData = 'api/all-Kitchens';
+        let areasData = 'api/all-kitchens';
 
         $(function () {
             const select2 = $('.select2');

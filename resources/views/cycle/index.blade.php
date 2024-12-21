@@ -1,15 +1,14 @@
 @extends('layouts.dashboard')
 @section('page-title')
-        الدورات
+    الدورات
     <button class="btn btn-success mr-4 float-right"
-       data-toggle="modal" data-target="#creteCycleModal">
-            إنشاء دورة
+            data-toggle="modal" data-target="#creteCycleModal">
+        إنشاء دورة
         <i class="la la-plus-circle"></i>
     </button>
 @endsection
 
 @section('content')
-
 
     <div class="container mt-5 mb-5">
         <table id="data-table" class="table table-striped mt-4">
@@ -40,7 +39,7 @@
                         <form action="{{ route('cycles.destroy', $cycle) }}" method="POST" style="display:inline;">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="btn btn-danger"><i class="la la-trash" ></i></button>
+                            <button type="submit" class="btn btn-danger"><i class="la la-trash"></i></button>
                         </form>
                     </td>
                 </tr>
@@ -50,7 +49,8 @@
     </div>
 
 
-    <div class="modal fade" id="creteCycleModal" tabindex="-1" role="dialog" aria-labelledby="creteCycleModalLabel" aria-hidden="true">
+    <div class="modal fade" id="creteCycleModal" tabindex="-1" role="dialog" aria-labelledby="creteCycleModalLabel"
+         aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -64,7 +64,8 @@
                     <div class="modal-body">
                         <div class="form-group">
                             <label for="cycle-name"> اسم الدورة<span class="text-danger">*</span></label>
-                            <input type="text" name="name" required class="form-control form-control" id="cycle-name" placeholder="اسم الدورة">
+                            <input type="text" name="name" required class="form-control form-control" id="cycle-name"
+                                   placeholder="اسم الدورة">
                         </div>
                         <div class="form-group">
                             <label for="description">الوصف</label>
@@ -82,7 +83,8 @@
 
 
     <!-- Edit Cycle Modal -->
-    <div class="modal fade" id="editCycleModal" tabindex="-1" role="dialog" aria-labelledby="editCycleModalLabel" aria-hidden="true">
+    <div class="modal fade" id="editCycleModal" tabindex="-1" role="dialog" aria-labelledby="editCycleModalLabel"
+         aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -97,7 +99,8 @@
                     <div class="modal-body">
                         <div class="form-group">
                             <label for="edit-cycle-name"> اسم الدورة<span class="text-danger">*</span></label>
-                            <input type="text" name="name" required class="form-control" id="edit-cycle-name" placeholder="اسم الدورة">
+                            <input type="text" name="name" required class="form-control" id="edit-cycle-name"
+                                   placeholder="اسم الدورة">
                         </div>
                         <div class="form-group">
                             <label for="edit-description">الوصف</label>

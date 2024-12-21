@@ -7,6 +7,14 @@
 @section('content')
     <!-- DataTable with Buttons -->
     <div class="card">
+        <div class="card-header border-bottom">
+            <h5 class="card-title mb-0">فلترة</h5>
+            <div class="d-flex justify-content-between align-items-center row pt-4 gap-4 gap-md-0">
+                <div class="col-md-6 person_area"></div>
+                <div class="col-md-6 person_zone"></div>
+            </div>
+        </div>
+
         <div class="card-datatable table-responsive pt-0">
             <table class="datatables-basic table">
                 <thead>
@@ -20,6 +28,8 @@
                     <th>العنوان</th>
                     <th>رقم الجوال</th>
                     <th>الحالة</th>
+                    <th></th>
+                    <th></th>
                     <th></th>
                 </tr>
                 </thead>
@@ -59,8 +69,6 @@
                 </div>
             </div>
         </div>
-
-
 
 
 @endsection
@@ -112,6 +120,8 @@
                         { data: 'address' },
                         { data: 'phone' },
                         { data: 'status' },
+                        { data: 'area_id' },
+                        { data: 'zone' },
                         { data: '' }
                     ],
                     columnDefs: [
@@ -228,7 +238,7 @@
                         },
                         {
                             // Status
-                            targets: -2,
+                            targets: 8,
                             render: function (data, type, full, meta) {
                                 var $s = full['status'];
 
@@ -242,6 +252,23 @@
                                 return (
                                     '<span class="badge ' + $status[$s].class + '">' + $status[$s].title + '</span>'
                                 );
+                            }
+                        },
+                        {
+                            // area
+                            targets: 9,
+                            visible: false,
+                            render: function (data, type, full, meta) {
+                                return full.area.name;
+
+                            }
+                        },
+                        {
+                            // zone
+                            targets: 10,
+                            visible: false,
+                            render: function (data, type, full, meta) {
+                                return full.zone;
                             }
                         },
                         {
@@ -318,6 +345,52 @@
                     },
                     initComplete: function (settings, json) {
                         $('.card-header').after('<hr class="my-0">');
+                        // Adding area filter once table initialized
+                        this.api()
+                            .columns(9)
+                            .every(function () {
+                                var column = this;
+                                var select = $(
+                                    '<select id="PersonArea" class="form-select text-capitalize"><option value=""> إختر منطقة </option></select>'
+                                )
+                                    .appendTo('.person_area')
+                                    .on('change', function () {
+                                        var val = $.fn.dataTable.util.escapeRegex($(this).val());
+                                        column.search(val ? '^' + val + '$' : '', true, false).draw();
+                                    });
+                                column
+                                    .data()
+                                    .map(function (d,j){
+                                        return column.cell(j, 9).node().textContent;
+                                    })
+                                    .unique()
+                                    .sort()
+                                    .each(function (d, j) {
+                                        select.append('<option value="' + d + '">' + d + '</option>');
+                                    });
+                            });
+                        // Adding zone filter once table initialized
+                        this.api()
+                            .columns(10)
+                            .every(function () {
+                                var column = this;
+                                var select = $(
+                                    '<select id="PersonZone" class="form-select text-capitalize"><option value=""> إختر المربع </option></select>'
+                                )
+                                    .appendTo('.person_zone')
+                                    .on('change', function () {
+                                        var val = $.fn.dataTable.util.escapeRegex($(this).val());
+                                        column.search(val ? '^' + val + '$' : '', true, false).draw();
+                                    });
+
+                                column
+                                    .data()
+                                    .unique()
+                                    .sort()
+                                    .each(function (d, j) {
+                                        select.append('<option value="' + d + '">' + d + '</option>');
+                                    });
+                            });
                     }
                 });
                 $('div.head-label').html('<h5 class="card-title mb-0">المستفيدين</h5>');

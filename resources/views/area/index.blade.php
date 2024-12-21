@@ -1,4 +1,4 @@
-@extends('layouts.dashboard')
+@extends('layouts.dashboard.old')
 
 @section('template_title')
     المناطق
@@ -9,7 +9,7 @@
         <div class="row">
             <div class="col-sm-12">
                 <div class="card">
-                    <div class="card-header" >
+                    <div class="card-header">
                         <div style="display: flex; justify-content: space-between; align-items: center;">
 
                             <span id="card_title">
@@ -47,7 +47,7 @@
                                             <form action="{{ route('areas.destroy', $area->id) }}" method="POST">
                                                 <a class="btn btn-sm btn-success"
                                                    href="{{ route('areas.edit', $area->id) }}"><i
-                                                        class="fa fa-fw fa-edit"></i></a>
+                                                            class="fa fa-fw fa-edit"></i></a>
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="btn btn-danger btn-sm"
@@ -62,7 +62,7 @@
                         </div>
                     </div>
                 </div>
-{{--                {!! $areas->withQueryString()->links() !!}--}}
+                {{--                {!! $areas->withQueryString()->links() !!}--}}
             </div>
         </div>
     </div>

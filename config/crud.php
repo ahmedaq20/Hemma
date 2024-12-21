@@ -40,7 +40,7 @@ return [
     |
     */
 
-    'layout' => 'layouts.dashboard',
+    'layout' => 'layouts.dashboard.old',
 
     'model' => [
         'namespace' => 'App\Models',

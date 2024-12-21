@@ -1,4 +1,4 @@
-@extends('layouts.dashboard')
+@extends('layouts.dashboard.old')
 
 @section('template_title')
     تعديل منطقة
@@ -19,7 +19,8 @@
                             @method('PUT')
                             <div class="form-group mb-2 ">
                                 <label for="name" class="form-label">اسم الدور</label>
-                                <input type="text" name="name" class="form-control @error('name') is-invalid @enderror" value="{{ $role->name }}"
+                                <input type="text" name="name" class="form-control @error('name') is-invalid @enderror"
+                                       value="{{ $role->name }}"
                                        id="name" placeholder="اسم الدور">
                                 {!! $errors->first('name', '<div class="invalid-feedback" roles="alert"><strong>:message</strong></div>') !!}
                             </div>
@@ -33,11 +34,12 @@
                                         تحديد الكل
                                     </label>
                                 </div>
-                                <div  style="display: flex;flex-wrap: wrap;flex-direction: row;justify-content: space-around;">
+                                <div style="display: flex;flex-wrap: wrap;flex-direction: row;justify-content: space-around;">
                                     @foreach($permission as $value)
                                         <div class="form-check">
                                             <label class="form-check-label" style="display: flex">
-                                                <input class="form-check-input"  {{ in_array($value->id, $rolePermissions) ? 'checked' : ''}}
+                                                <input class="form-check-input"
+                                                       {{ in_array($value->id, $rolePermissions) ? 'checked' : ''}}
                                                        type="checkbox" name="permission[{{$value->id}}]"
                                                        value="{{ $value->id }}">
                                                 <span class="form-check-sign mr-1"></span>

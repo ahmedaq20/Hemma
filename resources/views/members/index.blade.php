@@ -1,4 +1,4 @@
-@extends('layouts.dashboard')
+@extends('layouts.dashboard.old')
 
 @section('template_title')
     أعضاء اللجان
@@ -9,7 +9,7 @@
         <div class="row">
             <div class="col-sm-12">
                 <div class="card">
-                    <div class="card-header" >
+                    <div class="card-header">
                         <div style="display: flex; justify-content: space-between; align-items: center;">
 
                             <span id="card_title">
@@ -45,7 +45,9 @@
                                         <td>{{ $loop->iteration }}</td>
                                         <td>
                                             @if($member->photo)
-                                                <img src="{{ Storage::url($member->photo) }}" width="40" class="rounded" data-toggle="modal" data-target="#photoModal" data-photo="{{ Storage::url($member->photo) }}">
+                                                <img src="{{ Storage::url($member->photo) }}" width="40" class="rounded"
+                                                     data-toggle="modal" data-target="#photoModal"
+                                                     data-photo="{{ Storage::url($member->photo) }}">
                                             @else
                                                 لا يوجد صورة
                                             @endif
@@ -59,7 +61,7 @@
                                             <form action="{{ route('members.destroy', $member) }}" method="POST">
                                                 <a class="btn btn-sm btn-success"
                                                    href="{{ route('members.edit', $member) }}"><i
-                                                        class="fa fa-fw fa-edit"></i></a>
+                                                            class="fa fa-fw fa-edit"></i></a>
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="btn btn-danger btn-sm"
@@ -74,14 +76,15 @@
                         </div>
                     </div>
                 </div>
-{{--                {!! $members->withQueryString()->links() !!}--}}
+                {{--                {!! $members->withQueryString()->links() !!}--}}
             </div>
         </div>
     </div>
 
 
     <!-- Photo Modal -->
-    <div class="modal fade" id="photoModal" tabindex="-1" role="dialog" aria-labelledby="photoModalLabel" aria-hidden="true">
+    <div class="modal fade" id="photoModal" tabindex="-1" role="dialog" aria-labelledby="photoModalLabel"
+         aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-body">
@@ -94,12 +97,12 @@
 
 @section('script')
 
-        $('#photoModal').on('show.bs.modal', function (event) {
-            var button = $(event.relatedTarget) // Button that triggered the modal
-            var photoSrc = button.data('photo') // Extract info from data-* attributes
-            var modal = $(this)
-            modal.find('.modal-body #modal-photo').attr('src', photoSrc)
-        })
+    $('#photoModal').on('show.bs.modal', function (event) {
+    var button = $(event.relatedTarget) // Button that triggered the modal
+    var photoSrc = button.data('photo') // Extract info from data-* attributes
+    var modal = $(this)
+    modal.find('.modal-body #modal-photo').attr('src', photoSrc)
+    })
 
 @endsection
 

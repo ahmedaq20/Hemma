@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\SchoolController;
 use App\Http\Requests\Http\Controllers\ProfileController;
 use App\Models\Area;
 use App\Models\Person;
@@ -7,19 +8,75 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Session;
 
 Route::get('/', function () {
-    return view('home');
+//    return view('home');
+    return redirect('login');
 });
-Route::get('/donation', function () {
-    return view('donation');
-});
+//Route::get('/donation', function () {
+//    return view('donation');
+//});
 
 Route::middleware('auth')->group(function () {
 
-    Route::get('dashboard', [\App\Http\Controllers\DashboardController::class, 'index'])->name('dashboard');
+    // Start New Routes
+    Route::get('dashboard', [\App\Http\Controllers\DashboardController::class, 'index'])->name('dashboard.old');
+    Route::get('api/all-areas', [\App\Http\Controllers\AreaController::class, 'getAreaJson'])->name('area.json');
+    Route::get('api/all-persons', [\App\Http\Controllers\PersonController::class, 'getPersonsJson'])->name('person.json');
+
+    Route::get('/get-wife-name/{id}', function ($id) {
+        $wifeId = $id;
+        $wife = DB::table('sgaza')->where('id', $wifeId)->first();
+        if ($wife){
+            $wifeName = $wife->fname . ' ' . $wife->sname . ' ' . $wife->gname . ' ' . $wife->lname;
+        }
+
+        return response()->json(['name' => $wife ? $wifeName : 'غير معروف']);
+    });
+
+    Route::get('/schools', [SchoolController::class, 'index'])->name('schools.index');
+    Route::get('api/all-schools', [SchoolController::class, 'getSchoolsJson'])->name('school.json');
+    Route::post('/schools/store', [SchoolController::class, 'store'])->name('schools.store');
+    Route::delete('/schools/{id}', [SchoolController::class, 'destroy'])->name('schools.destroy');
+
+
+    Route::get('/students', [\App\Http\Controllers\StudentController::class, 'index'])->name('students.index');
+    Route::get('api/all-students', [\App\Http\Controllers\StudentController::class, 'getStudentsJson'])->name('students.json');
+    Route::post('/students/store', [\App\Http\Controllers\StudentController::class, 'store'])->name('students.store');
+    Route::delete('/students/{id}', [\App\Http\Controllers\StudentController::class, 'destroy'])->name('students.destroy');
+
+
+    Route::get('/roles', [\App\Http\Controllers\RoleController::class, 'index'])->name('roles.index');
+    Route::post('/roles/store', [\App\Http\Controllers\RoleController::class, 'store'])->name('roles.store');
+
+
+    Route::get('/resources', [\App\Http\Controllers\ResourceController::class, 'index'])->name('resources.index');
+    Route::get('api/all-resources', [\App\Http\Controllers\ResourceController::class, 'getResourceJson'])->name('resources.json');
+    Route::post('/resources/store', [\App\Http\Controllers\ResourceController::class, 'store'])->name('resources.store');
+    Route::delete('/resources/{id}', [\App\Http\Controllers\ResourceController::class, 'destroy'])->name('resources.destroy');
+
+
+    Route::get('/kitchens', [\App\Http\Controllers\KitchenController::class, 'index'])->name('kitchens.index');
+    Route::get('api/all-kitchens', [\App\Http\Controllers\KitchenController::class, 'getKitchensJson'])->name('kitchens.json');
+    Route::post('/kitchens/store', [\App\Http\Controllers\KitchenController::class, 'store'])->name('kitchens.store');
+    Route::delete('/kitchens/{id}', [\App\Http\Controllers\KitchenController::class, 'destroy'])->name('kitchens.destroy');
+
+    Route::get('/employees', [\App\Http\Controllers\EmployeeController::class, 'index'])->name('employees.index');
+    Route::get('api/all-employees', [\App\Http\Controllers\EmployeeController::class, 'getEmployeesJson'])->name('employees.json');
+    Route::post('/employees/store', [\App\Http\Controllers\EmployeeController::class, 'store'])->name('employees.store');
+    Route::delete('/employees/{id}', [\App\Http\Controllers\EmployeeController::class, 'destroy'])->name('employees.destroy');
+
+    // End New Routes
+
+
+//    Route::get('dashboard.old', [\App\Http\Controllers\DashboardController::class, 'index'])->name('dashboard.old');
+
+
     Route::resource('cycles', \App\Http\Controllers\CycleController::class);
     Route::resource('projects', \App\Http\Controllers\ProjectController::class);
     Route::resource('areas', \App\Http\Controllers\AreaController::class);
     Route::resource('people', \App\Http\Controllers\PersonController::class);
+
+
+
     Route::resource('messages', \App\Http\Controllers\MessageController::class);
     Route::patch('messages/{message}/mark-as-read', [\App\Http\Controllers\MessageController::class, 'markAsRead'])->name('messages.markAsRead');
     Route::resource('members', \App\Http\Controllers\MemberController::class);
@@ -29,7 +86,7 @@ Route::middleware('auth')->group(function () {
     Route::put('users/{user}', [\App\Http\Controllers\UserController::class, 'update'])->name('user.update');
     Route::delete('users/{user}', [\App\Http\Controllers\UserController::class, 'destroy'])->name('user.destroy');
 
-    Route::resource('roles', \App\Http\Controllers\RoleController::class);
+//    Route::resource('roles', \App\Http\Controllers\RoleController::class);
 
     Route::get('person-to-project', [\App\Http\Controllers\PersonsToProjectController::class, 'index'])->name('ptp.index');
     Route::get('/get-projects/{cycle}', [\App\Http\Controllers\PersonsToProjectController::class, 'getProjects']);
@@ -81,6 +138,17 @@ Route::middleware('auth')->group(function () {
     Route::post('ctz/result/json', function (\Illuminate\Http\Request $request){
         $id = $request->input('id_number');
         $person = \Illuminate\Support\Facades\DB::select("SELECT * FROM sgaza WHERE id = ?", [$id]);
+        if (!empty($person)) {
+            // Retrieve address details
+            $address = \Illuminate\Support\Facades\DB::table('gov')
+                    ->where('id_gov', $person[0]->gov_id)
+                    ->value('name_gov') . " - " . $person[0]->live;
+
+            // Add the address directly to the $person object
+            $person[0]->address = $address;
+
+            return response()->json($person);
+        }
         return response()->json($person);
     })->name('ctz.result.json');
 
@@ -99,11 +167,12 @@ Route::middleware('auth')->group(function () {
 
 require __DIR__.'/auth.php';
 
-//Route::get('create/permission', function (){
-//    return null;
+//Route::get('create/permission', function () {
 //
-//    $permissionName = 'data-check';
+//
+//    $permissionName = request()->p;
 //    $guardName = 'web';
+//
 //
 //    // Check if the permission exists, if not, create it
 //    if (!\Spatie\Permission\Models\Permission::where('name', $permissionName)->where('guard_name', $guardName)->exists()) {

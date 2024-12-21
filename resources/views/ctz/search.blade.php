@@ -8,7 +8,8 @@
     <form method="get" action="{{ route('ctz.result') }}">
         @csrf
         <div class="form-group d-flex align-items-center">
-            <input type="text" name="id_num" style="width: auto" required class="form-control mr-2" id="id_num" placeholder="رقم الهوية">
+            <input type="text" name="id_num" style="width: auto" required class="form-control mr-2" id="id_num"
+                   placeholder="رقم الهوية">
             <button type="submit" class="btn btn-primary">بحث</button>
         </div>
 
@@ -20,20 +21,23 @@
         <div class="card">
             <div class="card-body">
                 <div class="row">
-                    <p class="card-text col">الأسم رباعي : {{ $personR->fname }} {{ $personR->sname }} {{ $personR->gname }} {{ $personR->lname }}</p>
+                    <p class="card-text col">الأسم رباعي
+                        : {{ $personR->fname }} {{ $personR->sname }} {{ $personR->gname }} {{ $personR->lname }}</p>
                     <p class="card-text col">رقم الهوية: {{ $personR->id }}</p>
                 </div>
                 <div class="row">
                     <p class="card-text col">تاريخ الميلاد: {{ $personR->dob }}</p>
                     @php
-//                        $reg = \Illuminate\Support\Facades\DB::table('reg')->where('id_reg', $personR->CI_BIRTH_CD)->get('name_reg')[0]->name_reg;
-                        $result = \Illuminate\Support\Facades\DB::table('reg')->where('id_reg', $personR->CI_BIRTH_CD)->get('name_reg');
-                        $reg = $result->isNotEmpty() ? $result[0]->name_reg : '--';
+                        //                        $reg = \Illuminate\Support\Facades\DB::table('reg')->where('id_reg', $personR->CI_BIRTH_CD)->get('name_reg')[0]->name_reg;
+                                                $result = \Illuminate\Support\Facades\DB::table('reg')->where('id_reg', $personR->CI_BIRTH_CD)->get('name_reg');
+                                                $reg = $result->isNotEmpty() ? $result[0]->name_reg : '--';
                     @endphp
                     <p class="card-text col">مكان الولادة: {{ $reg }}</p>
                 </div>
                 <div class="row">
-                    <p class="card-text col">مكان السكن: {{ \Illuminate\Support\Facades\DB::table('gov')->where('id_gov', $personR->gov_id)->get('name_gov')[0]->name_gov }} - {{ $personR->live }}</p>
+                    <p class="card-text col">مكان
+                        السكن: {{ \Illuminate\Support\Facades\DB::table('gov')->where('id_gov', $personR->gov_id)->get('name_gov')[0]->name_gov }}
+                        - {{ $personR->live }}</p>
                     <p class="card-text col"> الجنس:
                         @if($personR->gender == 1)
                             <span class="badge" style="background-color: #00A2FE !important;color: white">
@@ -101,7 +105,8 @@
                                         <span class="badge badge-default">غير معروف</span>
                                 @endswitch
                             </p>
-                            <p class="card-text col">الأسم رباعي : {{ $r->fname }} {{ $r->sname }} {{ $r->gname }} {{ $r->lname }}</p>
+                            <p class="card-text col">الأسم رباعي
+                                : {{ $r->fname }} {{ $r->sname }} {{ $r->gname }} {{ $r->lname }}</p>
                             <p class="card-text col">رقم الهوية: {{ $r->id }}</p>
 
                         </div>
@@ -118,7 +123,9 @@
                                     </span>
                                 @endif
                             </p>
-                            <p class="card-text col">مكان السكن: {{ \Illuminate\Support\Facades\DB::table('gov')->where('id_gov', $r->gov_id)->get('name_gov')[0]->name_gov }} - {{ $r->live }}</p>
+                            <p class="card-text col">مكان
+                                السكن: {{ \Illuminate\Support\Facades\DB::table('gov')->where('id_gov', $r->gov_id)->get('name_gov')[0]->name_gov }}
+                                - {{ $r->live }}</p>
 
                         </div>
                     </div>
@@ -132,7 +139,6 @@
         @endif
 
     @endif
-
 
 @endsection
 

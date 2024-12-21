@@ -1,12 +1,10 @@
-@extends('layouts.dashboard')
+@extends('layouts.dashboard.old')
 
 @section('template_title')
     المناطق
 @endsection
 
 @section('content')
-
-
 
     <div class="row">
         <div class="col-lg-12 margin-tb">

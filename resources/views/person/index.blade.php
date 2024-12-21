@@ -1,4 +1,4 @@
-@extends('layouts.dashboard')
+@extends('layouts.dashboard.old')
 
 @section('template_title')
     People
@@ -25,51 +25,58 @@
                                 <a href="" class="btn btn-success btn-sm float-right mr-3"
                                    data-toggle="modal" data-target="#importPersonsModal"
                                    data-placement="left">
-                                     إستيراد
+                                    إستيراد
                                 </a>
 
                                 <!-- Modal -->
-                                <div class="modal fade" id="importPersonsModal" tabindex="-1" role="dialog" aria-labelledby="importPersonsModalLabel" aria-hidden="true">
+                                <div class="modal fade" id="importPersonsModal" tabindex="-1" role="dialog"
+                                     aria-labelledby="importPersonsModalLabel" aria-hidden="true">
                                     <div class="modal-dialog" role="document">
                                         <div class="modal-content">
                                             <div class="modal-header">
-                                                <h5 class="modal-title" id="importPersonsModalLabel">إستيراد من ملف اكسل</h5>
-                                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                <h5 class="modal-title" id="importPersonsModalLabel">إستيراد من ملف
+                                                    اكسل</h5>
+                                                <button type="button" class="close" data-dismiss="modal"
+                                                        aria-label="Close">
                                                     <span aria-hidden="true">&times;</span>
                                                 </button>
                                             </div>
 
                                             @if(Auth::user()->hasRole('مدير النظام'))
-                                                <form action="{{ route('user.import') }}" method="POST" enctype="multipart/form-data">
-                                                @csrf
-                                                <div class="form-group mb-2 mb20">
-                                                    <label for="area_id" class="form-label">المنطقة</label>
-                                                    <select name="area_id" class="form-control" id="area_id" required>
-                                                        @foreach(\App\Models\Area::all() as $area)
-                                                            <option
-                                                                value="{{ $area->id }}">{{ $area->name }}</option>
-                                                        @endforeach
-                                                    </select>
-                                                    {!! $errors->first('area_id', '<div class="invalid-feedback" roles="alert"><strong>:message</strong></div>') !!}
-                                                </div>
+                                                <form action="{{ route('user.import') }}" method="POST"
+                                                      enctype="multipart/form-data">
+                                                    @csrf
+                                                    <div class="form-group mb-2 mb20">
+                                                        <label for="area_id" class="form-label">المنطقة</label>
+                                                        <select name="area_id" class="form-control" id="area_id"
+                                                                required>
+                                                            @foreach(\App\Models\Area::all() as $area)
+                                                                <option
+                                                                        value="{{ $area->id }}">{{ $area->name }}</option>
+                                                            @endforeach
+                                                        </select>
+                                                        {!! $errors->first('area_id', '<div class="invalid-feedback" roles="alert"><strong>:message</strong></div>') !!}
+                                                    </div>
 
-                                                <div class="modal-body">
-                                                    <input type="file" name="file" accept=".xlsx,.csv">
-                                                </div>
-                                                <div class="modal-footer">
-                                                    <button type="submit" class="btn btn-primary">استيراد</button>
-                                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">إلغاء</button>
-                                                </div>
-                                            </form>
+                                                    <div class="modal-body">
+                                                        <input type="file" name="file" accept=".xlsx,.csv">
+                                                    </div>
+                                                    <div class="modal-footer">
+                                                        <button type="submit" class="btn btn-primary">استيراد</button>
+                                                        <button type="button" class="btn btn-secondary"
+                                                                data-dismiss="modal">إلغاء
+                                                        </button>
+                                                    </div>
+                                                </form>
                                             @endif
                                         </div>
                                     </div>
                                 </div>
-{{--                                <form action="{{ route('user.import') }}" method="POST" enctype="multipart/form-data">--}}
-{{--                                    @csrf--}}
-{{--                                    <input type="file" name="file" accept=".xlsx,.csv">--}}
-{{--                                    <button type="submit">Import</button>--}}
-{{--                                </form>--}}
+                                {{--                                <form action="{{ route('user.import') }}" method="POST" enctype="multipart/form-data">--}}
+                                {{--                                    @csrf--}}
+                                {{--                                    <input type="file" name="file" accept=".xlsx,.csv">--}}
+                                {{--                                    <button type="submit">Import</button>--}}
+                                {{--                                </form>--}}
 
                             </div>
                         </div>
@@ -144,15 +151,13 @@
                                             <form action="{{ route('people.destroy', $person->id) }}" method="POST">
                                                 <a class="btn btn-sm btn-primary "
                                                    href="{{ route('people.show', $person->id) }}"><i
-                                                        class="fa fa-fw fa-eye"></i></a>
+                                                            class="fa fa-fw fa-eye"></i></a>
                                                 <a class="btn btn-sm btn-success"
                                                    href="{{ route('people.edit', $person->id) }}"><i
-                                                        class="fa fa-fw fa-edit"></i></a>
+                                                            class="fa fa-fw fa-edit"></i></a>
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="btn btn-danger btn-sm"
-                                                        onclick="event.preventDefault(); confirm('Are you sure to delete?') ? this.closest('form').submit() : false;">
-                                                    <i class="fa fa-fw fa-trash"></i></button>
+                                                <button type="submit" class="btn btn-danger btn-sm" onclick="event.preventDefault(); confirm('Are you sure to delete?') ? this.closest('form').submit() : false;"><i class="fa fa-fw fa-trash"></i></button>
                                             </form>
                                         </td>
                                     </tr>
@@ -193,7 +198,6 @@
         </div>
     @endcan
 
-
 @endsection
 
 {{--@if($message = Session::get('success'))--}}
@@ -214,46 +218,46 @@
 {{--@endif--}}
 
 @section('script')
-{{--    <script>--}}
+    {{--    <script>--}}
 
 
-        $(document).ready(function () {
-            // Event listener for when modal is shown
-            $('#editingModal').on('show.bs.modal', function (event) {
-                var button = $(event.relatedTarget); // Button that triggered the modal
-                var userId = button.data('user-id'); // Extract user ID from data attribute
+    $(document).ready(function () {
+    // Event listener for when modal is shown
+    $('#editingModal').on('show.bs.modal', function (event) {
+    var button = $(event.relatedTarget); // Button that triggered the modal
+    var userId = button.data('user-id'); // Extract user ID from data attribute
 
-                // Update modal content dynamically based on user ID
-                var modal = $(this);
-                modal.find('.modal-body').html('أنت على وشك قبول بيانات هذا المستفيد <br> هل أنت متأكد من صحة بياناته ؟');
+    // Update modal content dynamically based on user ID
+    var modal = $(this);
+    modal.find('.modal-body').html('أنت على وشك قبول بيانات هذا المستفيد <br> هل أنت متأكد من صحة بياناته ؟');
 
-                // Event listener for accept button inside modal
-                $('#acceptBtn').click(function () {
+    // Event listener for accept button inside modal
+    $('#acceptBtn').click(function () {
 
-                    $.ajax({
-                        url: '/users/' + userId + '/status',
-                        type: 'PUT',
-                        data: {
-                            _token: '{{ csrf_token() }}',
-                        },
-                        success: function (response) {
-                            // Update the status badge
-                            var badge = $('#status-badge-' + userId);
-                            badge.removeAttr('data-target');
-                            badge.removeAttr('data-toggle');
-                            badge.removeAttr('data-user-id');
-                            badge.removeClass('badge-warning').addClass('badge-success');
-                            badge.text('مقبول');
-                            $('#editingModal').modal('hide');
-                        },
-                        error: function (xhr, status, error) {
-                            alert('Error updating status');
-                        }
-                    });
-                });
-            });
-        });
+    $.ajax({
+    url: '/users/' + userId + '/status',
+    type: 'PUT',
+    data: {
+    _token: '{{ csrf_token() }}',
+    },
+    success: function (response) {
+    // Update the status badge
+    var badge = $('#status-badge-' + userId);
+    badge.removeAttr('data-target');
+    badge.removeAttr('data-toggle');
+    badge.removeAttr('data-user-id');
+    badge.removeClass('badge-warning').addClass('badge-success');
+    badge.text('مقبول');
+    $('#editingModal').modal('hide');
+    },
+    error: function (xhr, status, error) {
+    alert('Error updating status');
+    }
+    });
+    });
+    });
+    });
 
-{{--    </script>--}}
+    {{--    </script>--}}
 
 @endsection

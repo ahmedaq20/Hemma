@@ -36,5 +36,9 @@ class Area extends Model
         return $this->hasMany(User::class);
     }
 
+    public function persons()
+    {
+        return $this->hasMany(Person::class);
+    }
 
 }

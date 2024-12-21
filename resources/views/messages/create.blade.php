@@ -1,4 +1,4 @@
-@extends('layouts.dashboard')
+@extends('layouts.dashboard.old')
 
 @section('template_title')
     إرسال رسالة
@@ -10,14 +10,14 @@
             @csrf
             <input type="hidden" name="sender_id" id="sender_id" class="form-control" value="{{ Auth::user()->id }}">
 
-                <div class="form-group">
-                    <label for="recipient_id">المستقبل</label>
-                    <select name="recipient_id[]" id="recipient_id" class="form-control" multiple="multiple">
-                        @foreach($users as $user)
-                            <option value="{{ $user->id }}" {{ isset($message) && in_array($user->id, $message->recipients->pluck('id')->toArray()) ? 'selected' : '' }}>{{ $user->name }}</option>
-                        @endforeach
-                    </select>
-                </div>
+            <div class="form-group">
+                <label for="recipient_id">المستقبل</label>
+                <select name="recipient_id[]" id="recipient_id" class="form-control" multiple="multiple">
+                    @foreach($users as $user)
+                        <option value="{{ $user->id }}" {{ isset($message) && in_array($user->id, $message->recipients->pluck('id')->toArray()) ? 'selected' : '' }}>{{ $user->name }}</option>
+                    @endforeach
+                </select>
+            </div>
 
             <div class="form-group">
                 <label for="subject">الموضوع</label>
@@ -48,10 +48,8 @@
 
 @section('script')
 
-
-
     document.getElementById('send-message').addEventListener('submit', function(event) {
-        tinymce.triggerSave(); // Ensure TinyMCE content is synchronized with the <textarea>
+    tinymce.triggerSave(); // Ensure TinyMCE content is synchronized with the <textarea>
     });
 
 @endsection

@@ -285,13 +285,13 @@
                             </div>
 
                             <div class="col-sm-4">
-                                <label class="form-label" for="phone2">اسم المندوب</label>
+                                <label class="form-label" for="phone2">اسم المفوض</label>
                                 <input
                                     type="text"
                                     id="phone2"
                                     name="phone2"
                                     class="form-control"
-                                    placeholder="المندوب" />
+                                    placeholder="المفوض" />
                             </div>
                             <div class="col-sm-4">
                                 <label class="form-label" for="zone">المربع</label>

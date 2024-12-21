@@ -1,4 +1,4 @@
-@extends('layouts.dashboard')
+@extends('layouts.dashboard.old')
 @section('page-title')
     مشروع {{ $project->name }}
 
@@ -27,7 +27,7 @@
                             <thead>
                             <tr>
                                 <th scope="col">#</th>
-                                <th scope="col">الأسم </th>
+                                <th scope="col">الأسم</th>
                             </tr>
                             </thead>
                             <tbody>

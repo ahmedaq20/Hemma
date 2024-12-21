@@ -7,7 +7,7 @@
 @endsection
 @section('content')
 
-    <div class="page-title-area" style="background-image: url({{ asset('assets/front/img/banner/banner-bg1.jpg') }})">
+    <div class="page-title-area" style="background-image: url({{ asset('assets.old/front/img/banner/banner-bg1.jpg') }})">
         <div class="d-table">
             <div class="d-table-cell">
                 <div class="container">
@@ -27,9 +27,13 @@
 
     <div class="m-5">
         <p>
-            أطلقت أهالي المواصي الخيرية حملة إغاثية عاجلة يوم الأربعاء، الموافق أول شهر نوفمبر- 2023 تحت مسمى “من أجل غزة” للمشاركة في إنقاذ المتضررين من الحرب الغاشمة على قطاع غزة، وقد شملت الحملة مواد غذائية أساسية ومياه صالحة للشرب ومستلزمات الإيواء من الملابس والبطاطين والخيام والطرود وغيرها، بالإضافة إلى توفير المستلزمات والأجهزة الطبية.
+            أطلقت أهالي المواصي الخيرية حملة إغاثية عاجلة يوم الأربعاء، الموافق أول شهر نوفمبر- 2023 تحت مسمى “من أجل
+            غزة” للمشاركة في إنقاذ المتضررين من الحرب الغاشمة على قطاع غزة، وقد شملت الحملة مواد غذائية أساسية ومياه
+            صالحة للشرب ومستلزمات الإيواء من الملابس والبطاطين والخيام والطرود وغيرها، بالإضافة إلى توفير المستلزمات
+            والأجهزة الطبية.
             <br>
-            وقد صرح الأستاذ محمد عبد الخالق الأسطل، المدير العام لجمعية أهالي المواصي الخيرية، أن تنفيذ الحملة تم بالتعاون مع الجمعية الكويتية للإغاثة.
+            وقد صرح الأستاذ محمد عبد الخالق الأسطل، المدير العام لجمعية أهالي المواصي الخيرية، أن تنفيذ الحملة تم
+            بالتعاون مع الجمعية الكويتية للإغاثة.
         </p>
 
         <h3>
@@ -39,8 +43,8 @@
         <div class="card">
             <div class="card-body">
                 <h5 class="card-title">
-                    <img src="{{ asset('assets/front/img/bankQLogo.png') }}"
-                    style="width: 50px; margin-left: 10px">
+                    <img src="{{ asset('assets.old/front/img/bankQLogo.png') }}"
+                         style="width: 50px; margin-left: 10px">
                     بنك القدس
                 </h5>
                 <p style="display: inline-block">IBAN :</p>
@@ -48,7 +52,8 @@
                 <p style="display: inline-block" id="iban">PS59ALDN047904574830020010000</p>
 
                 <button id="copyIban" class="btn btn-outline-success">
-                    <svg fill="#000000" height="20px" width="20px" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                    <svg fill="#000000" height="20px" width="20px" version="1.1" id="Layer_1"
+                         xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
                          viewBox="0 0 64 64" enable-background="new 0 0 64 64" xml:space="preserve">
                         <g id="Text-files">
                             <path d="M53.9791489,9.1429005H50.010849c-0.0826988,0-0.1562004,0.0283995-0.2331009,0.0469999V5.0228
@@ -86,7 +91,7 @@
 
 @section('js')
     <script>
-        document.getElementById('copyIban').addEventListener('click', function() {
+        document.getElementById('copyIban').addEventListener('click', function () {
             // Get the text from the IBAN element
             const ibanText = document.getElementById('iban').textContent;
 

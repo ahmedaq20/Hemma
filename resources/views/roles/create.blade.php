@@ -1,4 +1,4 @@
-@extends('layouts.dashboard')
+@extends('layouts.dashboard.old')
 
 @section('template_title')
 @endsection
@@ -33,8 +33,8 @@
                                         تحديد الكل
                                     </label>
                                 </div>
-                                <div  style="display: flex;flex-wrap: wrap;flex-direction: row;justify-content: space-around;">
-                                @foreach($permission as $value)
+                                <div style="display: flex;flex-wrap: wrap;flex-direction: row;justify-content: space-around;">
+                                    @foreach($permission as $value)
                                         <div class="form-check">
                                             <label class="form-check-label" style="display: flex">
                                                 <input class="form-check-input"

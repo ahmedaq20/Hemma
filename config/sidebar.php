@@ -56,7 +56,7 @@ return [
             ],
             [
                 'label' => 'المدرسين والموظفين',
-                'route' => '',
+                'route' => 'employees.index',
             ],
             [
                 'label' => 'الطلاب',
@@ -76,7 +76,7 @@ return [
             ],
             [
                 'label' => 'التكيات',
-                'route' => 'Kitchens.index',
+                'route' => 'kitchens.index',
             ],
             [
                 'label' => 'الطلبات',

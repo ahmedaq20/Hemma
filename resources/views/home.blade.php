@@ -44,7 +44,7 @@
         <div class="banner-slider owl-theme owl-carousel">
 
             <div class="banner-slider-item"
-                 style="background-image: url({{asset('assets/front/img/banner/banner-bg11.jpg')}})">
+                 style="background-image: url({{asset('assets.old/front/img/banner/banner-bg11.jpg')}})">
                 <div class="d-table">
                     <div class="d-table-cell">
                         <div class="container">
@@ -63,7 +63,7 @@
             </div>
 
             <div class="banner-slider-item"
-                 style="background-image: url({{asset('assets/front/img/banner/banner-bg5.jpg')}})">
+                 style="background-image: url({{asset('assets.old/front/img/banner/banner-bg5.jpg')}})">
                 <div class="d-table">
                     <div class="d-table-cell">
                         <div class="container">
@@ -82,7 +82,7 @@
             </div>
 
             <div class="banner-slider-item"
-                 style="background-image: url({{asset('assets/front/img/banner/banner-bg1.jpg')}})">
+                 style="background-image: url({{asset('assets.old/front/img/banner/banner-bg1.jpg')}})">
                 <div class="d-table">
                     <div class="d-table-cell">
                         <div class="container">
@@ -108,7 +108,7 @@
             <div class="row align-items-center">
                 <div class="col-lg-6">
                     <div class="about-img">
-                        <!-- <img src="assets/front/img/about/about-main1.jpg" alt="About" /> -->
+                        <!-- <img src="assets.old/front/img/about/about-main1.jpg" alt="About" /> -->
                         <img src="https://placehold.co/800x600" alt="About"/>
                     </div>
                 </div>
@@ -151,39 +151,39 @@
 
             <div class="slider-container">
                 <div class="slider">
-                    <div class="slide"><img src="{{ asset('assets/front/img/partner/wckLogo.png') }}" alt="Partner 1">
+                    <div class="slide"><img src="{{ asset('assets.old/front/img/partner/wckLogo.png') }}" alt="Partner 1">
                     </div>
-                    <div class="slide"><img src="{{ asset('assets/front/img/partner/kscLogo.png') }}" alt="Partner 1">
+                    <div class="slide"><img src="{{ asset('assets.old/front/img/partner/kscLogo.png') }}" alt="Partner 1">
                     </div>
-                    <div class="slide"><img src="{{ asset('assets/front/img/partner/CFILogo.png') }}" alt="Partner 1">
+                    <div class="slide"><img src="{{ asset('assets.old/front/img/partner/CFILogo.png') }}" alt="Partner 1">
                     </div>
-                    <div class="slide"><img src="{{ asset('assets/front/img/partner/rpfLogo.png') }}" alt="Partner 1">
+                    <div class="slide"><img src="{{ asset('assets.old/front/img/partner/rpfLogo.png') }}" alt="Partner 1">
                     </div>
-                    <div class="slide"><img src="{{ asset('assets/front/img/partner/ocsLogo.webp') }}" alt="Partner 1">
+                    <div class="slide"><img src="{{ asset('assets.old/front/img/partner/ocsLogo.webp') }}" alt="Partner 1">
                     </div>
-                    <div class="slide"><img src="{{ asset('assets/front/img/partner/awcLogo.png') }}" alt="Partner 1">
+                    <div class="slide"><img src="{{ asset('assets.old/front/img/partner/awcLogo.png') }}" alt="Partner 1">
                     </div>
-                    <div class="slide"><img src="{{ asset('assets/front/img/partner/cftaLogo.png') }}" alt="Partner 1">
+                    <div class="slide"><img src="{{ asset('assets.old/front/img/partner/cftaLogo.png') }}" alt="Partner 1">
                     </div>
-                    <div class="slide"><img src="{{ asset('assets/front/img/partner/wacLogo.png') }}" alt="Partner 1">
+                    <div class="slide"><img src="{{ asset('assets.old/front/img/partner/wacLogo.png') }}" alt="Partner 1">
                     </div>
-                    <div class="slide"><img src="{{ asset('assets/front/img/partner/dwrcLogo.png') }}" alt="Partner 1">
+                    <div class="slide"><img src="{{ asset('assets.old/front/img/partner/dwrcLogo.png') }}" alt="Partner 1">
                     </div>
-                    <div class="slide"><img src="{{ asset('assets/front/img/partner/prcLogo.png') }}" alt="Partner 1">
+                    <div class="slide"><img src="{{ asset('assets.old/front/img/partner/prcLogo.png') }}" alt="Partner 1">
                     </div>
-                    <div class="slide"><img src="{{ asset('assets/front/img/partner/pmnaLogo.png') }}" alt="Partner 1">
+                    <div class="slide"><img src="{{ asset('assets.old/front/img/partner/pmnaLogo.png') }}" alt="Partner 1">
                     </div>
-                    <div class="slide"><img src="{{ asset('assets/front/img/partner/aneraLogo.png') }}" alt="Partner 1">
+                    <div class="slide"><img src="{{ asset('assets.old/front/img/partner/aneraLogo.png') }}" alt="Partner 1">
                     </div>
-                    <div class="slide"><img src="{{ asset('assets/front/img/partner/unLogo.png') }}" alt="Partner 1">
+                    <div class="slide"><img src="{{ asset('assets.old/front/img/partner/unLogo.png') }}" alt="Partner 1">
                     </div>
-                    <div class="slide"><img src="{{ asset('assets/front/img/partner/adfLogo.png') }}" alt="Partner 1">
+                    <div class="slide"><img src="{{ asset('assets.old/front/img/partner/adfLogo.png') }}" alt="Partner 1">
                     </div>
-                    <div class="slide"><img src="{{ asset('assets/front/img/partner/wckLogo.png') }}" alt="Partner 1">
+                    <div class="slide"><img src="{{ asset('assets.old/front/img/partner/wckLogo.png') }}" alt="Partner 1">
                     </div>
-                    <div class="slide"><img src="{{ asset('assets/front/img/partner/kfLogo.png') }}" alt="Partner 1">
+                    <div class="slide"><img src="{{ asset('assets.old/front/img/partner/kfLogo.png') }}" alt="Partner 1">
                     </div>
-                    <div class="slide"><img src="{{ asset('assets/front/img/partner/shrLogo.png') }}" alt="Partner 1">
+                    <div class="slide"><img src="{{ asset('assets.old/front/img/partner/shrLogo.png') }}" alt="Partner 1">
                     </div>
 
                 </div>
@@ -324,7 +324,7 @@
                     <div class="blog-item">
                         <div class="top">
                             <a href="#">
-                                <img src="{{asset('assets/front/img/banner/banner-bg11.jpg')}}"
+                                <img src="{{asset('assets.old/front/img/banner/banner-bg11.jpg')}}"
                                      alt="مشروع عيادة كريتاس الطبية "/>
                             </a>
                         </div>
@@ -343,7 +343,7 @@
                     <div class="blog-item">
                         <div class="top">
                             <a href="#">
-                                <img src="{{asset('assets/front/img/banner/banner-bg11.jpg')}}"
+                                <img src="{{asset('assets.old/front/img/banner/banner-bg11.jpg')}}"
                                      alt=" مشروع تأهيل وتجهيز مختبر طبي"/>
                             </a>
                         </div>
@@ -362,7 +362,7 @@
                     <div class="blog-item">
                         <div class="top">
                             <a href="#">
-                                <img src="{{asset('assets/front/img/banner/banner-bg11.jpg')}}"
+                                <img src="{{asset('assets.old/front/img/banner/banner-bg11.jpg')}}"
                                      alt=" مشروع الحد من العنف ضد النساء والأطفال"/>
                             </a>
                         </div>
@@ -381,7 +381,7 @@
                     <div class="blog-item">
                         <div class="top">
                             <a href="#">
-                                <img src="{{asset('assets/front/img/banner/banner-bg11.jpg')}}"
+                                <img src="{{asset('assets.old/front/img/banner/banner-bg11.jpg')}}"
                                      alt="مشروع بناء مركز شباب المواصي"/>
                             </a>
                         </div>

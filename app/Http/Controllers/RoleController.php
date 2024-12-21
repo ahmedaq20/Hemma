@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
@@ -31,7 +32,8 @@ class RoleController implements HasMiddleware
     public function index(Request $request): View
     {
         $roles = Role::orderBy('id','DESC')->get();
-        return view('roles.index',compact('roles'))
+        $permission = Permission::get();
+        return view('dashboard.roles.index',compact('roles', 'permission'))
             ->with('i', ($request->input('page', 1) - 1) * 5);
     }
 
@@ -52,7 +54,7 @@ class RoleController implements HasMiddleware
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request): JsonResponse
     {
         $request->validate([
             'name' => 'required|unique:roles,name',
@@ -67,8 +69,7 @@ class RoleController implements HasMiddleware
         $role = Role::create(['name' => $request->input('name')]);
         $role->syncPermissions($permissionsID);
 
-        return redirect()->route('roles.index')
-            ->with('success','تم إنشاء دور جديد بنجاح ');
+        return response()->json(['success' => 'تم إنشاء دور جديد بنجاح']);
     }
     /**
      * Display the specified resource.

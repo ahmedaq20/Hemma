@@ -27,6 +27,12 @@ class School extends Model
         return $this->hasMany(Student::class);
     }
 
+    public function employees()
+    {
+        return $this->hasMany(Employee::class);
+    }
+
+
     public function rooms()
     {
         return $this->hasMany(Room::class);

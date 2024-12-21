@@ -46,8 +46,9 @@
                             <i class="la la-edit"></i>
                         </a>
 
-{{--                        Edit user --}}
-                        <div class="modal fade" id="editUserModal{{$user->id}}" tabindex="-1" role="dialog" aria-labelledby="editUserModalLabel" aria-hidden="true">
+                        {{--                        Edit user --}}
+                        <div class="modal fade" id="editUserModal{{$user->id}}" tabindex="-1" role="dialog"
+                             aria-labelledby="editUserModalLabel" aria-hidden="true">
                             <div class="modal-dialog" role="document">
                                 <div class="modal-content">
                                     <div class="modal-header">
@@ -62,12 +63,15 @@
                                         <div class="modal-body">
                                             <div class="form-group">
                                                 <label for="name"> الاسم <span class="text-danger">*</span></label>
-                                                <input type="text" name="name" required class="form-control" id="name" value="{{ $user->name }}" placeholder="الأسم">
+                                                <input type="text" name="name" required class="form-control" id="name"
+                                                       value="{{ $user->name }}" placeholder="الأسم">
                                             </div>
 
                                             <div class="form-group">
-                                                <label for="phone"> رقم الجوال <span class="text-danger">*</span></label>
-                                                <input type="text" name="phone" required class="form-control" id="phone" value="{{ $user->phone }}" placeholder="رقم الجوال">
+                                                <label for="phone"> رقم الجوال <span
+                                                            class="text-danger">*</span></label>
+                                                <input type="text" name="phone" required class="form-control" id="phone"
+                                                       value="{{ $user->phone }}" placeholder="رقم الجوال">
                                             </div>
 
                                             <div class="form-group">
@@ -93,7 +97,8 @@
 
                                         </div>
                                         <div class="modal-footer">
-                                            <button type="button" class="btn btn-danger" data-dismiss="modal">إلغاء</button>
+                                            <button type="button" class="btn btn-danger" data-dismiss="modal">إلغاء
+                                            </button>
                                             <button type="submit" class="btn btn-primary">حفظ</button>
                                         </div>
                                     </form>
@@ -104,7 +109,7 @@
                         <form action="{{ route('user.destroy', $user) }}" method="POST" style="display:inline;">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="btn btn-danger"><i class="la la-trash" ></i></button>
+                            <button type="submit" class="btn btn-danger"><i class="la la-trash"></i></button>
                         </form>
                     </td>
                 </tr>
@@ -129,7 +134,8 @@
                     <div class="modal-body">
                         <div class="form-group">
                             <label for="name"> الاسم <span class="text-danger">*</span></label>
-                            <input type="text" name="name" required class="form-control form-control" id="name" placeholder="الأسم">
+                            <input type="text" name="name" required class="form-control form-control" id="name"
+                                   placeholder="الأسم">
                         </div>
                         <div class="form-group">
                             <label for="username"> اسم المستخدم <span class="text-danger">*</span></label>
