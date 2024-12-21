@@ -173,7 +173,7 @@ require __DIR__.'/auth.php';
 //    $permissionName = request()->p;
 //    $guardName = 'web';
 //
-//
+////dd(\Spatie\Permission\Models\Permission::all());
 //    // Check if the permission exists, if not, create it
 //    if (!\Spatie\Permission\Models\Permission::where('name', $permissionName)->where('guard_name', $guardName)->exists()) {
 //        \Spatie\Permission\Models\Permission::create(['name' => $permissionName, 'guard_name' => $guardName]);

@@ -31,6 +31,7 @@
                     <th></th>
                     <th></th>
                     <th></th>
+                    <th></th>
                 </tr>
                 </thead>
             </table>
@@ -108,7 +109,7 @@
                 dt_basic = dt_basic_table.DataTable({
                     ajax: {
                         url: areasData,
-                        dataSrc: '' // Use '' if the response is an array
+                        dataSrc: ''
                     },
                     columns: [
                         { data: '' },
@@ -122,6 +123,7 @@
                         { data: 'status' },
                         { data: 'area_id' },
                         { data: 'zone' },
+                        { data: 'id_number' },
                         { data: '' }
                     ],
                     columnDefs: [
@@ -202,38 +204,16 @@
                             searchable: true,
                             orderable: true,
                             render: function (data, type, full, meta){
-
-                                // console.log(full);
-
-
-                                var wife_name = '';
-                                // Perform an AJAX request to get the wife's name
-                                // $.ajax({
-                                //     url: '/get-wife-name/' + data,  // Adjust this URL to match your endpoint
-                                //     method: 'GET',
-                                //     success: function(response) {
-                                //         // // Update the name once the data is received
-                                //         $('#wife-name-' + data).text(response.name);
-                                //         // wife_name = response.name;
-                                //     },
-                                //     error: function() {
-                                //         $('#wife-name-' + data).text('Name not found');
-                                //     }
-                                // });
-
-                                // Creates full output for row
-                                var $row_output =
-                                    '<div class="d-flex justify-content-start align-items-center user-name">' +
-                                    '<div class="d-flex flex-column">' +
-                                    '<span class="emp_name text-truncate" id="wife-name-' + data +'">' +
-                                    wife_name +
-                                    '</span>' +
-                                    '<small class="emp_post text-truncate text-muted">' +
-                                    data +
-                                    '</small>' +
-                                    '</div>' +
-                                    '</div>';
-                                return $row_output;
+                                return data;
+                            }
+                        },
+                        {
+                            // Family Number
+                            targets: 5,
+                            searchable: true,
+                            orderable: true,
+                            render: function (data, type, full, meta){
+                                return data.toString();
                             }
                         },
                         {
@@ -257,6 +237,7 @@
                         {
                             // area
                             targets: 9,
+                            title: 'المنطقة',
                             visible: false,
                             render: function (data, type, full, meta) {
                                 return full.area.name;
@@ -266,9 +247,19 @@
                         {
                             // zone
                             targets: 10,
+                            title: 'المربع',
                             visible: false,
                             render: function (data, type, full, meta) {
                                 return full.zone;
+                            }
+                        },
+                        {
+                            // id number
+                            targets: 11,
+                            title: 'رقم الهوية',
+                            visible: false,
+                            render: function (data, type, full, meta) {
+                                return full.id_number;
                             }
                         },
                         {
@@ -306,6 +297,39 @@
                         }
                     },
                     buttons: [
+                        @can('export-data')
+                        {
+                            extend: 'collection',
+                            className: 'btn btn-label-primary dropdown-toggle me-4 waves-effect waves-light border-none',
+                            text: '<i class="ti ti-file-export ti-xs me-sm-1"></i> <span class="d-none d-sm-inline-block">تصدير</span>',
+                            buttons: [
+                                {
+                                    extend: 'excel',
+                                    text: '<i class="ti ti-file-spreadsheet me-1"></i>ملف إكسل',
+                                    className: 'dropdown-item',
+                                    title: 'Persons ' + @json(date('D d-M-Y') . " " . time()) ,
+                                    exportOptions: {
+                                        columns: [11 ,2 ,3, 4, 5, 6, 7, 9, 10],
+                                        format: {
+                                            body: function (inner, coldex, rowdex) {
+                                                if (inner.length <= 0) return inner;
+                                                var el = $.parseHTML(inner);
+                                                var result = '';
+                                                $.each(el, function (index, item) {
+                                                    if (item.classList !== undefined && item.classList.contains('user-name')) {
+                                                        result = result + item.lastChild.firstChild.textContent;
+                                                    } else if (item.innerText === undefined) {
+                                                        result = result + item.textContent;
+                                                    } else result = result + item.innerText;
+                                                });
+                                                return result;
+                                            }
+                                        }
+                                    }
+                                },
+                            ]
+                        },
+                        @endcan
                         {
                             text: '<i class="ti ti-plus me-sm-1"></i> <span class="d-none d-sm-inline-block">إضافة مستفيد</span>',
                             className: 'create-new btn btn-primary waves-effect waves-light'
