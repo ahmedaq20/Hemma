@@ -187,3 +187,17 @@ require __DIR__.'/auth.php';
 //
 //    return 'Permission assigned successfully!';
 //});
+
+Route::get('search-json', function (){
+
+    $people = Person::get(['id_number', 'f_name', 's_name', 'g_name', 'l_name'])
+        ->map(function ($person) {
+            return [
+                'id_number' => $person->id_number,
+                'name' => trim("{$person->f_name} {$person->s_name} {$person->g_name} {$person->l_name}")
+            ];
+        });
+    return response()->json([
+        'persons' => $people
+    ]);
+});

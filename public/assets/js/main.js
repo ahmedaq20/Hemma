@@ -464,28 +464,47 @@ if (typeof $ !== 'undefined') {
 
     if (searchInput.length) {
       // Filter config
-      var filterConfig = function (data) {
-        return function findMatches(q, cb) {
-          let matches;
-          matches = [];
-          data.filter(function (i) {
-            if (i.name.toLowerCase().startsWith(q.toLowerCase())) {
-              matches.push(i);
-            } else if (
-              !i.name.toLowerCase().startsWith(q.toLowerCase()) &&
-              i.name.toLowerCase().includes(q.toLowerCase())
-            ) {
-              matches.push(i);
-              matches.sort(function (a, b) {
-                return b.name < a.name ? 1 : -1;
-              });
-            } else {
-              return [];
-            }
-          });
-          cb(matches);
+      // var filterConfig = function (data) {
+      //   return function findMatches(q, cb) {
+      //     let matches;
+      //     matches = [];
+      //     data.filter(function (i) {
+      //       if (i.id_number.toLowerCase().startsWith(q.toLowerCase())) {
+      //         matches.push(i);
+      //       } else if (
+      //         !i.id_number.toLowerCase().startsWith(q.toLowerCase()) &&
+      //         i.id_number.toLowerCase().includes(q.toLowerCase())
+      //       ) {
+      //         matches.push(i);
+      //         matches.sort(function (a, b) {
+      //           return b.id_number < a.id_number ? 1 : -1;
+      //         });
+      //       } else {
+      //         return [];
+      //       }
+      //     });
+      //     cb(matches);
+      //   };
+      // };
+
+        var filterConfig = function (data) {
+            return function findMatches(q, cb) {
+                let matches = [];
+                data.filter(function (i) {
+                    const query = q.toString().toLowerCase();
+                    const nameMatch = i.name.toLowerCase().includes(query);
+                    const idMatch = i.id_number.toString().includes(query);
+
+                    if (nameMatch || idMatch) {
+                        matches.push(i);
+                    }
+                });
+                matches.sort(function (a, b) {
+                    return a.name.localeCompare(b.name);
+                });
+                cb(matches);
+            };
         };
-      };
 
       // Search JSON
       var searchJson = 'search-vertical.json'; // For vertical layout
@@ -494,7 +513,8 @@ if (typeof $ !== 'undefined') {
       }
       // Search API AJAX call
       var searchData = $.ajax({
-        url: assetsPath + 'json/' + searchJson, //? Use your own search api instead
+        // url: assetsPath + 'json/' + searchJson, //? Use your own search api instead
+        url: '/search-json', // New++
         dataType: 'json',
         async: false
       }).responseJSON;
@@ -512,114 +532,114 @@ if (typeof $ !== 'undefined') {
               }
             },
             // ? Add/Update blocks as per need
-            // Pages
+            // persons
             {
-              name: 'pages',
-              display: 'name',
+              name: 'persons',
+              display: 'id_number',
               limit: 5,
-              source: filterConfig(searchData.pages),
+              source: filterConfig(searchData.persons),
               templates: {
-                header: '<h6 class="suggestions-header text-primary mb-0 mx-4 mt-3 pb-2">Pages</h6>',
-                suggestion: function ({ url, icon, name }) {
+                header: '<h6 class="suggestions-header text-primary mb-0 mx-4 mt-3 pb-2">المستفيدين</h6>',
+                suggestion: function ({ url, icon, id_number, name }) {
                   return (
                     '<a href="' +
                     url +
                     '">' +
                     '<div>' +
-                    '<i class="ti ' +
-                    icon +
-                    ' me-2"></i>' +
-                    '<span class="align-middle">' +
+                    '<span class="emp_name text-truncate">' +
                     name +
-                    '</span>' +
+                    '</span><br>' +
+                    '<small class="emp_post text-truncate text-muted">' +
+                    id_number +
+                    '</small>' +
                     '</div>' +
                     '</a>'
                   );
                 },
                 notFound:
                   '<div class="not-found px-4 py-2">' +
-                  '<h6 class="suggestions-header text-primary mb-2">Pages</h6>' +
-                  '<p class="py-2 mb-0"><i class="ti ti-alert-circle ti-xs me-2"></i> No Results Found</p>' +
+                  '<h6 class="suggestions-header text-primary mb-2">المستفيدين</h6>' +
+                  '<p class="py-2 mb-0"><i class="ti ti-alert-circle ti-xs me-2"></i>لا يوجد بيانات مطابقة</p>' +
                   '</div>'
               }
             },
-            // Files
-            {
-              name: 'files',
-              display: 'name',
-              limit: 4,
-              source: filterConfig(searchData.files),
-              templates: {
-                header: '<h6 class="suggestions-header text-primary mb-0 mx-4 mt-3 pb-2">Files</h6>',
-                suggestion: function ({ src, name, subtitle, meta }) {
-                  return (
-                    '<a href="javascript:;">' +
-                    '<div class="d-flex w-50">' +
-                    '<img class="me-3" src="' +
-                    assetsPath +
-                    src +
-                    '" alt="' +
-                    name +
-                    '" height="32">' +
-                    '<div class="w-75">' +
-                    '<h6 class="mb-0">' +
-                    name +
-                    '</h6>' +
-                    '<small class="text-muted">' +
-                    subtitle +
-                    '</small>' +
-                    '</div>' +
-                    '</div>' +
-                    '<small class="text-muted">' +
-                    meta +
-                    '</small>' +
-                    '</a>'
-                  );
-                },
-                notFound:
-                  '<div class="not-found px-4 py-2">' +
-                  '<h6 class="suggestions-header text-primary mb-2">Files</h6>' +
-                  '<p class="py-2 mb-0"><i class="ti ti-alert-circle ti-xs me-2"></i> No Results Found</p>' +
-                  '</div>'
-              }
-            },
-            // Members
-            {
-              name: 'members',
-              display: 'name',
-              limit: 4,
-              source: filterConfig(searchData.members),
-              templates: {
-                header: '<h6 class="suggestions-header text-primary mb-0 mx-4 mt-3 pb-2">Members</h6>',
-                suggestion: function ({ name, src, subtitle }) {
-                  return (
-                    '<a href="app-user-view-account.html">' +
-                    '<div class="d-flex align-items-center">' +
-                    '<img class="rounded-circle me-3" src="' +
-                    assetsPath +
-                    src +
-                    '" alt="' +
-                    name +
-                    '" height="32">' +
-                    '<div class="user-info">' +
-                    '<h6 class="mb-0">' +
-                    name +
-                    '</h6>' +
-                    '<small class="text-muted">' +
-                    subtitle +
-                    '</small>' +
-                    '</div>' +
-                    '</div>' +
-                    '</a>'
-                  );
-                },
-                notFound:
-                  '<div class="not-found px-4 py-2">' +
-                  '<h6 class="suggestions-header text-primary mb-2">Members</h6>' +
-                  '<p class="py-2 mb-0"><i class="ti ti-alert-circle ti-xs me-2"></i> No Results Found</p>' +
-                  '</div>'
-              }
-            }
+            // // Files
+            // {
+            //   name: 'files',
+            //   display: 'name',
+            //   limit: 4,
+            //   source: filterConfig(searchData.files),
+            //   templates: {
+            //     header: '<h6 class="suggestions-header text-primary mb-0 mx-4 mt-3 pb-2">Files</h6>',
+            //     suggestion: function ({ src, name, subtitle, meta }) {
+            //       return (
+            //         '<a href="javascript:;">' +
+            //         '<div class="d-flex w-50">' +
+            //         '<img class="me-3" src="' +
+            //         assetsPath +
+            //         src +
+            //         '" alt="' +
+            //         name +
+            //         '" height="32">' +
+            //         '<div class="w-75">' +
+            //         '<h6 class="mb-0">' +
+            //         name +
+            //         '</h6>' +
+            //         '<small class="text-muted">' +
+            //         subtitle +
+            //         '</small>' +
+            //         '</div>' +
+            //         '</div>' +
+            //         '<small class="text-muted">' +
+            //         meta +
+            //         '</small>' +
+            //         '</a>'
+            //       );
+            //     },
+            //     notFound:
+            //       '<div class="not-found px-4 py-2">' +
+            //       '<h6 class="suggestions-header text-primary mb-2">Files</h6>' +
+            //       '<p class="py-2 mb-0"><i class="ti ti-alert-circle ti-xs me-2"></i> No Results Found</p>' +
+            //       '</div>'
+            //   }
+            // },
+            // // Members
+            // {
+            //   name: 'members',
+            //   display: 'name',
+            //   limit: 4,
+            //   source: filterConfig(searchData.members),
+            //   templates: {
+            //     header: '<h6 class="suggestions-header text-primary mb-0 mx-4 mt-3 pb-2">Members</h6>',
+            //     suggestion: function ({ name, src, subtitle }) {
+            //       return (
+            //         '<a href="app-user-view-account.html">' +
+            //         '<div class="d-flex align-items-center">' +
+            //         '<img class="rounded-circle me-3" src="' +
+            //         assetsPath +
+            //         src +
+            //         '" alt="' +
+            //         name +
+            //         '" height="32">' +
+            //         '<div class="user-info">' +
+            //         '<h6 class="mb-0">' +
+            //         name +
+            //         '</h6>' +
+            //         '<small class="text-muted">' +
+            //         subtitle +
+            //         '</small>' +
+            //         '</div>' +
+            //         '</div>' +
+            //         '</a>'
+            //       );
+            //     },
+            //     notFound:
+            //       '<div class="not-found px-4 py-2">' +
+            //       '<h6 class="suggestions-header text-primary mb-2">Members</h6>' +
+            //       '<p class="py-2 mb-0"><i class="ti ti-alert-circle ti-xs me-2"></i> No Results Found</p>' +
+            //       '</div>'
+            //   }
+            // }
           )
           //On typeahead result render.
           .bind('typeahead:render', function () {
