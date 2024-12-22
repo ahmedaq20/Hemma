@@ -74,8 +74,8 @@
                     <!-- Logo -->
                     <div class="app-brand justify-content-center mb-6">
                         <a href="/" class="app-brand-link">
-                            <span class="app-brand-logo demo">
-
+                            <span class="app-brand-logo demo" style="width: 80px; height: 80px">
+                            <img src="{{ asset('assets/img/logo.png') }}" alt="logo" width="80">
                             </span>
                             <span class="app-brand-text demo text-heading fw-bold">جمعية مسار للإغاثة والتنمية</span>
                         </a>
