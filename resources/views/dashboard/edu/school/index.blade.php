@@ -50,7 +50,7 @@
                                         <a class=" btn btn-label-success align-items-center" href="#">
                                             <i class="ti ti-edit ti-xs scaleX-n1-rtl"></i>
                                         </a>
-                                        <a class=" btn btn-label-secondary d-flex align-items-center" href="#">
+                                        <a class=" btn btn-label-secondary d-flex align-items-center" href="{{ route('schools.show', $school->id) }}">
                                             <i class="ti ti-eye ti-xs scaleX-n1-rtl"></i>
                                         </a>
                                         <a href="javascript:;"

@@ -33,6 +33,20 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::get('/schools', [SchoolController::class, 'index'])->name('schools.index');
+    Route::get('/schools/{id}', [SchoolController::class, 'show'])->name('schools.show');
+    Route::get('/schools/{id}/employees', function ($id){
+        $school = App\Models\School::findOrFail($id);
+        return view('dashboard.edu.school.details.employees', [
+            'school' => $school,
+        ]);
+    })->name('schools.show.employees');
+    Route::get('/schools/{id}/rooms', function ($id){
+        $school = App\Models\School::findOrFail($id);
+        return view('dashboard.edu.school.details.rooms', [
+            'school' => $school,
+        ]);
+    })->name('schools.show.rooms');
+
     Route::get('api/all-schools', [SchoolController::class, 'getSchoolsJson'])->name('school.json');
     Route::post('/schools/store', [SchoolController::class, 'store'])->name('schools.store');
     Route::delete('/schools/{id}', [SchoolController::class, 'destroy'])->name('schools.destroy');

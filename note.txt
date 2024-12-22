@@ -1,0 +1,11 @@
+- add status for school table [active or no ];
+- delete type from school table and add to room table
+- add logo for each school
+
+-------------------
+
+Room Table
+1. add type
+2. manual add new room if room is full
+4. add name for each class
+5. add note for each class

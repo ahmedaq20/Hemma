@@ -39,6 +39,13 @@ class SchoolController
         return response()->json($schools);
     }
 
+    public function show($id)
+    {
+        $school = School::findOrFail($id);
+        $rooms = Room::where('school_id', $id)->get();
+        return view('dashboard.edu.school.details.overview', compact('school', 'rooms'));
+    }
+
     public function store(Request $request): JsonResponse
     {
         $newSchool = $request->validate([
