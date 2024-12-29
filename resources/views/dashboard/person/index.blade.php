@@ -5,6 +5,74 @@
 @endsection
 
 @section('content')
+
+    <div class="card mb-6">
+        <div class="card-widget-separator-wrapper">
+            <div class="card-body card-widget-separator">
+                <div class="row gy-4 gy-sm-1">
+                    <div class="col-sm-6 col-lg-3">
+                        <div
+                            class="d-flex justify-content-between align-items-center card-widget-1 border-end pb-4 pb-sm-0">
+                            <div>
+                                <h4 class="mb-0">{{ $people->count() }}</h4>
+                                <p class="mb-0">مستفيد</p>
+                            </div>
+                            <div class="avatar me-sm-6">
+                            <span class="avatar-initial rounded bg-label-secondary text-heading">
+                              <i class="ti ti-user ti-26px"></i>
+                            </span>
+                            </div>
+                        </div>
+                        <hr class="d-none d-sm-block d-lg-none me-6" />
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <div
+                            class="d-flex justify-content-between align-items-center card-widget-2 border-end pb-4 pb-sm-0">
+                            <div>
+                                <h4 class="mb-0">{{ $notComplete }}</h4>
+                                <p class="mb-0">بيانات غير مكتملة</p>
+                            </div>
+                            <div class="avatar me-lg-6">
+                            <span class="avatar-initial rounded bg-label-secondary text-heading">
+                              <i class="ti ti-circle-minus ti-26px"></i>
+                            </span>
+                            </div>
+                        </div>
+                        <hr class="d-none d-sm-block d-lg-none" />
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <div
+                            class="d-flex justify-content-between align-items-center border-end pb-4 pb-sm-0 card-widget-3">
+                            <div>
+                                <h4 class="mb-0">{{ $numberOfAcceptPersons }}</h4>
+                                <p class="mb-0">مقبول</p>
+                            </div>
+                            <div class="avatar me-sm-6">
+                            <span class="avatar-initial rounded bg-label-secondary text-heading">
+                              <i class="ti ti-checks ti-26px"></i>
+                            </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h4 class="mb-0">{{ $numberOfPatients }}</h4>
+                                <p class="mb-0">مريض</p>
+                            </div>
+                            <div class="avatar">
+                            <span class="avatar-initial rounded bg-label-secondary text-heading">
+                              <i class="ti ti-stethoscope ti-26px"></i>
+                            </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
     <!-- DataTable with Buttons -->
     <div class="card">
         <div class="card-header border-bottom">

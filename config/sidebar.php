@@ -65,7 +65,7 @@ return [
         ],
     ],
     [
-        'label' => 'التكيات والمطابخ المجتمعية',
+        'label' => 'المطابخ المجتمعية',
         'route' => '',
         'icon' => 'ti-soup',
         'permission' => 'edu-follow',

@@ -10,11 +10,7 @@ class School extends Model
     use HasFactory;
 
     protected $fillable = [
-      'name',
-      'type',
-      'address',
-      'note',
-      'user_id',
+      'name', 'address', 'note', 'logo', 'status', 'user_id'
     ];
 
     public function user()

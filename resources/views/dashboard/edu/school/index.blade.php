@@ -22,51 +22,102 @@
         </div>
         <div class="card-body">
             <div class="row gy-6 mb-6">
+
+
+
+
+
+
+
                 @foreach($schools as $school)
-                    <div class="col-sm-6 col-lg-4">
-                        <div class="card p-2 h-100 shadow-none border">
-                            <div class="card-body p-4 pt-2">
-                                <div class="d-flex justify-content-between align-items-center mb-4">
-                                    @if($school->type === 'primary')
-                                        <span class="badge bg-label-primary">الابتدائية</span>
-                                    @elseif($school->type === 'middle')
-                                        <span class="badge bg-label-success">الاعدادية</span>
-                                    @else
-                                        <span class="badge bg-label-danger">الثانوية</span>
-                                    @endif
 
-                                    <p class="d-flex align-items-center justify-content-center fw-medium gap-1 mb-0">
-                                        <span class="fw-normal">{{ $school->rooms->count() }} فصل دراسي</span>
-                                    </p>
+                    <div class="col-xl-4 col-lg-6 col-md-6">
+                        <div class="card">
+                            <div class="card-header pb-4">
+                                <div class="d-flex align-items-start">
+                                    <div class="d-flex align-items-center">
+                                        <div class="avatar me-4">
+                                            <img
+                                                src="{{ $school->logo }}"
+                                                alt="logo"
+                                                class="rounded-circle" />
+                                        </div>
+                                        <div class="me-2">
+                                            <h5 class="mb-0">
+                                                <a href="javascript:;" class="stretched-link text-heading">{{ $school->name }}</a>
+                                            </h5>
+                                            <div class="client-info text-body">
+                                                <span class="fw-medium"></span><span>{{ $school->user->name }}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="ms-auto">
+                                        <div class="dropdown z-2">
+                                            <button
+                                                type="button"
+                                                class="btn btn-icon btn-text-secondary rounded-pill dropdown-toggle hide-arrow p-0"
+                                                data-bs-toggle="dropdown"
+                                                aria-expanded="false">
+                                                <i class="ti ti-dots-vertical ti-md text-muted"></i>
+                                            </button>
+                                            <ul class="dropdown-menu dropdown-menu-end">
+                                                <li><a class="dropdown-item" href="javascript:void(0);">تعديل البيانات</a></li>
+                                                <li><a class="dropdown-item" href="{{ route('schools.show', $school->id) }}">عرض التفاصيل</a></li>
+                                                <li><a class="dropdown-item" href="javascript:void(0);">إلغاء تفعيل</a></li>
+                                                <li>
+                                                    <hr class="dropdown-divider" />
+                                                </li>
+                                                <li><a class="dropdown-item text-danger delete-record"
+                                                       data-id="{{ $school->id }}"
+                                                       data-name="{{ $school->name }}"
+                                                       href="javascript:void(0);">حذف المدرسة</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
                                 </div>
-                                <a href="#" class="h5" >{{ $school->name }}</a>
-                                <p class="mt-1">{{ $school->note ?: 'لا ملاحظات'  }}</p>
-                                <p class="mt-1">{{ $school->address ?: 'لا ملاحظات'  }}</p>
-                                <div class="d-flex flex-column flex-md-row gap-4 text-nowrap flex-wrap flex-md-nowrap flex-lg-wrap flex-xxl-nowrap">
-                                    <button disabled class="w-100 btn btn-label-secondary d-flex align-items-center" style="color: black !important;" >
-                                        <span>{{ $school->user->name }}</span>
-                                    </button>
-                                    <div class="w-100 d-flex justify-content-between">
-                                        <a class=" btn btn-label-success align-items-center" href="#">
-                                            <i class="ti ti-edit ti-xs scaleX-n1-rtl"></i>
-                                        </a>
-                                        <a class=" btn btn-label-secondary d-flex align-items-center" href="{{ route('schools.show', $school->id) }}">
-                                            <i class="ti ti-eye ti-xs scaleX-n1-rtl"></i>
-                                        </a>
-                                        <a href="javascript:;"
-                                           data-id="{{ $school->id }}"
-                                           data-name="{{ $school->name }}"
-                                           class="btn btn-label-danger d-flex align-items-center delete-record" href="#">
-                                            <i class="ti ti-trash ti-xs scaleX-n1-rtl"></i>
-                                        </a>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-flex align-items-center flex-wrap">
 
+                                    <div class="bg-lighter px-3 py-2 rounded me-auto mb-4" style="width: 50%;">
+                                        <p class="mb-1"><span class="fw-medium text-heading">{{ $school->rooms->count() }}</p>
+                                        <span class="text-body">عدد الفصول</span>
                                     </div>
 
+                                    @if($school->status === 'active')
+                                    <div class="bg-label-success px-3 py-2 rounded me-auto mb-4" style="width: 35%;">
+                                        <p class="mb-1">
+                                            <span class="fw-medium text-heading">
+                                                    فعالة
+                                            </span>
+                                        </p>
+                                        <span class="text-body">الحالة</span>
+                                    </div>
+                                    @elseif($school->status  === 'inactive')
+                                        <div class="bg-label-danger px-3 py-2 rounded me-auto mb-4" style="width: 35%;">
+                                            <p class="mb-1">
+                                            <span class="fw-medium text-heading">
+                                                     غير فعالة
+                                            </span>
+                                            </p>
+                                            <span class="text-body">الحالة</span>
+                                        </div>
+                                    @endif
                                 </div>
+                                <p class="mb-0">
+                                    {{ $school->address ?: '-' }}
+                                </p>
+                                <hr>
+                                <p class="mb-0">
+                                    {{ $school->note ?: 'لا ملاحظات' }}
+                                </p>
                             </div>
                         </div>
                     </div>
                 @endforeach
+
+
             </div>
 
 
@@ -150,13 +201,42 @@
                     </div>
 
                     <div class="col-sm-12">
-                        <label class="form-label" for="type">المرحلة الدراسية</label>
-                            <select class="select2" id="type" name="type" class="form-control dt-type">
-                                <option label=" "></option>
-                                <option value="primary">الإبتدائية</option>
-                                <option value="middle">الإعدادية</option>
-                                <option value="secondary">الثانوية</option>
-                            </select>
+                        <label class="form-label" for="status">الحالة</label>
+                        <div class="row">
+                            <div class="col-md mb-md-0 mb-5">
+                                <div class="form-check custom-option custom-option-icon">
+                                    <label class="form-check-label custom-option-content" for="status1">
+                              <span class="custom-option-body">
+                                <i class="ti ti-circle-check"></i>
+                                <span class="custom-option-title">فعالة</span>
+                              </span>
+                                        <input
+                                            name="status"
+                                            class="form-check-input dt-status"
+                                            type="radio"
+                                            value="male"
+                                            id="status1"
+                                            checked />
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md mb-md-0 mb-5">
+                                <div class="form-check custom-option custom-option-icon">
+                                    <label class="form-check-label custom-option-content" for="status2">
+                              <span class="custom-option-body">
+                                <i class="ti ti-circle-x"></i>
+                                <span class="custom-option-title"> غير فعالة </span>
+                              </span>
+                                        <input
+                                            name="status"
+                                            class="form-check-input dt-status"
+                                            type="radio"
+                                            value="female"
+                                            id="status2" />
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="col-sm-12">
@@ -168,6 +248,32 @@
                                 <option value="{{ $user->id }}">{{ $user->name }}</option>
                             @endforeach
                         </select>
+                    </div>
+
+
+                    <div class="col-sm-12 mb-5">
+                        <label class="form-label mb-4">شعار المدرسة</label>
+                        <div class="d-flex align-items-start gap-6">
+                            <img
+                                src="../../assets/img/avatars/1.png"
+                                alt="logo school"
+                                class="d-block w-px-100 h-px-100 rounded"
+                                id="uploadedLogo" />
+                            <div class="button-wrapper">
+                                <label for="logo" class="btn btn-primary me-3 mb-4" tabindex="0">
+                                    <span class="d-none d-sm-block">اضافة شعار المدرسة <i class="ti ti-upload ms-1"></i></span>
+                                    <i class="ti ti-upload d-block d-sm-none"></i>
+                                    <input
+                                        type="file"
+                                        name="logo"
+                                        id="logo"
+                                        class="school-logo-input dt-logo"
+                                        hidden
+                                        accept="image/png, image/jpeg" />
+                                </label>
+                                <div>مسموح بصيغ  JPG, PNG. أقصى حجم 5MB</div>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="col-sm-12">
@@ -291,6 +397,20 @@
             })();
         });
 
+        // Update schools logo
+        let accountUserImage = document.getElementById('uploadedLogo');
+        const fileInput = document.querySelector('.school-logo-input');
+
+        if (accountUserImage) {
+            const resetImage = accountUserImage.src;
+            fileInput.onchange = () => {
+                if (fileInput.files[0]) {
+                    accountUserImage.src = window.URL.createObjectURL(fileInput.files[0]);
+                }
+            };
+        }
+
+        // Add new School
         $(function () {
             // Add New record
             // On form submit, if form is valid
@@ -298,7 +418,7 @@
                 var $new_name = $('.add-new-record .dt-name').val(),
                     $new_address = $('.add-new-record .dt-address').val(),
                     $new_note = $('.add-new-record .dt-note').val(),
-                    $new_type = $('#type').val(),
+                    $new_status = $('.add-new-record .dt-status:checked').val(),
                     $new_user = $('#user_id').val();
 
 
@@ -312,7 +432,8 @@
                             name: $new_name,
                             address: $new_address,
                             note: $new_note,
-                            type: $new_type,
+                            status: $new_status,
+                            logo: 'logo', // upload logo school to server using ajax
                             user_id: $new_user,
                             _token: $('meta[name="csrf-token"]').attr('content')  // CSRF token for Laravel
                         },
@@ -348,7 +469,9 @@
 
                                 // Optionally, clear the form fields
                                 $('.add-new-record .dt-name, .add-new-record .dt-address, .add-new-record .dt-note').val('');
-                                $('#type, #user_id').empty();
+                                $('#user_id').empty();
+                                fileInput.value = '';
+                                accountUserImage.src = resetImage;
                             }
                         },
                         error: function (xhr) {

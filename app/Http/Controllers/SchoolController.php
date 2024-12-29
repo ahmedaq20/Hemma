@@ -50,19 +50,20 @@ class SchoolController
     {
         $newSchool = $request->validate([
             'name' => 'required|string|max:255',
-            'type' => 'nullable|string|max:255',
             'address' => 'nullable|string|max:255',
             'note' => 'nullable|string|max:255',
+            'logo' => 'nullable|string', // add validate for image size and type
+            'status' => 'required|string|in:active,inactive',
             'user_id' => 'required|exists:users,id',
         ]);
 
         $school = School::create($newSchool);
 
-        Room::create([
-            'number_of_students' => 0,
-            'status' => 'open',
-            'school_id' => $school->id,
-        ]);
+//        Room::create([
+//            'number_of_students' => 0,
+//            'status' => 'open',
+//            'school_id' => $school->id,
+//        ]);
 
 //        $user = User::findOrFail($newSchool['user_id']);
 //        $user?->assignRole('مدير مدرسة فني');

@@ -188,13 +188,29 @@
                     </div>
                 </div>
 
+                @php
+                    $levels = [
+                        1 => 'الأول الإبتدائي',
+                        2 => 'الثاني الإبتدائي',
+                        3 => 'الثالث الإبتدائي',
+                        4 => 'الرابع الإبتدائي',
+                        5 => 'الخامس الإبتدائي',
+                        6 => 'السادس الإبتدائي',
+                        7 => 'السابع الإعدادي',
+                        8 => 'الثامن الإعدادي',
+                        9 => 'التاسع الإعدادي',
+                        10 => 'العاشر الثانوي',
+                        11 => 'الحادي عشر',
+                        12 => 'الثاني عشر',
+                    ];
+                @endphp
                 <div class="col-sm-12">
                     <label class="form-label" for="level">المرحلة الدراسية</label>
                     <select class="select2" id="level" name="level" class="form-control dt-level">
                         <option label=" "></option>
-                        @for($i = 1; $i <= 12; $i++)
-                            <option value="{{$i}}">{{ $i }}</option>
-                        @endfor
+                        @foreach($levels as $level => $name)
+                            <option value="{{$level}}">{{ $name }}</option>
+                        @endforeach
                     </select>
                 </div>
 

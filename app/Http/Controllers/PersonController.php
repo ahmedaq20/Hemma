@@ -28,12 +28,36 @@ class PersonController
     {
         if (Auth::user()->hasRole('مدير النظام')){
             $people = Person::with('area:id,name')->orderBy('created_at', 'desc')->get();
+            $numberOfAcceptPersons = Person::where('status', 'approved')->count();
+            $numberOfPatients = Person::whereNot('health_status', 'good')->count();
+            $notComplete = Person::where('social_status', 'married')
+                ->where('wife_id_number', null)
+                ->orWhere('phone' ,null)
+                ->orWhere('social_status', null)
+                ->count();
         }else{
+            $userArea = Auth::user()->area_id;
             $people = Person::with('area:id,name')->where('area_id', Auth::user()->area_id)->orderBy('created_at', 'desc')->get();
+            $numberOfAcceptPersons = Person::where('status', 'approved')
+                ->where('area_id', $userArea)
+                ->count();
+            $numberOfPatients = Person::whereNot('health_status', 'good')
+                ->where('area_id', $userArea)
+                ->count();
+            $notComplete = Person::where('area_id', $userArea)
+                ->where('social_status', 'married')
+                ->where('wife_id_number', null)
+                ->orWhere('phone' ,null)
+                ->orWhere('social_status', null)
+                ->count();
         }
 
-        return view('dashboard.person.index', compact('people'))
-            ->with('i');
+        return view('dashboard.person.index', [
+            'people' => $people,
+            'numberOfAcceptPersons' => $numberOfAcceptPersons,
+            'numberOfPatients' => $numberOfPatients,
+            'notComplete' => $notComplete,
+        ]);
     }
 
     public function getPersonsJson(): JsonResponse

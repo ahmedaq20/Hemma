@@ -16,7 +16,6 @@ class StudentController
     {
         $schools = School::where('user_id', Auth::user()->id)->with('user:id,name')->get();
         return view('dashboard.edu.student.index', compact('schools'));
-
     }
 
     public function getStudentsJson(): JsonResponse
