@@ -26,6 +26,7 @@ return new class extends Migration
         Schema::table('schools', function (Blueprint $table) {
             $table->dropColumn('logo');
             $table->dropColumn('status');
+            $table->string('type')->after('note')->nullable();
         });
     }
 };

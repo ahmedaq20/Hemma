@@ -4,6 +4,8 @@ use App\Http\Controllers\SchoolController;
 use App\Http\Requests\Http\Controllers\ProfileController;
 use App\Models\Area;
 use App\Models\Person;
+use App\Models\School;
+use App\Models\User;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Session;
 

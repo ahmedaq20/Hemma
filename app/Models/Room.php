@@ -10,7 +10,12 @@ class Room extends Model
     use HasFactory;
 
     protected $fillable = [
+        'name',
+        'note',
         'number_of_students',
+        'type',
+        'status',
+        'branch',
         'school_id',
     ];
 

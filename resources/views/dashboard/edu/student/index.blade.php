@@ -136,6 +136,7 @@
                         <option value="scientific">العلمي</option>
                         <option value="literary">الأدبي</option>
                         <option value="technical">التقني</option>
+                        <option value="legal">الشرعي</option>
                     </select>
                 </div>
 
@@ -520,6 +521,7 @@
                                     'literary' : { title: 'الأدبي', class: 'bg-label-success' },
                                     'scientific' : { title: 'العلمي', class: ' bg-label-warning' },
                                     'technical' : { title: 'التقني', class: ' bg-label-danger' },
+                                    'legal' : { title: 'الشرعي', class: ' bg-label-danger' },
                                 };
                                 if (typeof $type[$s] === 'null') {
                                     return data || '';

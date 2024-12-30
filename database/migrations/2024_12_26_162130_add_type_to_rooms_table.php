@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::table('rooms', function (Blueprint $table) {
             $table->enum('type', ['primary', 'middle', 'secondary'])->after('number_of_students')->nullable();
+            $table->string('branch')->after('type')->nullable();
             $table->string('name')->after('id')->nullable();
             $table->string('note')->after('name')->nullable();
         });
@@ -27,6 +28,7 @@ return new class extends Migration
             $table->dropColumn('type');
             $table->dropColumn('name');
             $table->dropColumn('note');
+            $table->dropColumn('branch');
         });
     }
 };

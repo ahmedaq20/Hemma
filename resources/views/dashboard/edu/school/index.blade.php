@@ -214,7 +214,7 @@
                                             name="status"
                                             class="form-check-input dt-status"
                                             type="radio"
-                                            value="male"
+                                            value="active"
                                             id="status1"
                                             checked />
                                     </label>
@@ -231,7 +231,7 @@
                                             name="status"
                                             class="form-check-input dt-status"
                                             type="radio"
-                                            value="female"
+                                            value="inactive"
                                             id="status2" />
                                     </label>
                                 </div>
@@ -420,6 +420,7 @@
                     $new_note = $('.add-new-record .dt-note').val(),
                     $new_status = $('.add-new-record .dt-status:checked').val(),
                     $new_user = $('#user_id').val();
+                    // logoInput = $('#logo')[0];
 
 
                 if ($new_name !== '') {
@@ -444,7 +445,7 @@
                                 Swal.fire({
                                     title: 'تم بنجاح!',
                                     html: 'تمت إضافة  <strong></strong> بنجاح.',
-                                    timer: 2000,
+                                    timer: 10000,
                                     customClass: {
                                         confirmButton: 'btn btn-primary waves-effect waves-light'
                                     },

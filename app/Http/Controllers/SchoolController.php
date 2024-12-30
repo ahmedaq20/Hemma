@@ -48,6 +48,7 @@ class SchoolController
 
     public function store(Request $request): JsonResponse
     {
+//        dd($request->all());
         $newSchool = $request->validate([
             'name' => 'required|string|max:255',
             'address' => 'nullable|string|max:255',

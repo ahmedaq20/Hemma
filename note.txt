@@ -5,9 +5,7 @@
 ##################[    Problem in server   ]###################
 
 - on server "when add new employee schools don't show in list"
-- delete old dashboard and add new on url massarpal.org
 - add new schools from exel file on whatsapp and users
-- add new branch [legal branch]
 
 ##################[        New notes       ]###################
 
@@ -21,6 +19,7 @@
 7. change font size
 8. enable edit student
 9. add new section "kindergarten system" in edu system
+10. show errors in login page.
 
 
 ##################[        Done notes      ]###################
@@ -34,6 +33,10 @@ Room Table
 2. manual add new room if room is full
 4. add name for each class
 5. add note for each class
+
+- delete old dashboard and add new on url massarpal.org
+- add new branch [legal branch]
+
 
 ########################################################
 

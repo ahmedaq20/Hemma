@@ -12,9 +12,13 @@ class EmployeeController
 {
     public function index()
     {
-        $schools = School::where('user_id', Auth::user()->id)->with('user:id,name')->get();
-        return view('dashboard.edu.employee.index', compact('schools'));
 
+        if (Auth::user()->hasRole('مدير النظام')){
+            $schools = School::all();
+        }else{
+            $schools = School::where('user_id', Auth::user()->id)->with('user:id,name')->get();
+        }
+        return view('dashboard.edu.employee.index', compact('schools'));
     }
 
     public function getEmployeesJson(): JsonResponse
