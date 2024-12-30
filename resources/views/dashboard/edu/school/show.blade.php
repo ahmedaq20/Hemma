@@ -2,7 +2,7 @@
 
 
 @section('css')
-    <link rel="stylesheet" href="{{ asset('assets/vendor/css/pages/page-profile.css') }}" />
+    <link rel="stylesheet" href="{{ asset('assets/vendor/css/pages/page-profile.css') }}"/>
 @endsection
 
 @section('content')
@@ -11,14 +11,15 @@
         <div class="col-12">
             <div class="card mb-6">
                 <div class="user-profile-header-banner">
-                    <img src="{{ asset('assets/img/pages/profile-banner.png') }}" alt="Banner image" class="rounded-top" />
+                    <img src="{{ asset('assets/img/pages/profile-banner.png') }}" alt="Banner image"
+                         class="rounded-top"/>
                 </div>
                 <div class="user-profile-header d-flex flex-column flex-lg-row text-sm-start text-center mb-5">
                     <div class="flex-shrink-0 mt-n2 mx-sm-0 mx-auto">
                         <img
                             src="{{ asset('assets/img/logo.jpg') }}"
                             alt="user image"
-                            class="d-block h-auto ms-0 ms-sm-6 rounded user-profile-img" />
+                            class="d-block h-auto ms-0 ms-sm-6 rounded user-profile-img"/>
                     </div>
                     <div class="flex-grow-1 mt-3 mt-lg-5">
                         <div
@@ -29,7 +30,8 @@
                                     class="list-inline mb-0 d-flex align-items-center flex-wrap justify-content-sm-start justify-content-center gap-4 my-2">
 
                                     <li class="list-inline-item d-flex gap-2 align-items-center">
-                                        <i class="ti ti-map-pin ti-lg"></i><span class="fw-medium">{{ $school->address ?: '-' }}</span>
+                                        <i class="ti ti-map-pin ti-lg"></i><span
+                                            class="fw-medium">{{ $school->address ?: '-' }}</span>
                                     </li>
                                 </ul>
                             </div>
@@ -50,17 +52,20 @@
             <div class="nav-align-top">
                 <ul class="nav nav-pills flex-column flex-sm-row mb-6 gap-2 gap-lg-0">
                     <li class="nav-item">
-                        <a class="nav-link {{ Route::currentRouteName() === 'schools.show' ? 'active' : '' }}" href="{{ route('schools.show', $school->id) }}"
+                        <a class="nav-link {{ Route::currentRouteName() === 'schools.show' ? 'active' : '' }}"
+                           href="{{ route('schools.show', $school->id) }}"
                         ><i class="ti-sm ti ti-user-check me-1_5"></i>نظرة عامة</a
                         >
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ Route::currentRouteName() === 'schools.show.employees' ? 'active' : '' }}" href="{{ route('schools.show.employees', $school->id) }}"
+                        <a class="nav-link {{ Route::currentRouteName() === 'schools.show.employees' ? 'active' : '' }}"
+                           href="{{ route('schools.show.employees', $school->id) }}"
                         ><i class="ti-sm ti ti-users me-1_5"></i>الموظفين</a
                         >
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ Route::currentRouteName() === 'schools.show.rooms' ? 'active' : '' }}" href="{{ route('schools.show.rooms', $school->id) }}"
+                        <a class="nav-link {{ Route::currentRouteName() === 'schools.show.rooms' ? 'active' : '' }}"
+                           href="{{ route('schools.show.rooms', $school->id) }}"
                         ><i class="ti-sm ti ti-layout-grid me-1_5"></i> الفصول الدراسية</a
                         >
                     </li>
@@ -75,7 +80,6 @@
     <!--/ Navbar pills -->
 
     @yield('school_details')
-
 @endsection
 
 @section('js')
@@ -86,20 +90,22 @@
 
         'use strict';
 
+        @php $rooms = json_decode($school->rooms) @endphp
+
         $(function () {
             //  Projects table
             var dt_projects_table = $('.datatables-projects');
 
             if (dt_projects_table.length) {
                 var dt_project = dt_projects_table.DataTable({
-                    ajax: assetsPath + 'json/user-profile.json',
+                    ajax: @json($rooms),
                     columns: [
-                        { data: '' },
-                        { data: 'id' },
-                        { data: 'project_name' },
-                        { data: 'project_leader' },
-                        { data: '' },
-                        { data: 'status' },
+                        {data: ''},
+                        {data: 'id'},
+                        {data: 'name'},
+                        {data: 'type'},
+                        {data: 'branch'},
+                        {data: 'number_of_students'},
                     ],
                     columnDefs: [
                         {
@@ -128,110 +134,41 @@
                             }
                         },
                         {
-                            // Avatar image/badge, Name and post
                             targets: 2,
                             responsivePriority: 4,
                             render: function (data, type, full, meta) {
-                                var $user_img = full['project_img'],
-                                    $name = full['project_name'],
-                                    $date = full['date'];
-                                if ($user_img) {
-                                    // For Avatar image
-                                    var $output =
-                                        '<img src="' + assetsPath + 'img/icons/brands/' + $user_img + '" alt="Avatar" class="rounded-circle">';
-                                } else {
-                                    // For Avatar badge
-                                    var stateNum = Math.floor(Math.random() * 6);
-                                    var states = ['success', 'danger', 'warning', 'info', 'primary', 'secondary'];
-                                    var $state = states[stateNum],
-                                        $name = full['project_name'],
-                                        $initials = $name.match(/\b\w/g) || [];
-                                    $initials = (($initials.shift() || '') + ($initials.pop() || '')).toUpperCase();
-                                    $output = '<span class="avatar-initial rounded-circle bg-label-' + $state + '">' + $initials + '</span>';
-                                }
-                                // Creates full output for row
-                                var $row_output =
-                                    '<div class="d-flex justify-content-left align-items-center">' +
-                                    '<div class="avatar-wrapper">' +
-                                    '<div class="avatar avatar-sm me-3">' +
-                                    $output +
-                                    '</div>' +
-                                    '</div>' +
-                                    '<div class="d-flex flex-column">' +
-                                    '<span class="text-truncate fw-medium text-heading">' +
-                                    $name +
-                                    '</span>' +
-                                    '<small class="text-truncate">' +
-                                    $date +
-                                    '</small>' +
-                                    '</div>' +
-                                    '</div>';
-                                return $row_output;
+                                return data;
                             }
                         },
                         {
-                            // Task
+                            // type
                             targets: 3,
                             render: function (data, type, full, meta) {
-                                var $task = full['project_leader'];
+                                var $task = full['type'];
                                 return '<span class="text-heading">' + $task + '</span>';
                             }
                         },
                         {
-                            // Teams
+                            // branch
                             targets: 4,
                             orderable: false,
                             searchable: false,
                             render: function (data, type, full, meta) {
-                                var $team = full['team'],
-                                    $team_item = '',
-                                    $team_count = 0;
-                                for (var i = 0; i < $team.length; i++) {
-                                    $team_item +=
-                                        '<li data-bs-toggle="tooltip" data-popup="tooltip-custom" data-bs-placement="top" title="Kim Karlos" class="avatar avatar-sm pull-up">' +
-                                        '<img class="rounded-circle" src="' +
-                                        assetsPath +
-                                        'img/avatars/' +
-                                        $team[i] +
-                                        '"  alt="Avatar">' +
-                                        '</li>';
-                                    $team_count++;
-                                    if ($team_count > 2) break;
-                                }
-                                if ($team_count > 2) {
-                                    var $remainingAvatars = $team.length - 3;
-                                    if ($remainingAvatars > 0) {
-                                        $team_item +=
-                                            '<li class="avatar avatar-sm">' +
-                                            '<span class="avatar-initial rounded-circle pull-up text-heading" data-bs-toggle="tooltip" data-bs-placement="top" title="' +
-                                            $remainingAvatars +
-                                            ' more">+' +
-                                            $remainingAvatars +
-                                            '</span >' +
-                                            '</li>';
-                                    }
-                                }
-                                var $team_output =
-                                    '<div class="d-flex align-items-center">' +
-                                    '<ul class="list-unstyled d-flex align-items-center avatar-group mb-0 z-2">' +
-                                    $team_item +
-                                    '</ul>' +
-                                    '</div>';
-                                return $team_output;
+                                return data;
                             }
                         },
                         {
-                            // Label
+                            // number of student
                             targets: -2,
                             render: function (data, type, full, meta) {
-                                var $status_number = full['status'];
+                                var $number = full['number_of_students'];
                                 return (
                                     '<div class="d-flex align-items-center">' +
                                     '<div class="progress w-100 me-3" style="height: 6px;">' +
                                     '<div class="progress-bar" style="width: ' +
-                                    $status_number +
+                                    $number +
                                     '" aria-valuenow="' +
-                                    $status_number +
+                                    $number +
                                     '" aria-valuemin="0" aria-valuemax="100"></div>' +
                                     '</div>' +
                                     '<span class="text-heading">' +

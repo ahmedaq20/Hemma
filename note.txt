@@ -4,7 +4,6 @@
 
 ##################[    Problem in server   ]###################
 
-- on server "when add new employee schools don't show in list"
 - add new schools from exel file on whatsapp and users
 
 ##################[        New notes       ]###################
@@ -13,13 +12,12 @@
 2. Store school logo on server using ajax
 3. add statistic and open new room in home page for permission edu-follow only
     and may be to admins dashboards
-4. popup to open new room
-5. show rooms in overview page and rooms page in school
 6. add image for employees
-7. change font size
 8. enable edit student
 9. add new section "kindergarten system" in edu system
 10. show errors in login page.
+11. show students in rooms
+12. add students in one submit form
 
 
 ##################[        Done notes      ]###################
@@ -36,6 +34,7 @@ Room Table
 
 - delete old dashboard and add new on url massarpal.org
 - add new branch [legal branch]
+- on server "when add new employee schools don't show in list"
 
 
 ########################################################

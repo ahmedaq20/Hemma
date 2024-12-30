@@ -38,7 +38,7 @@
                                     <div class="d-flex align-items-center">
                                         <div class="avatar me-4">
                                             <img
-                                                src="{{ $school->logo }}"
+                                                src="{{ $school->logo ?: asset('assets/img/logo.jpg') }}"
                                                 alt="logo"
                                                 class="rounded-circle" />
                                         </div>
@@ -255,7 +255,7 @@
                         <label class="form-label mb-4">شعار المدرسة</label>
                         <div class="d-flex align-items-start gap-6">
                             <img
-                                src="../../assets/img/avatars/1.png"
+                                src="{{ asset('assets/img/logo.jpg') }}"
                                 alt="logo school"
                                 class="d-block w-px-100 h-px-100 rounded"
                                 id="uploadedLogo" />
