@@ -65,6 +65,28 @@
 <body>
 <!-- Content -->
 
+
+
+
+@if ($errors->any())
+
+    @foreach ($errors->all() as $error)
+        <div
+            class="bs-toast toast toast-placement-ex m-2"
+            role="alert"
+            aria-live="assertive"
+            aria-atomic="true"
+            data-bs-delay="2000">
+            <div class="toast-header">
+                <i class="ti ti-bell ti-xs me-2"></i>
+                <div class="me-auto fw-medium">أوبس ! خطأ في الدخول</div>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body">{{ $error }}</div>
+        </div>
+    @endforeach
+@endif
+
 <div class="container-xxl">
     <div class="authentication-wrapper authentication-basic container-p-y">
         <div class="authentication-inner py-6">
@@ -149,12 +171,27 @@
 <script src="{{ asset('assets/vendor/libs/@form-validation/popular.js') }}"></script>
 <script src="{{ asset('assets/vendor/libs/@form-validation/bootstrap5.js') }}"></script>
 <script src="{{ asset('assets/vendor/libs/@form-validation/auto-focus.js') }}"></script>
+<script src="{{ asset('assets/vendor/libs/toastr/toastr.js') }}"></script>
 
 <!-- Main JS -->
 <script src="{{ asset('assets/js/main.js') }}"></script>
 
 <!-- Page JS -->
 <script src="{{ asset('assets/js/pages-auth.js') }}"></script>
+
+<script !src="">
+
+
+    const toastPlacementExample = document.querySelector('.toast-placement-ex');
+
+    selectedType = 'text-warning';
+    // selectedPlacement = 'top-0 end-0';
+
+    toastPlacementExample.querySelector('.ti').classList.add(selectedType);
+    // DOMTokenList.prototype.add.apply(toastPlacementExample.classList, selectedPlacement);
+    toastPlacement = new bootstrap.Toast(toastPlacementExample);
+    toastPlacement.show();
+</script>
 </body>
 </html>
 

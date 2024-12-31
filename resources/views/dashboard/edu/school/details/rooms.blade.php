@@ -42,6 +42,8 @@
                                             <span> الفرع التقني</span>
                                         @elseif($room->branch === 'legal')
                                             <span> الفرع الشرعي</span>
+                                        @else
+                                            -
                                         @endif
                                     </div>
                                 </div>
@@ -125,7 +127,6 @@
     </div>
 
 
-
     <!-- Add Room Modal -->
     <div class="modal fade" id="addRoomModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-simple modal-edit-user">
@@ -136,8 +137,9 @@
                         <h4 class="mb-2">فتح فصل دراسي جديد</h4>
                         <p>في مدرسة {{ $school->name }}</p>
                     </div>
-                    <form id="addRoomForm" class="row g-6" onsubmit="return false">
+                    <form id="addRoomForm" class="row g-6" method="post" action="{{ route('rooms.store') }}">
 
+                        @csrf
                         <div class="col-12 col-md-4">
                             <label class="form-label" for="name">الأسم</label>
                             <input
@@ -198,7 +200,7 @@
                                 id="school_id"
                                 name="school_id"
                                 class="form-control"
-                                value="{{ $school->id }}" disabled/>
+                                value="{{ $school->id }}"/>
                         </div>
 
 

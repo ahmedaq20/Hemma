@@ -53,6 +53,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/schools/store', [SchoolController::class, 'store'])->name('schools.store');
     Route::delete('/schools/{id}', [SchoolController::class, 'destroy'])->name('schools.destroy');
 
+    Route::post('/rooms/store', [\App\Http\Controllers\RoomController::class, 'store'])->name('rooms.store');
+
 
     Route::get('/students', [\App\Http\Controllers\StudentController::class, 'index'])->name('students.index');
     Route::get('api/all-students', [\App\Http\Controllers\StudentController::class, 'getStudentsJson'])->name('students.json');

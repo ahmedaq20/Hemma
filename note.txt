@@ -15,7 +15,6 @@
 6. add image for employees
 8. enable edit student
 9. add new section "kindergarten system" in edu system
-10. show errors in login page.
 11. show students in rooms
 12. add students in one submit form
 
