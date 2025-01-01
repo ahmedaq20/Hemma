@@ -8,7 +8,6 @@
 
 ##################[        New notes       ]###################
 
-1. Edit rooms and schools views and controller
 2. Store school logo on server using ajax
 3. add statistic and open new room in home page for permission edu-follow only
     and may be to admins dashboards
@@ -18,6 +17,8 @@
 11. show students in rooms
 12. add students in one submit form
 
+
+students[0][id_number]
 
 ##################[        Done notes      ]###################
 

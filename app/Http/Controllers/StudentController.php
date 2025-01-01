@@ -29,6 +29,83 @@ class StudentController
         return response()->json($students);
     }
 
+    public function multiCreate($roomId)
+    {
+        $room = Room::findOrFail($roomId);
+        return view('dashboard.edu.student.create', compact('room'));
+    }
+
+    public function multiStore(Request $request): JsonResponse
+    {
+//        dd($request->all());
+
+//        $validated = $request->validate([
+//            'students.*.id_number' => 'required|digits:9',
+//            'students.*.name' => 'required|string|max:255',
+//            'students.*.name_en' => 'required|string|max:255',
+//            'students.*.dob' => 'required|date',
+//            'students.*.phone' => 'nullable|string|max:15',
+//            'students.*.old_school' => 'nullable|string|max:255',
+//            'students.*.new_address' => 'nullable|string|max:255',
+//            'students.*.last_address' => 'nullable|string|max:255',
+//            'students.*.gender' => 'required|string|in:male,female',
+//            'students.branch' => 'nullable|string|max:255',
+//            'students.level' => 'nullable|integer|between:1,12',
+//            'students.room_id' => 'required|exists:rooms,id',
+//            'students.school_id' => 'required|exists:schools,id',
+//        ]);
+
+        $level = $request->students[0]['value'];
+        $branch = $request->students[1]['value'];
+        $room_id = $request->students[2]['value'];
+        $school_id = $request->students[3]['value'];
+
+
+        $newStudents = [];
+        $student = $request->students;
+        $length = count($student);
+        for ($i = 4; $i < $length; $i++) {
+            preg_match('/students\[(.+)]\[(.+)]/', $student[$i]['name'], $matches);
+            $studentIndex = $matches[1] ?? null;
+            $studentName = $matches[2] ?? null;
+
+            $newStudents[$studentIndex][$studentName]  =  $student[$i]['value'];
+        }
+
+        $count = 0;
+        foreach ($newStudents as $student) {
+            Student::create([
+                "id_number" => $student['id_number'],
+                "name" => $student['name'],
+                "name_en" => $student['name_en'],
+                "dob" => $student['dob'],
+                "phone" => $student['phone'],
+                "old_school" => $student['old_school'],
+                "new_address" => $student['new_address'],
+                "last_address" => $student['last_address'],
+                "gender" => $student['gender'],
+                'branch' => $branch,
+                'level' => $level,
+                'room_id' => $room_id,
+                'school_id' => $school_id,
+            ]);
+            $count++;
+        }
+
+        $room = Room::findOrFail($room_id);
+        $room->number_of_students += $count;
+        $room->save();
+
+        if ($room->number_of_students >= 30){
+            $room->status = 'closed';
+            $room->save();
+        }
+
+
+        return response()->json(['success' => 'Done Successfully']) ;
+
+    }
+
     public function store(Request $request): JsonResponse
     {
 

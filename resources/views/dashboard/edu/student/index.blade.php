@@ -523,7 +523,8 @@
                                     'technical' : { title: 'التقني', class: ' bg-label-danger' },
                                     'legal' : { title: 'الشرعي', class: ' bg-label-danger' },
                                 };
-                                if (typeof $type[$s] === 'null') {
+
+                                if ($type[$s] == null) {
                                     return data || '';
                                 }
                                 return (

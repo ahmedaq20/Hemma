@@ -58,7 +58,7 @@
                                         <i class="ti ti-dots-vertical ti-md text-muted"></i>
                                     </button>
                                     <ul class="dropdown-menu dropdown-menu-end">
-                                        <li><a class="dropdown-item" href="javascript:void(0);">إضافة طالب</a></li>
+                                        <li><a class="dropdown-item" href="{{ route('students.multi.create', $room->id) }}">إضافة طالب</a></li>
                                         <li><a class="dropdown-item" href="javascript:void(0);">ترحيل الطلاب</a></li>
                                         <li>
                                             <hr class="dropdown-divider" />
