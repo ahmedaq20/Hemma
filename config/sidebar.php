@@ -68,7 +68,7 @@ return [
         'label' => 'المطابخ المجتمعية',
         'route' => '',
         'icon' => 'ti-soup',
-        'permission' => 'edu-follow',
+        'permission' => 'edu-kitchens',
         'children' => [
             [
                 'label' => 'مستودع الموارد',
