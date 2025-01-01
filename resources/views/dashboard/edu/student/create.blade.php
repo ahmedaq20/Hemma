@@ -164,7 +164,7 @@
             dobPicker = flatpickrFriendly.flatpickr({
                 dateFormat: 'Y-m-d',
                 minDate: '2000-01-01',
-                maxDate: '2010-12-31',
+                // maxDate: '2010-12-31',
             });
         }
 
@@ -212,7 +212,7 @@
                                 flatpickrFriendly.flatpickr({
                                     dateFormat: 'Y-m-d',
                                     minDate: '2000-01-01',
-                                    maxDate: '2010-12-31',
+                                    // maxDate: '2010-12-31',
                                 });
                             });
 

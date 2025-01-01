@@ -288,7 +288,7 @@
                 dateFormat: 'Y-m-d',
                 // defaultDate: '2006-01-01',
                 minDate: '2000-01-01',
-                maxDate: '2010-12-31',
+                // maxDate: '2010-12-31',
                 // allowInput: true,
             });
         }
