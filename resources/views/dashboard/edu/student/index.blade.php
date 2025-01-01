@@ -714,10 +714,10 @@
                                 }
                             ]
                         },
-                        {
-                            text: '<i class="ti ti-plus me-sm-1"></i> <span class="d-none d-sm-inline-block">إضافة طالب</span>',
-                            className: 'create-new btn btn-primary waves-effect waves-light'
-                        }
+                        // {
+                        //     text: '<i class="ti ti-plus me-sm-1"></i> <span class="d-none d-sm-inline-block">إضافة طالب</span>',
+                        //     className: 'create-new btn btn-primary waves-effect waves-light'
+                        // }
                     ],
                     responsive: {
                         details: {
