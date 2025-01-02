@@ -59,8 +59,18 @@
                     <div data-repeater-list="students">
                         <div data-repeater-item>
                             <div class="row">
+
+
+
+                                <div class="mb-3 col-lg-1 col-xl-1 col-1 mb-0">
+                                    <label class="form-label" for="count-1">#</label>
+                                    <input type="text" id="count-1" class="form-control" value="1" disabled />
+                                </div>
+
+
+
                                 <!-- id_number -->
-                                <div class="mb-3 col-lg-6 col-xl-3 col-12 mb-0">
+                                <div class="mb-3 col-lg-5 col-xl-2 col-11 mb-0">
                                     <label class="form-label" for="form-repeater-1-1">رقم الهوية</label>
                                     <input type="text" name="id_number" id="form-repeater-1-1" class="form-control" placeholder="400000000" />
                                 </div>
@@ -199,8 +209,28 @@
                 });
                 formRepeater.repeater({
                     show: function () {
+                        if (row > 30) {
+                            Swal.fire({
+                                title: 'حد الإضافة',
+                                text: 'لا يمكنك إضافة أكثر من 30 طالبًا.',
+                                icon: 'warning',
+                                confirmButtonText: 'حسنًا',
+                                customClass: {
+                                    confirmButton: 'btn btn-primary waves-effect waves-light'
+                                },
+                                buttonsStyling: false,
+                            });
+                            return; // Prevent adding the row
+                        }
+
                         var fromControl = $(this).find('.form-control, .form-select');
                         var formLabel = $(this).find('.form-label');
+
+                        // Update the count input dynamically
+                        $(this).find('.form-control#count-1').each(function () {
+                            $(this).val(row); // Set the new value
+                            $(this).attr('id', `count-${row}`); // Update ID to be unique
+                        });
 
                         fromControl.each(function (i) {
                             var id = 'form-repeater-' + row + '-' + col;
