@@ -9,6 +9,7 @@ use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Validator;
 
 class StudentController
 {
@@ -38,27 +39,23 @@ class StudentController
     public function multiStore(Request $request): JsonResponse
     {
 //        dd($request->all());
-
 //        $validated = $request->validate([
-//            'students.*.id_number' => 'required|digits:9',
-//            'students.*.name' => 'required|string|max:255',
-//            'students.*.name_en' => 'required|string|max:255',
-//            'students.*.dob' => 'required|date',
-//            'students.*.phone' => 'nullable|string|max:15',
-//            'students.*.old_school' => 'nullable|string|max:255',
-//            'students.*.new_address' => 'nullable|string|max:255',
-//            'students.*.last_address' => 'nullable|string|max:255',
-//            'students.*.gender' => 'required|string|in:male,female',
-//            'students.branch' => 'nullable|string|max:255',
-//            'students.level' => 'nullable|integer|between:1,12',
-//            'students.room_id' => 'required|exists:rooms,id',
-//            'students.school_id' => 'required|exists:schools,id',
+//            'students.*.branch' => 'nullable|string|max:255',
+//            'students.*.level' => 'nullable|integer|between:1,12',
+//            'students.*.room_id' => 'required|exists:rooms,id',
+//            'students.*.school_id' => 'required|exists:schools,id',
 //        ]);
 
         $level = $request->students[0]['value'];
         $branch = $request->students[1]['value'];
         $room_id = $request->students[2]['value'];
         $school_id = $request->students[3]['value'];
+
+        if ($level === null) {
+            return response()->json([
+                'errors' => 'لا يوجد قيمة للمرحلة الدراسية للطلاب',
+            ], 421);
+        }
 
 
         $newStudents = [];
@@ -71,6 +68,29 @@ class StudentController
 
             $newStudents[$studentIndex][$studentName]  =  $student[$i]['value'];
         }
+
+        // Validation rules
+        $rules = [
+            '*.id_number' => 'required|digits:9|unique:students,id_number',
+            '*.name' => 'required|string|max:255',
+            '*.name_en' => 'nullable|string|max:255',
+            '*.dob' => 'required|date|before:today',
+            '*.phone' => 'nullable|string|max:15|regex:/^\+?[0-9]{10,15}$/',
+            '*.old_school' => 'nullable|string|max:255',
+            '*.new_address' => 'nullable|string|max:255',
+            '*.last_address' => 'nullable|string|max:255',
+            '*.gender' => 'required|string|in:male,female',
+        ];
+
+            // Validate the array
+        $validator = Validator::make($newStudents, $rules);
+        if ($validator->fails()) {
+            return response()->json([
+                'message' => 'Validation failed',
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
 
         $count = 0;
         foreach ($newStudents as $student) {

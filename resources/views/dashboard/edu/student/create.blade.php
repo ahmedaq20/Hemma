@@ -319,9 +319,54 @@
                         alert('حدث خطأ أثناء الحفظ. حاول مرة أخرى.');
                     }
                 },
-                error: function (error) {
-                    console.error('Error:', error);
-                    // alert('فشل الإرسال! تحقق من صحة البيانات.');
+                error: function (xhr, status, error) {
+                    console.log(xhr);
+                    // Custom error messages based on status code
+                    if (xhr.status === 422) { // Validation error
+                        let errorMessages = '';
+                        const fieldTranslations = {
+                            id_number: 'رقم الهوية',
+                            name: 'الاسم',
+                            dob: 'تاريخ الميلاد',
+                        };
+                        const errorTranslations = {
+                            "validation.required": "هذا الحقل مطلوب."
+                        };
+                        if (xhr.responseJSON && xhr.responseJSON.errors) {
+                            for (let field in xhr.responseJSON.errors) {
+                                let [index, attribute] = field.split('.'); // "0.id_number"  ["0", "id_number"]
+                                let translatedField = fieldTranslations[attribute] || attribute;
+                                xhr.responseJSON.errors[field].forEach(message => {
+                                    let translatedMessage = errorTranslations[message] || message;
+                                    errorMessages += ` الطالب رقم ${parseInt(index) + 1} (${translatedField}): ${translatedMessage}<br>`;                                });
+                            }
+                        } else {
+                            errorMessages = 'حدث خطأ غير متوقع.';
+                        }
+
+                        Swal.fire({
+                            title: 'خطأ في البيانات!',
+                            html: `تأكد من إدخال جميع الحقول المطلوبة بشكل صحيح<br>${errorMessages}`,
+                            icon: 'error',
+                            confirmButtonText: 'حسنًا',
+                            customClass: {
+                                confirmButton: 'btn btn-primary waves-effect waves-light'
+                            },
+                            buttonsStyling: false,
+                        });
+                    } else if(xhr.status === 421){
+                        Swal.fire({
+                            title: 'خطأ في البيانات!',
+                            html: xhr.responseJSON.errors,
+                            icon: 'error',
+                            confirmButtonText: 'حسنًا',
+                            customClass: {
+                                confirmButton: 'btn btn-primary waves-effect waves-light'
+                            },
+                            buttonsStyling: false,
+                        });
+                    }
+
                 }
             });
         });
