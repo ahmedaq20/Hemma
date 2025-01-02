@@ -312,6 +312,7 @@
                                 result.dismiss === Swal.DismissReason.timer
                             ) {
                                 $('.form-repeater')[0].reset();
+                                location.reload();
                             }
                         });
                     } else {
