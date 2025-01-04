@@ -227,6 +227,17 @@
                 </div>
 
                 <div class="col-sm-12">
+                    <label class="form-label" for="room_id">الفصل الدراسي</label>
+                    <select class="select2" id="room_id" name="school_id" class="form-control dt-room_id">
+                        <option label=" "></option>
+
+                        @foreach($rooms as $room)
+                            <option value="{{ $room->id }}">{{ $room->name }} - {{ $room->school->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div class="col-sm-12">
                     <label class="form-label" for="last_address">عنوان السكن السابق</label>
                     <div class="input-group input-group-merge">
                         <span id="last_address2" class="input-group-text"><i class="ti ti-map-pin"></i></span>
@@ -714,10 +725,10 @@
                                 }
                             ]
                         },
-                        // {
-                        //     text: '<i class="ti ti-plus me-sm-1"></i> <span class="d-none d-sm-inline-block">إضافة طالب</span>',
-                        //     className: 'create-new btn btn-primary waves-effect waves-light'
-                        // }
+                        {
+                            text: '<i class="ti ti-plus me-sm-1"></i> <span class="d-none d-sm-inline-block">إضافة طالب</span>',
+                            className: 'create-new btn btn-primary waves-effect waves-light'
+                        }
                     ],
                     responsive: {
                         details: {
@@ -774,7 +785,8 @@
                     $new_gender = $('.add-new-record .dt-gender:checked').val(),
                     $new_branch = $('#branch').val(),
                     $new_level = $('#level').val(),
-                    $new_school = $('#school_id').val();
+                    $new_school = $('#school_id').val(),
+                    $new_room = $('#room_id').val();
 
                 if ($new_name !== '') {
                     // AJAX request to send form data to server
@@ -795,7 +807,7 @@
                             school_id: $new_school,
                             last_address: $new_last_address,
                             new_address: $new_new_address,
-                            room_id: null,
+                            room_id: $new_room,
                             _token: $('meta[name="csrf-token"]').attr('content')  // CSRF token for Laravel
                         },
                         success: function (response) {
@@ -830,6 +842,7 @@
                                 $('.add-new-record .dt-name, .add-new-record .dt-last_address, .add-new-record .dt-new_address, .add-new-record .dt-name_en, .add-new-record .dt-id_number, .add-new-record .dt-dob, .add-new-record .dt-phone, .add-new-record .dt-old_school').val('');
                                 $('#branch').val(null).trigger('change');
                                 $('#school_id').val(null).trigger('change');
+                                $('#room_id').val(null).trigger('change');
 
                             }
                         },

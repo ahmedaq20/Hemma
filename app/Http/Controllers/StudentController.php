@@ -16,7 +16,14 @@ class StudentController
     public function index()
     {
         $schools = School::where('user_id', Auth::user()->id)->with('user:id,name')->get();
-        return view('dashboard.edu.student.index', compact('schools'));
+        if (Auth::user()->hasRole('مدير النظام')){
+            $rooms = Room::all();
+        }else{
+            $schoolIds = School::where('user_id', Auth::user()->id)->pluck('id');
+            $rooms = Room::whereIn('school_id', $schoolIds)->get();
+        }
+
+        return view('dashboard.edu.student.index', compact('schools', 'rooms'));
     }
 
     public function getStudentsJson(): JsonResponse
@@ -140,40 +147,13 @@ class StudentController
             'phone' => 'nullable|string|max:10',
             'branch' => 'required|string',
             'school_id' => 'required|exists:schools,id',
+            'room_id' => 'required|exists:rooms,id',
             'gender' => 'required|in:male,female',
             'level'  => 'required|integer|min:1|max:12',
 
         ]);
 
-        $school = School::where('id', $newStudent['school_id'])->first();
-
-        $lastOpenRoom = $school->rooms()
-            ->where('status', 'open')
-            ->latest()
-            ->first();
-
-        if ($lastOpenRoom) {
-            $newStudent['room_id'] = $lastOpenRoom ? $lastOpenRoom->id : null;
-            $lastOpenRoom->increment('number_of_students');
-            if ($lastOpenRoom->number_of_students === 45) {
-                $lastOpenRoom->status = 'closed';
-                $lastOpenRoom->save();
-            }
-        } else {
-            $newRom = Room::create([
-                'number_of_students' => 0,
-                'status' => 'open',
-                'school_id' => $school->id,
-            ]);
-            $newStudent['room_id'] = $newRom ? $newRom->id : null;
-            $newRom->increment('number_of_students');
-        }
-
-
         $student = Student::create($newStudent);
-
-
-
         return response()->json(['success' => 'Done Successfully']) ;
     }
 
