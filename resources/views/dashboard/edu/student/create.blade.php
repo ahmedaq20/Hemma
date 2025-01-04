@@ -78,7 +78,7 @@
                                 <!-- name -->
                                 <div class="mb-3 col-lg-6 col-xl-3 col-12 mb-0">
                                     <label class="form-label" for="form-repeater-1-2">الإسم</label>
-                                    <input type="text" name="name" id="form-repeater-1-2" class="form-control" placeholder="محمد محمد" />
+                                    <input type="text" name="name" id="form-repeater-1-2" class="form-control name" placeholder="محمد محمد" />
                                 </div>
 
                                 <!-- name_en -->
@@ -120,7 +120,7 @@
                                 <!-- last_address -->
                                 <div class="mb-3 col-lg-6 col-xl-3 col-12 mb-0">
                                     <label class="form-label" for="form-repeater-1-8">عنوان السكن السابق</label>
-                                    <input type="text" name="last_address" id="form-repeater-1-8" class="form-control" placeholder="مواصي خانيونس" />
+                                    <input type="text" name="last_address" id="form-repeater-1-8" class="form-control last_address" placeholder="مواصي خانيونس" />
                                 </div>
 
                                 <!-- gender -->
@@ -237,14 +237,14 @@
                             $(fromControl[i]).attr('id', id);
                             $(formLabel[i]).attr('for', id);
 
-                            const flatpickrElements = document.querySelectorAll('.dob');
-                            flatpickrElements.forEach(flatpickrFriendly => {
-                                flatpickrFriendly.flatpickr({
-                                    dateFormat: 'Y-m-d',
-                                    minDate: '2000-01-01',
-                                    // maxDate: '2010-12-31',
-                                });
-                            });
+                            // const flatpickrElements = document.querySelectorAll('.dob');
+                            // flatpickrElements.forEach(flatpickrFriendly => {
+                            //     flatpickrFriendly.flatpickr({
+                            //         dateFormat: 'Y-m-d',
+                            //         minDate: '2000-01-01',
+                            //         // maxDate: '2010-12-31',
+                            //     });
+                            // });
 
 
                             // select2
@@ -268,6 +268,17 @@
 
 
                         $(this).slideDown();
+
+                        // Reinitialize Flatpickr for new DOB fields
+                        const dobFields = $(this).find('.dob');
+                        dobFields.each(function () {
+                            if (!this._flatpickr) {
+                                flatpickr(this, {
+                                    dateFormat: 'Y-m-d',
+                                    minDate: '2000-01-01'
+                                });
+                            }
+                        });
                     },
                     hide: function (e) {
                         confirm('هل أنت متأكد من حذف الطالب ؟') && $(this).slideUp(e);
@@ -275,7 +286,6 @@
                 });
             }
         });
-
 
         $(function () {
             const select2 = $('.select2'),
@@ -298,8 +308,6 @@
                 });
             }
         });
-
-
 
         $(document).ready(function () {
         $('#submitAll').on('click', function (e) {
@@ -401,6 +409,69 @@
             });
         });
     });
+
+
+        // Event delegation for dynamic fields
+        document.addEventListener('input', function (e) {
+            const regex = /students\[(.+)]\[(.+)]/;
+            const matches = (e.target.name).match(regex);
+            if (matches[2] === 'id_number') { // Use class instead of id
+                let inputElement = e.target;
+                if (inputElement.value.length === 9) {
+                    let id_number = inputElement.value;
+                    // Find the closest repeater item
+                    let repeaterItem = inputElement.closest('[data-repeater-item]');
+
+                    if (repeaterItem) {
+                        $.ajax({
+                            url: "{{ route('ctz.result.json') }}",
+                            type: "POST",
+                            data: {
+                                id_number: id_number,
+                                _token: '{{ csrf_token() }}'
+                            },
+                            success: function (response) {
+                                if (response.length > 0) {
+                                    let person = response[0];
+
+                                    // Populate fields within the same repeater item
+                                    repeaterItem.querySelector('.name').value = person.fname + ' ' + person.sname + ' ' + person.gname + ' ' + person.lname;
+
+                                    // Set the date of birth
+                                    // let dobInput = repeaterItem.querySelector('.dob');
+                                    // if (dobInput && dobPicker) {
+                                    //     dobPicker.setDate(person.dob, true);
+                                    // }
+                                    // if (dobInput) {
+                                    //     dobInput.value = person.dob;
+                                    // }
+
+                                    let dobField = repeaterItem.querySelector('.dob');
+                                    if (dobField) {
+                                        if (!dobField._flatpickr) {
+                                            flatpickr(dobField, {
+                                                dateFormat: 'Y-m-d',
+                                                minDate: '2000-01-01'
+                                            });
+                                        }
+                                        dobField._flatpickr.setDate(person.dob, true);
+                                        dobField.value = person.dob;
+                                    }
+
+                                    // Set last address
+                                    repeaterItem.querySelector('.last_address').value = person.address;
+                                } else {
+                                    repeaterItem.querySelector('.name').value = '';
+                                }
+                            },
+                            error: function (xhr, status, error) {
+                                console.error(xhr.responseText);
+                            }
+                        });
+                    }
+                }
+            }
+        });
 
 
     </script>
