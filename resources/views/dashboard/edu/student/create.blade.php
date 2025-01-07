@@ -209,10 +209,10 @@
                 });
                 formRepeater.repeater({
                     show: function () {
-                        if (row > 30) {
+                        if (row > {{ 30 - $room->number_of_students }} ) {
                             Swal.fire({
                                 title: 'حد الإضافة',
-                                text: 'لا يمكنك إضافة أكثر من 30 طالبًا.',
+                                text: 'لا يمكنك إضافة أكثر من {{ 30 - $room->number_of_students }} طالبًا.',
                                 icon: 'warning',
                                 confirmButtonText: 'حسنًا',
                                 customClass: {

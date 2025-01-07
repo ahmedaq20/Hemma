@@ -9,8 +9,6 @@ class RoomController
 {
     public function store(Request $request)
     {
-//        dd($request->all());
-
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'note' => 'nullable|string|max:255',
@@ -19,7 +17,6 @@ class RoomController
             'school_id' => 'required|exists:schools,id',
         ]);
 
-        // Create the record
         $room = Room::create([
             'name' => $validated['name'],
             'note' => $validated['note'],
@@ -28,11 +25,7 @@ class RoomController
             'branch' => $validated['branch'],
             'status' => 'open',
             'school_id' => $validated['school_id'],
-            ]);
-
-
-
-        // Return a response
+        ]);
         return redirect()->back()->with('success', 'Record created successfully!');
 
     }

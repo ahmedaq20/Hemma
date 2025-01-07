@@ -89,7 +89,6 @@ class StudentController
             '*.gender' => 'required|string|in:male,female',
         ];
 
-            // Validate the array
         $validator = Validator::make($newStudents, $rules);
         if ($validator->fails()) {
             return response()->json([
@@ -98,8 +97,6 @@ class StudentController
             ], 422);
         }
 
-
-        $count = 0;
         foreach ($newStudents as $student) {
             Student::create([
                 "id_number" => $student['id_number'],
@@ -116,19 +113,17 @@ class StudentController
                 'room_id' => $room_id,
                 'school_id' => $school_id,
             ]);
-            $count++;
-        }
 
-        $room = Room::findOrFail($room_id);
-        $room->number_of_students += $count;
-        $room->save();
-
-        if ($room->number_of_students >= 30){
-            $room->status = 'closed';
+            $room = Room::findOrFail($room_id);
+            ++$room->number_of_students;
             $room->save();
+
+            if ($room->number_of_students > 30) {
+                $room->status = 'closed';
+                $room->save();
+                break;
+            }
         }
-
-
         return response()->json(['success' => 'Done Successfully']) ;
 
     }
