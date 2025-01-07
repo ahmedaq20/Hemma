@@ -133,6 +133,16 @@ class StudentController
 
     }
 
+    public function showStudents($id)
+    {
+        $students = Student::where('room_id', $id)->get();
+        $school = $students->first()->school;
+        $room = $students->first()->room;
+
+//        dd($students->first()->school);
+        return view('dashboard.edu.student.show', compact('students', 'school', 'room'));
+    }
+
     public function store(Request $request): JsonResponse
     {
 

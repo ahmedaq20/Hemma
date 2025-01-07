@@ -19,4 +19,9 @@ class Student extends Model
         return $this->belongsTo(School::class);
     }
 
+    public function room()
+    {
+        return $this->belongsTo(Room::class);
+    }
+
 }

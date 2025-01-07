@@ -56,6 +56,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/rooms/store', [\App\Http\Controllers\RoomController::class, 'store'])->name('rooms.store');
     Route::get('/create/multi/students/{roomId}', [\App\Http\Controllers\StudentController::class, 'multiCreate'])->name('students.multi.create');
     Route::post('/create/multi/students', [\App\Http\Controllers\StudentController::class, 'multiStore'])->name('students.multi.store');
+    Route::get('/show/{id}/students', [\App\Http\Controllers\StudentController::class, 'showStudents'])->name('students.room.show');
 
     Route::get('/students', [\App\Http\Controllers\StudentController::class, 'index'])->name('students.index');
     Route::get('api/all-students', [\App\Http\Controllers\StudentController::class, 'getStudentsJson'])->name('students.json');

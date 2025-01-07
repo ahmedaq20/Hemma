@@ -123,9 +123,12 @@
                                             <i class="ti ti-dots-vertical"></i>
                                         </button>
                                         <div class="dropdown-menu">
-                                            <a class="dropdown-item" href="javascript:void(0);"
-                                            ><i class="ti ti-plus me-1"></i> إضافة طلاب </a
-                                            >
+                                            <a class="dropdown-item" href="{{ route('students.multi.create', $room->id) }}">
+                                                <i class="ti ti-plus me-1"></i>
+                                                إضافة طلاب </a>
+                                            <a class="dropdown-item" href="{{ route('students.room.show', $room->id) }}">
+                                                <i class="ti ti-eye me-1"></i>
+                                                 عرض الطلاب </a>
                                             <a class="dropdown-item" href="javascript:void(0);"
                                             ><i class="ti ti-trash me-1"></i> حذف الفصل</a
                                             >
