@@ -58,8 +58,10 @@
                                         <i class="ti ti-dots-vertical ti-md text-muted"></i>
                                     </button>
                                     <ul class="dropdown-menu dropdown-menu-end">
+                                        @if($room->number_of_students < 30)
                                         <li><a class="dropdown-item" href="{{ route('students.multi.create', $room->id) }}">إضافة طلاب</a></li>
-                                        <li><a class="dropdown-item" href="javascript:void(0);">ترحيل الطلاب</a></li>
+                                        @endif
+                                            <li><a class="dropdown-item" href="javascript:void(0);">ترحيل الطلاب</a></li>
                                         <li>
                                             <hr class="dropdown-divider" />
                                         </li>

@@ -9,6 +9,7 @@
                 <table class="table">
                     <thead>
                     <tr>
+                        <th>#</th>
                         <th>الأسم</th>
                         <th>رقم الهوية</th>
                         <th>تاريخ الميلاد</th>
@@ -21,6 +22,9 @@
                     <tbody class="table-border-bottom-0">
                     @foreach($students as $student)
                         <tr>
+                            <td>
+                                <span class="fw-medium">{{ $loop->iteration }}</span>
+                            </td>
                             <td>
                                 <span class="fw-medium">{{ $student->name }}</span>
                             </td>

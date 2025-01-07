@@ -79,7 +79,7 @@
                     <table class="table">
                         <thead>
                         <tr>
-                            <th>الأسم</th>
+                            <th>اسم الفصل</th>
                             <th>المرحلة</th>
                             <th>الفرع</th>
                             <th>عدد الطلاب</th>
@@ -123,9 +123,11 @@
                                             <i class="ti ti-dots-vertical"></i>
                                         </button>
                                         <div class="dropdown-menu">
-                                            <a class="dropdown-item" href="{{ route('students.multi.create', $room->id) }}">
-                                                <i class="ti ti-plus me-1"></i>
-                                                إضافة طلاب </a>
+                                            @if($room->number_of_students < 30)
+                                                <a class="dropdown-item" href="{{ route('students.multi.create', $room->id) }}">
+                                                    <i class="ti ti-plus me-1"></i>
+                                                    إضافة طلاب </a>
+                                            @endif
                                             <a class="dropdown-item" href="{{ route('students.room.show', $room->id) }}">
                                                 <i class="ti ti-eye me-1"></i>
                                                  عرض الطلاب </a>
