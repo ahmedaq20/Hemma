@@ -102,7 +102,8 @@ Route::middleware('auth')->group(function () {
     Route::resource('members', \App\Http\Controllers\MemberController::class);
 
     Route::get('users', [\App\Http\Controllers\UserController::class, 'index'])->name('user.index');
-    Route::post('users', [\App\Http\Controllers\UserController::class, 'store'])->name('user.store');
+    Route::get('api/all-users', [\App\Http\Controllers\UserController::class, 'getUsersJson'])->name('users.json');
+    Route::post('users/store', [\App\Http\Controllers\UserController::class, 'store'])->name('user.store');
     Route::put('users/{user}', [\App\Http\Controllers\UserController::class, 'update'])->name('user.update');
     Route::delete('users/{user}', [\App\Http\Controllers\UserController::class, 'destroy'])->name('user.destroy');
 

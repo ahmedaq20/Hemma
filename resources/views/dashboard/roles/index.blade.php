@@ -6,8 +6,6 @@
 
 @section('content')
     <!-- Content -->
-
-    <div class="container-xxl flex-grow-1 container-p-y">
         <h4 class="mb-1">قائمة الأدوار</h4>
 
         <p class="mb-6">
@@ -210,7 +208,6 @@
         <!--/ Add Role Modal -->
 
         <!-- / Add Role Modal -->
-    </div>
     <!-- / Content -->
 @endsection
 

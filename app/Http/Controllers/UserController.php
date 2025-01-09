@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Area;
 use App\Models\User;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -19,7 +20,13 @@ class UserController
         $users = User::all();
         $roles = Role::pluck('name', 'name')->all();
         $areas = Area::all();
-        return view('user.index', compact('users', 'areas', 'roles'));
+        return view('dashboard.user.index', compact('users', 'areas', 'roles'));
+    }
+
+    public function getUsersJson(): JsonResponse
+    {
+        $users = User::with('area:id,name')->with('roles:id,name')->get();
+        return response()->json($users);
     }
 
     public function store(Request $request)
@@ -34,7 +41,7 @@ class UserController
             'roles.*' => 'exists:roles,name',
         ]);
         $request->merge([
-            'email' => $request->username . '@almawasi-ass.com',
+            'email' => $request->username . '@massarpal.org',
         ]);
 
         if ($request->area_id == 'null'){
@@ -56,7 +63,8 @@ class UserController
 
         $user->createToken('auth_token')->plainTextToken;
 
-        return redirect()->route('user.index')->with('success', 'تمت إضافة المستخدم ' . $request->name . ' بنجاح');
+        return response()->json(['success' => 'Done Successfully']) ;
+//        return redirect()->route('user.index')->with('success', 'تمت إضافة المستخدم ' . $request->name . ' بنجاح');
     }
 
     public function update(Request $request, User $user)
