@@ -23,7 +23,7 @@ class MessageController
             $query->where('parent_id', null);
         })->orderby('created_at', 'desc')->get();
 
-        return view('messages.index', compact('messages'));
+        return view('dashboard.messages.index', compact('messages'));
     }
 
     /**
