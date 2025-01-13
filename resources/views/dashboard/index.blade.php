@@ -327,6 +327,7 @@
             </div>
             <!--/ Earning Reports -->
 
+        @if($numberOfPersons)
             <!-- DataNotCompleted Tracker -->
             <div class="col-md-6">
                 <div class="card h-100">
@@ -392,6 +393,7 @@
                 </div>
             </div>
             <!--/ DataNotCompleted Tracker -->
+        @endif
 
             <!-- Sales By Country -->
             <div class="col-xxl-4 col-md-6">
@@ -1076,12 +1078,14 @@
                 weeklyEarningReports.render();
             }
 
+            @if($numberOfPersons)
+
             // DataNotCompleted Tracker - Radial Bar Chart
             // --------------------------------------------------------------------
             const supportTrackerEl = document.querySelector('#supportTracker'),
                 supportTrackerOptions = {
                     // series: [100],
-                    series: [{{ ($notComplete * 100  / $numberOfPersons) + 30 }}],
+                    series: [{{ ($notComplete * 100  / $numberOfPersons ) + 30 }}],
                     labels: ['البيانات غير المكتملة'],
                     chart: {
                         height: 365,
@@ -1174,6 +1178,9 @@
                 const supportTracker = new ApexCharts(supportTrackerEl, supportTrackerOptions);
                 supportTracker.render();
             }
+
+            @endif
+
 
             // Total Earning Chart - Bar Chart
             // --------------------------------------------------------------------

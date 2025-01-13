@@ -12,7 +12,7 @@ class RoomController
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'note' => 'nullable|string|max:255',
-            'type' => 'required|string|in:primary,middle,secondary',
+            'type' => 'required|string|in:primary,middle,secondary,kindergarten',
             'branch' => 'nullable|string',
             'school_id' => 'required|exists:schools,id',
         ]);

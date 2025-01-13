@@ -12,7 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('rooms', function (Blueprint $table) {
-            $table->enum('type', ['primary', 'middle', 'secondary'])->after('number_of_students')->nullable();
+            $table->enum('type', ['primary', 'middle', 'secondary'])
+                ->after('number_of_students')->nullable();
             $table->string('branch')->after('type')->nullable();
             $table->string('name')->after('id')->nullable();
             $table->string('note')->after('name')->nullable();

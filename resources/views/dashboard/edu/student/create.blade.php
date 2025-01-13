@@ -15,6 +15,8 @@
 
                     @php
                         $levels = [
+                            99 => 'التمهيدي',
+                            98 => 'البستان',
                             1 => 'الأول الإبتدائي',
                             2 => 'الثاني الإبتدائي',
                             3 => 'الثالث الإبتدائي',
@@ -35,7 +37,15 @@
                             <select class="select2" id="level" name="level" class="form-control">
                                 <option label=" "></option>
                                 @foreach($levels as $level => $name)
-                                    <option value="{{$level}}">{{ $name }}</option>
+                                    @if($room->type === 'kindergarten' && $level > 90)
+                                        <option value="{{$level}}">{{ $name }}</option>
+                                    @elseif($room->type === 'primary' && $level >= 1 && $level < 7)
+                                        <option value="{{$level}}">{{ $name }}</option>
+                                    @elseif($room->type === 'middle' && $level >= 7 && $level < 10)
+                                        <option value="{{$level}}">{{ $name }}</option>
+                                    @elseif($room->type === 'secondary' && $level >= 10 && $level <= 12)
+                                        <option value="{{$level}}">{{ $name }}</option>
+                                    @endif
                                 @endforeach
                             </select>
                         </div>
@@ -62,7 +72,7 @@
 
 
 
-                                <div class="mb-3 col-lg-1 col-xl-1 col-1 mb-0">
+                                <div class="mb-3 col-lg-1 col-xl-1 col-3 mb-0">
                                     <label class="form-label" for="count-1">#</label>
                                     <input type="text" id="count-1" class="form-control" value="1" disabled />
                                 </div>
@@ -70,7 +80,7 @@
 
 
                                 <!-- id_number -->
-                                <div class="mb-3 col-lg-5 col-xl-2 col-11 mb-0">
+                                <div class="mb-3 col-lg-5 col-xl-2 col-9 mb-0">
                                     <label class="form-label" for="form-repeater-1-1">رقم الهوية</label>
                                     <input type="text" name="id_number" id="form-repeater-1-1" class="form-control" placeholder="400000000" />
                                 </div>
@@ -282,6 +292,7 @@
                     },
                     hide: function (e) {
                         confirm('هل أنت متأكد من حذف الطالب ؟') && $(this).slideUp(e);
+
                     }
                 });
             }

@@ -77,7 +77,9 @@
                             <div class="bg-lighter px-3 py-2 rounded me-auto mb-4" style="width: 40%">
                                 <p class="mb-1">
                                     <span class="fw-medium text-heading">
-                                        @if($room->type === 'primary')
+                                        @if($room->type === 'kindergarten')
+                                            <span>رياض أطفال</span>
+                                        @elseif($room->type === 'primary')
                                             <span> الإبتدائية</span>
                                         @elseif($room->type === 'middle')
                                             <span> الإعدادية</span>
@@ -188,6 +190,7 @@
                             <label class="form-label" for="type">المرحلة</label>
                             <select id="type" name="type" class="select2 form-select">
                                 <option label=" "></option>
+                                <option value="kindergarten">رياض أطفال</option>
                                 <option value="primary">الإبتدائية</option>
                                 <option value="middle">الإعدادية</option>
                                 <option value="secondary">الثانوية</option>
