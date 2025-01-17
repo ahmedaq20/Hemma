@@ -44,7 +44,7 @@
                                         </div>
                                         <div class="me-2">
                                             <h5 class="mb-0">
-                                                <a href="javascript:;" class="stretched-link text-heading">{{ $school->name }}</a>
+                                                <a href="{{ route('schools.show', $school->id) }}" class="stretched-link text-heading">{{ $school->name }}</a>
                                             </h5>
                                             <div class="client-info text-body">
                                                 <span class="fw-medium"></span><span>{{ $school->user->name }}</span>
@@ -534,9 +534,9 @@
                                     confirmButton: 'btn btn-success waves-effect waves-light'
                                 }
                             });
-                            setTimeout(() => {
-                                location.reload();
-                            }, 2000);
+                                        setTimeout(() => {
+                                            location.reload();
+                                        }, 2000);
 
                         },
                         error: function (xhr, status, error) {

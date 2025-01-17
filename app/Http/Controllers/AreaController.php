@@ -3,6 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Area;
+use App\Models\Person;
+use App\Models\Project;
+use App\Models\School;
+use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -15,12 +19,11 @@ class AreaController
     /**
      * Display a listing of the resource.
      */
-    public function index(Request $request): View
+    public function index(Request $request): \Illuminate\Contracts\Foundation\Application|\Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View|\Illuminate\Foundation\Application
     {
         $areas = Area::all();
 
-        $i = 0;
-        return view('dashboard.area.index', compact('areas', 'i'));
+        return view('dashboard.area.index', compact('areas'));
     }
 
     public function getAreaJson(): JsonResponse
@@ -53,9 +56,36 @@ class AreaController
     /**
      * Display the specified resource.
      */
-    public function show($id): View
+    public function show($id): \Illuminate\Contracts\View\View
     {
-        //
+        $area = Area::find($id);
+        return view('dashboard.area.show', compact('area'));
+    }
+
+    public function relief($id): \Illuminate\Contracts\View\View
+    {
+        $area = Area::find($id);
+        $projects = Project::all();
+        return view('dashboard.area.details.relief', compact('area', 'projects'));
+    }
+    public function getAreaPersonsJson($id): JsonResponse
+    {
+        $area = Area::find($id);
+        $persons = $area->persons;
+        return response()->json($persons);
+    }
+    public function edu($id): \Illuminate\Contracts\View\View
+    {
+        $area = Area::find($id);
+        $userIds = User::role('مدير مدرسة فني')->where('area_id', $area->id)->pluck('id');
+        $schools = School::whereIn('user_id', $userIds)->get();
+        return view('dashboard.area.details.edu', compact('area', 'schools'));
+    }
+    public function users($id): \Illuminate\Contracts\View\View
+    {
+        $area = Area::find($id);
+        $users = User::where('area_id', $area->id)->with('roles:id,name')->get();
+        return view('dashboard.area.details.users', compact('area', 'users'));
     }
 
     /**

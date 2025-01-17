@@ -282,6 +282,14 @@
                             responsivePriority: 3,
                             searchable: true,
                             orderable: true,
+                            render: function (data, type, full, meta){
+                                let output = '<a href="areas/' +
+                                                full.id+
+                                                '" class="btn-map">' +
+                                                data +
+                                            '</a>';
+                                return output;
+                            }
                         },
                         {
                             // Map

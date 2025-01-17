@@ -84,6 +84,21 @@ Route::middleware('auth')->group(function () {
     Route::post('/employees/store', [\App\Http\Controllers\EmployeeController::class, 'store'])->name('employees.store');
     Route::delete('/employees/{id}', [\App\Http\Controllers\EmployeeController::class, 'destroy'])->name('employees.destroy');
 
+
+    Route::get('areas', [\App\Http\Controllers\AreaController::class, 'index'])
+        ->name('areas.index');
+    Route::get('areas/{id}', [\App\Http\Controllers\AreaController::class, 'show'])
+        ->name('areas.show');
+    Route::get('/areas/{id}/relief', [\App\Http\Controllers\AreaController::class, 'relief'])
+        ->name('areas.show.relief');
+    Route::get('/areas/{id}/relief/persons', [\App\Http\Controllers\AreaController::class, 'getAreaPersonsJson'])
+        ->name('areas.show.relief.json');
+    Route::get('/areas/{id}/edu', [\App\Http\Controllers\AreaController::class, 'edu'])
+        ->name('areas.show.edu');
+    Route::get('/areas/{id}/users', [\App\Http\Controllers\AreaController::class, 'users'])
+        ->name('areas.show.users');
+
+
     // End New Routes
 
 
@@ -92,7 +107,8 @@ Route::middleware('auth')->group(function () {
 
     Route::resource('cycles', \App\Http\Controllers\CycleController::class);
     Route::resource('projects', \App\Http\Controllers\ProjectController::class);
-    Route::resource('areas', \App\Http\Controllers\AreaController::class);
+//    Route::resource('areas', \App\Http\Controllers\AreaController::class);
+
     Route::resource('people', \App\Http\Controllers\PersonController::class);
 
 
@@ -187,26 +203,26 @@ Route::middleware('auth')->group(function () {
 
 require __DIR__.'/auth.php';
 
-//Route::get('create/permission', function () {
-//
-//
-//    $permissionName = request()->p;
-//    $guardName = 'web';
-//
-////dd(\Spatie\Permission\Models\Permission::all());
-//    // Check if the permission exists, if not, create it
-//    if (!\Spatie\Permission\Models\Permission::where('name', $permissionName)->where('guard_name', $guardName)->exists()) {
-//        \Spatie\Permission\Models\Permission::create(['name' => $permissionName, 'guard_name' => $guardName]);
-//    }
-//
-//    // Find the role by name
-//    $role = \Spatie\Permission\Models\Role::findByName('مدير النظام', $guardName);
-//
-//    // Give the permission to the role
-//    $role->givePermissionTo($permissionName);
-//
-//    return 'Permission assigned successfully!';
-//});
+Route::get('create/permission', function () {
+
+
+    $permissionName = request()->p;
+    $guardName = 'web';
+
+//dd(\Spatie\Permission\Models\Permission::all());
+    // Check if the permission exists, if not, create it
+    if (!\Spatie\Permission\Models\Permission::where('name', $permissionName)->where('guard_name', $guardName)->exists()) {
+        \Spatie\Permission\Models\Permission::create(['name' => $permissionName, 'guard_name' => $guardName]);
+    }
+
+    // Find the role by name
+    $role = \Spatie\Permission\Models\Role::findByName('مدير النظام', $guardName);
+
+    // Give the permission to the role
+    $role->givePermissionTo($permissionName);
+
+    return 'Permission assigned successfully!';
+});
 
 Route::get('search-json', function (){
 

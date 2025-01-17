@@ -37,12 +37,22 @@ return [
         'permission' => 'area-list',
         'children' => [],
     ],
+
     [
-        'label' => 'المستفيدين',
-        'route' => 'people.index',
-        'icon' => 'ti-users-group',
+        'label' => 'قطاع الإغاثة',
+        'route' => '',
+        'icon' => 'ti-heart-handshake',
         'permission' => 'people-list',
-        'children' => [],
+        'children' => [
+            [
+                'label' => 'المستفيدين',
+                'route' => 'people.index',
+            ],
+            [
+                'label' => 'المربعات السكنية',
+                'route' => '',
+            ],
+        ],
     ],
     [
         'label' => 'قطاع التعليم',
@@ -68,7 +78,7 @@ return [
         'label' => 'المطابخ المجتمعية',
         'route' => '',
         'icon' => 'ti-soup',
-        'permission' => 'edu-kitchens',
+        'permission' => 'kitchens-follow',
         'children' => [
             [
                 'label' => 'مستودع الموارد',

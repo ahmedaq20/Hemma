@@ -13,6 +13,8 @@
                     class="swiper-container swiper-container-horizontal swiper swiper-card-advance-bg"
                     id="swiper-with-pagination-cards">
                     <div class="swiper-wrapper">
+                        @can('edu-follow')
+                        <!-- edu -->
                         <div class="swiper-slide">
                             <div class="row">
                                 <div class="col-12">
@@ -59,6 +61,10 @@
                                 </div>
                             </div>
                         </div>
+                        @endcan
+
+                        @can('people-list')
+                        <!-- refile -->
                         <div class="swiper-slide">
                             <div class="row">
                                 <div class="col-12">
@@ -103,6 +109,10 @@
                                 </div>
                             </div>
                         </div>
+                        @endcan
+
+                        @can('kitchens-follow')
+                        <!-- kitchens -->
                         <div class="swiper-slide">
                             <div class="row">
                                 <div class="col-12">
@@ -147,12 +157,14 @@
                                 </div>
                             </div>
                         </div>
+                        @endcan
                     </div>
                     <div class="swiper-pagination"></div>
                 </div>
             </div>
             <!--/ Slider Analytics -->
 
+        @can('edu-follow')
             <!-- Average Daily Sales -->
             <div class="col-xl-3 col-sm-6">
                 <div class="card h-100">
@@ -167,6 +179,7 @@
                 </div>
             </div>
             <!--/ Average Daily Sales -->
+        @endcan
 
             <!-- Sales Overview -->
             <div class="col-xl-3 col-sm-6">
@@ -327,73 +340,75 @@
             </div>
             <!--/ Earning Reports -->
 
-        @if($numberOfPersons)
-            <!-- DataNotCompleted Tracker -->
-            <div class="col-md-6">
-                <div class="card h-100">
-                    <div class="card-header d-flex justify-content-between">
-                        <div class="card-title mb-0">
-                            <h5 class="mb-1">بيانات غير مكتملة</h5>
-                            <p class="card-subtitle">المستفيدين الغير مكتملة بياناتهم</p>
-                        </div>
-                        <div class="dropdown">
-                            <button
-                                class="btn btn-text-secondary rounded-pill text-muted border-0 p-2 me-n1"
-                                type="button"
-                                id="supportTrackerMenu"
-                                data-bs-toggle="dropdown"
-                                aria-haspopup="true"
-                                aria-expanded="false">
-                                <i class="ti ti-dots-vertical ti-md text-muted"></i>
-                            </button>
-                            <div class="dropdown-menu dropdown-menu-end" aria-labelledby="supportTrackerMenu">
-                                <a class="dropdown-item" href="javascript:void(0);">عرض التفاصيل</a>
+        @can('people-list')
+            @if($numberOfPersons)
+                <!-- DataNotCompleted Tracker -->
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-header d-flex justify-content-between">
+                            <div class="card-title mb-0">
+                                <h5 class="mb-1">بيانات غير مكتملة</h5>
+                                <p class="card-subtitle">المستفيدين الغير مكتملة بياناتهم</p>
+                            </div>
+                            <div class="dropdown">
+                                <button
+                                    class="btn btn-text-secondary rounded-pill text-muted border-0 p-2 me-n1"
+                                    type="button"
+                                    id="supportTrackerMenu"
+                                    data-bs-toggle="dropdown"
+                                    aria-haspopup="true"
+                                    aria-expanded="false">
+                                    <i class="ti ti-dots-vertical ti-md text-muted"></i>
+                                </button>
+                                <div class="dropdown-menu dropdown-menu-end" aria-labelledby="supportTrackerMenu">
+                                    <a class="dropdown-item" href="javascript:void(0);">عرض التفاصيل</a>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="card-body row">
-                        <div class="col-12 col-sm-4 col-md-12 col-lg-4">
-                            <div class="mt-lg-4 mt-lg-2 mb-lg-6 mb-2">
-                                <h2 class="mb-0">{{ $notComplete }}</h2>
-                                <p class="mb-0">العدد الإجمالي</p>
+                        <div class="card-body row">
+                            <div class="col-12 col-sm-4 col-md-12 col-lg-4">
+                                <div class="mt-lg-4 mt-lg-2 mb-lg-6 mb-2">
+                                    <h2 class="mb-0">{{ $notComplete }}</h2>
+                                    <p class="mb-0">العدد الإجمالي</p>
+                                </div>
+                                <ul class="p-0 m-0">
+                                    <li class="d-flex gap-4 align-items-center mb-lg-3 pb-1">
+                                        <div class="badge rounded bg-label-primary p-1_5">
+                                            <i class="ti ti-ticket ti-md"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-0 text-nowrap">هوية الزوجة مفقودة </h6>
+                                            <small class="text-muted">0</small>
+                                        </div>
+                                    </li>
+                                    <li class="d-flex gap-4 align-items-center mb-lg-3 pb-1">
+                                        <div class="badge rounded bg-label-info p-1_5">
+                                            <i class="ti ti-circle-check ti-md"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-0 text-nowrap">رقم هاتف مفقود</h6>
+                                            <small class="text-muted">0</small>
+                                        </div>
+                                    </li>
+                                    <li class="d-flex gap-4 align-items-center pb-1">
+                                        <div class="badge rounded bg-label-warning p-1_5">
+                                            <i class="ti ti-clock ti-md"></i></div>
+                                        <div>
+                                            <h6 class="mb-0 text-nowrap">الحالة الإجتماعية</h6>
+                                            <small class="text-muted">0</small>
+                                        </div>
+                                    </li>
+                                </ul>
                             </div>
-                            <ul class="p-0 m-0">
-                                <li class="d-flex gap-4 align-items-center mb-lg-3 pb-1">
-                                    <div class="badge rounded bg-label-primary p-1_5">
-                                        <i class="ti ti-ticket ti-md"></i>
-                                    </div>
-                                    <div>
-                                        <h6 class="mb-0 text-nowrap">هوية الزوجة مفقودة </h6>
-                                        <small class="text-muted">0</small>
-                                    </div>
-                                </li>
-                                <li class="d-flex gap-4 align-items-center mb-lg-3 pb-1">
-                                    <div class="badge rounded bg-label-info p-1_5">
-                                        <i class="ti ti-circle-check ti-md"></i>
-                                    </div>
-                                    <div>
-                                        <h6 class="mb-0 text-nowrap">رقم هاتف مفقود</h6>
-                                        <small class="text-muted">0</small>
-                                    </div>
-                                </li>
-                                <li class="d-flex gap-4 align-items-center pb-1">
-                                    <div class="badge rounded bg-label-warning p-1_5">
-                                        <i class="ti ti-clock ti-md"></i></div>
-                                    <div>
-                                        <h6 class="mb-0 text-nowrap">الحالة الإجتماعية</h6>
-                                        <small class="text-muted">0</small>
-                                    </div>
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="col-12 col-sm-8 col-md-12 col-lg-8">
-                            <div id="supportTracker"></div>
+                            <div class="col-12 col-sm-8 col-md-12 col-lg-8">
+                                <div id="supportTracker"></div>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-            <!--/ DataNotCompleted Tracker -->
-        @endif
+                <!--/ DataNotCompleted Tracker -->
+            @endif
+        @endcan
 
             <!-- Sales By Country -->
             <div class="col-xxl-4 col-md-6">

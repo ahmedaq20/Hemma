@@ -30,7 +30,7 @@
                             <div class="d-flex align-items-center">
                                 <div class="me-2">
                                     <h5 class="mb-0">
-                                        <a href="javascript:;" class="stretched-link text-heading">{{ $room->name }}</a>
+                                        <a href="{{ route('students.room.show', $room->id) }}" class="stretched-link text-heading">{{ $room->name }}</a>
                                     </h5>
                                     <div class="client-info text-body">
                                         <span class="fw-medium"></span>
@@ -61,6 +61,7 @@
                                         @if($room->number_of_students < 30)
                                         <li><a class="dropdown-item" href="{{ route('students.multi.create', $room->id) }}">إضافة طلاب</a></li>
                                         @endif
+                                            <li><a class="dropdown-item" href="{{ route('students.room.show', $room->id) }}">عرض الطلاب</a></li>
                                             <li><a class="dropdown-item" href="javascript:void(0);">ترحيل الطلاب</a></li>
                                         <li>
                                             <hr class="dropdown-divider" />
