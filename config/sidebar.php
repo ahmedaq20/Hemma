@@ -10,6 +10,13 @@ return [
         'children' => [],
     ],
     [
+        'label' => 'الداعمين',
+        'route' => 'partners.index',
+        'icon' => 'ti-heart-handshake',
+        'permission' => '',
+        'children' => [],
+    ],
+    [
         'label' => 'الدورات',
         'route' => 'cycles.index',
         'icon' => 'ti-circles-relation',

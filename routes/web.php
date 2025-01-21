@@ -99,6 +99,11 @@ Route::middleware('auth')->group(function () {
         ->name('areas.show.users');
 
 
+    Route::get('partners', [\App\Http\Controllers\PartnerController::class, 'index'])
+        ->name('partners.index');
+    Route::get('api/all-partners', [\App\Http\Controllers\PartnerController::class, 'getPartnerJson'])
+        ->name('partners.json');
+
     // End New Routes
 
 

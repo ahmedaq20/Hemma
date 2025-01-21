@@ -69,6 +69,18 @@
                         ><i class="ti-sm ti ti-meat me-1_5"></i>المطابخ المجتمعية</a>
                     </li>
                     <li class="nav-item">
+                        <a class="nav-link" href="#"
+                        ><i class="ti-sm ti ti-tractor me-1_5"></i>قطاع الزراعة</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"
+                        ><i class="ti-sm ti ti-woman me-1_5"></i>الأيتام</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"
+                        ><i class="ti-sm ti ti-disabled me-1_5"></i>ذوي الإحتياجات الخاصة</a>
+                    </li>
+                    <li class="nav-item">
                         <a class="nav-link  {{ Route::currentRouteName() === 'areas.show.users' ? 'active' : '' }}"
                            href="{{ route('areas.show.users', $area->id) }}"
                         ><i class="ti-sm ti ti-users me-1_5"></i>المستخدمين</a>

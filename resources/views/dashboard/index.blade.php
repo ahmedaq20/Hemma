@@ -186,22 +186,22 @@
                 <div class="card h-100">
                     <div class="card-header">
                         <div class="d-flex justify-content-between">
-                            <p class="mb-0 text-body">Sales Overview</p>
+                            <p class="mb-0 text-body">المستفيدين</p>
                             <p class="card-text fw-medium text-success">+18.2%</p>
                         </div>
-                        <h4 class="card-title mb-1">$42.5k</h4>
+                        <h4 class="card-title mb-1">12.2k</h4>
                     </div>
                     <div class="card-body">
                         <div class="row">
                             <div class="col-4">
                                 <div class="d-flex gap-2 align-items-center mb-2">
                             <span class="badge bg-label-info p-1 rounded"
-                            ><i class="ti ti-shopping-cart ti-sm"></i
+                            ><i class="ti ti-circle-dashed-check ti-sm"></i
                                 ></span>
-                                    <p class="mb-0">Order</p>
+                                    <p class="mb-0">مستفيد</p>
                                 </div>
                                 <h5 class="mb-0 pt-1">62.2%</h5>
-                                <small class="text-muted">6,440</small>
+                                <small class="text-muted">8,440</small>
                             </div>
                             <div class="col-4">
                                 <div class="divider divider-vertical">
@@ -212,11 +212,12 @@
                             </div>
                             <div class="col-4 text-end">
                                 <div class="d-flex gap-2 justify-content-end align-items-center mb-2">
-                                    <p class="mb-0">Visits</p>
-                                    <span class="badge bg-label-primary p-1 rounded"><i class="ti ti-link ti-sm"></i></span>
+                                    <p class="mb-0">منتظرين</p>
+                                    <span class="badge bg-label-primary p-1 rounded">
+                                        <i class="ti ti-circle-dashed-x ti-sm"></i></span>
                                 </div>
                                 <h5 class="mb-0 pt-1">25.5%</h5>
-                                <small class="text-muted">12,749</small>
+                                <small class="text-muted">4,149</small>
                             </div>
                         </div>
                         <div class="d-flex align-items-center mt-6">
@@ -242,103 +243,153 @@
             </div>
             <!--/ Sales Overview -->
 
-            <!-- Earning Reports -->
-            <div class="col-lg-6">
-                <div class="card h-100">
-                    <div class="card-header pb-0 d-flex justify-content-between">
-                        <div class="card-title mb-0">
-                            <h5 class="mb-1">Earning Reports</h5>
-                            <p class="card-subtitle">Weekly Earnings Overview</p>
-                        </div>
-                        <div class="dropdown">
-                            <button
-                                class="btn btn-text-secondary rounded-pill text-muted border-0 p-2 me-n1"
-                                type="button"
-                                id="earningReportsId"
-                                data-bs-toggle="dropdown"
-                                aria-haspopup="true"
-                                aria-expanded="false">
-                                <i class="ti ti-dots-vertical ti-md text-muted"></i>
-                            </button>
-                            <div class="dropdown-menu dropdown-menu-end" aria-labelledby="earningReportsId">
-                                <a class="dropdown-item" href="javascript:void(0);">View More</a>
-                                <a class="dropdown-item" href="javascript:void(0);">Delete</a>
-                            </div>
-                        </div>
+
+        <!-- Sales By Country -->
+        <div class="col-xxl-4 col-md-6">
+            <div class="card h-100">
+                <div class="card-header d-flex justify-content-between">
+                    <div class="card-title mb-0">
+                        <h5 class="mb-1">أبرز الداعمين</h5>
+                        <p class="card-subtitle">أبرز الموسسات الداعمة هذا لاشهر</p>
                     </div>
-                    <div class="card-body">
-                        <div class="row align-items-center g-md-8">
-                            <div class="col-12 col-md-5 d-flex flex-column">
-                                <div class="d-flex gap-2 align-items-center mb-3 flex-wrap">
-                                    <h2 class="mb-0">$468</h2>
-                                    <div class="badge rounded bg-label-success">+4.2%</div>
-                                </div>
-                                <small class="text-body">You informed of this week compared to last week</small>
+                    {{--                        <div class="dropdown">--}}
+                    {{--                            <button--}}
+                    {{--                                class="btn btn-text-secondary rounded-pill text-muted border-0 p-2 me-n1"--}}
+                    {{--                                type="button"--}}
+                    {{--                                id="salesByCountry"--}}
+                    {{--                                data-bs-toggle="dropdown"--}}
+                    {{--                                aria-haspopup="true"--}}
+                    {{--                                aria-expanded="false">--}}
+                    {{--                                <i class="ti ti-dots-vertical ti-md text-muted"></i>--}}
+                    {{--                            </button>--}}
+                    {{--                            <div class="dropdown-menu dropdown-menu-end" aria-labelledby="salesByCountry">--}}
+                    {{--                                <a class="dropdown-item" href="javascript:void(0);">Download</a>--}}
+                    {{--                                <a class="dropdown-item" href="javascript:void(0);">Refresh</a>--}}
+                    {{--                                <a class="dropdown-item" href="javascript:void(0);">Share</a>--}}
+                    {{--                            </div>--}}
+                    {{--                        </div>--}}
+                </div>
+                <div class="card-body">
+                    <ul class="p-0 m-0">
+                        <li class="d-flex align-items-center mb-4">
+                            <div class="avatar flex-shrink-0 me-4">
+{{--                                <i class="fis fi fi-us rounded-circle fs-2"></i>--}}
+                                <img class="rounded-circle" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXkTrDunaPmSr3k5Bjam74vwxKCyQuXkfZmNUU0taaz73OY3lJKAIYXHI8HsQAi93wSIc&usqp=CAU">
                             </div>
-                            <div class="col-12 col-md-7 ps-xl-8">
-                                <div id="weeklyEarningReports"></div>
-                            </div>
-                        </div>
-                        <div class="border rounded p-5 mt-5">
-                            <div class="row gap-4 gap-sm-0">
-                                <div class="col-12 col-sm-4">
-                                    <div class="d-flex gap-2 align-items-center">
-                                        <div class="badge rounded bg-label-primary p-1">
-                                            <i class="ti ti-currency-dollar ti-sm"></i>
-                                        </div>
-                                        <h6 class="mb-0 fw-normal">Earnings</h6>
-                                    </div>
-                                    <h4 class="my-2">$545.69</h4>
-                                    <div class="progress w-75" style="height: 4px">
-                                        <div
-                                            class="progress-bar"
-                                            role="progressbar"
-                                            style="width: 65%"
-                                            aria-valuenow="65"
-                                            aria-valuemin="0"
-                                            aria-valuemax="100"></div>
+                            <div class="d-flex w-100 flex-wrap align-items-center justify-content-between gap-2">
+                                <div class="me-2">
+                                    <div class="d-flex align-items-center">
+                                        <h6 class="mb-0 me-1">المطبخ المركزي العالمي</h6>
                                     </div>
                                 </div>
-                                <div class="col-12 col-sm-4">
-                                    <div class="d-flex gap-2 align-items-center">
-                                        <div class="badge rounded bg-label-info p-1"><i class="ti ti-chart-pie-2 ti-sm"></i></div>
-                                        <h6 class="mb-0 fw-normal">Profit</h6>
-                                    </div>
-                                    <h4 class="my-2">$256.34</h4>
-                                    <div class="progress w-75" style="height: 4px">
-                                        <div
-                                            class="progress-bar bg-info"
-                                            role="progressbar"
-                                            style="width: 50%"
-                                            aria-valuenow="50"
-                                            aria-valuemin="0"
-                                            aria-valuemax="100"></div>
-                                    </div>
-                                </div>
-                                <div class="col-12 col-sm-4">
-                                    <div class="d-flex gap-2 align-items-center">
-                                        <div class="badge rounded bg-label-danger p-1">
-                                            <i class="ti ti-brand-paypal ti-sm"></i>
-                                        </div>
-                                        <h6 class="mb-0 fw-normal">Expense</h6>
-                                    </div>
-                                    <h4 class="my-2">$74.19</h4>
-                                    <div class="progress w-75" style="height: 4px">
-                                        <div
-                                            class="progress-bar bg-danger"
-                                            role="progressbar"
-                                            style="width: 65%"
-                                            aria-valuenow="65"
-                                            aria-valuemin="0"
-                                            aria-valuemax="100"></div>
-                                    </div>
+                                <div class="user-progress">
+                                    <p class="text-success fw-medium mb-0 d-flex align-items-center gap-1">
+                                        <i class="ti ti-chevron-up"></i>
+                                        25.8%
+                                    </p>
                                 </div>
                             </div>
-                        </div>
-                    </div>
+                        </li>
+                        <li class="d-flex align-items-center mb-4">
+                            <div class="avatar flex-shrink-0 me-4">
+{{--                                <i class="fis fi fi-br rounded-circle fs-2"></i>--}}
+                                <img class="rounded-circle" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvFwnw0QBOjKZyF89BeOXiMID16TxiRfpOyw&s" alt="" srcset="">
+
+                            </div>
+                            <div class="d-flex w-100 flex-wrap align-items-center justify-content-between gap-2">
+                                <div class="me-2">
+                                    <div class="d-flex align-items-center">
+                                        <h6 class="mb-0 me-1">رحمة حول العالم</h6>
+                                    </div>
+                                </div>
+                                <div class="user-progress">
+                                    <p class="text-danger fw-medium mb-0 d-flex align-items-center gap-1">
+                                        <i class="ti ti-chevron-down"></i>
+                                        6.2%
+                                    </p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="d-flex align-items-center mb-4">
+                            <div class="avatar flex-shrink-0 me-4">
+{{--                                <i class="fis fi fi-in rounded-circle fs-2"></i>--}}
+                                <img class="rounded-circle" src="https://i0.wp.com/www.almwatin.com/wp-content/uploads/2024/09/1_dLq88A5OZr8R9HeYDxWtCw.png?resize=500%2C470&ssl=1" alt="" srcset="">
+                            </div>
+                            <div class="d-flex w-100 flex-wrap align-items-center justify-content-between gap-2">
+                                <div class="me-2">
+                                    <div class="d-flex align-items-center">
+                                        <h6 class="mb-0 me-1">مؤسسة انيرا</h6>
+                                    </div>
+
+                                </div>
+                                <div class="user-progress">
+                                    <p class="text-success fw-medium mb-0 d-flex align-items-center gap-1">
+                                        <i class="ti ti-chevron-up"></i>
+                                        12.4%
+                                    </p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="d-flex align-items-center mb-4">
+                            <div class="avatar flex-shrink-0 me-4">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUJXUFKmA2g2-NiFMuxWVyt6O2v-z4FOHB4w&s" class="rounded-circle">
+                            </div>
+                            <div class="d-flex w-100 flex-wrap align-items-center justify-content-between gap-2">
+                                <div class="me-2">
+                                    <div class="d-flex align-items-center">
+                                        <h6 class="mb-0 me-1">جمعية الثقافة و الفكر الحر</h6>
+                                    </div>
+                                </div>
+                                <div class="user-progress">
+                                    <p class="text-danger fw-medium mb-0 d-flex align-items-center gap-1">
+                                        <i class="ti ti-chevron-down"></i>
+                                        11.9%
+                                    </p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="d-flex align-items-center mb-4">
+                            <div class="avatar flex-shrink-0 me-4">
+                                <img class="rounded-circle" src="https://pbs.twimg.com/profile_images/1757441896098496517/AULPFK7U_400x400.jpg">
+                            </div>
+                            <div class="d-flex w-100 flex-wrap align-items-center justify-content-between gap-2">
+                                <div class="me-2">
+                                    <div class="d-flex align-items-center">
+                                        <h6 class="mb-0 me-1">الصندوق الكويتي للتنمية</h6>
+                                    </div>
+                                </div>
+                                <div class="user-progress">
+                                    <p class="text-success fw-medium mb-0 d-flex align-items-center gap-1">
+                                        <i class="ti ti-chevron-up"></i>
+                                        16.2%
+                                    </p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="d-flex align-items-center">
+                            <div class="avatar flex-shrink-0 me-4">
+                                <img class="rounded-circle" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQAXjep8vSkcYUnasPUyGxEJE5M5T7ExFJNOA&s">
+                            </div>
+                            <div class="d-flex w-100 flex-wrap align-items-center justify-content-between gap-2">
+                                <div class="me-2">
+                                    <div class="d-flex align-items-center">
+                                        <h6 class="mb-0 me-1">الهلال الاحمر الفلسطيني</h6>
+                                    </div>
+                                </div>
+                                <div class="user-progress">
+                                    <p class="text-success fw-medium mb-0 d-flex align-items-center gap-1">
+                                        <i class="ti ti-chevron-up"></i>
+                                        14.8%
+                                    </p>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
                 </div>
             </div>
-            <!--/ Earning Reports -->
+        </div>
+        <!--/ Sales By Country -->
+
 
         @can('people-list')
             @if($numberOfPersons)
@@ -410,463 +461,392 @@
             @endif
         @endcan
 
-            <!-- Sales By Country -->
-            <div class="col-xxl-4 col-md-6">
-                <div class="card h-100">
-                    <div class="card-header d-flex justify-content-between">
-                        <div class="card-title mb-0">
-                            <h5 class="mb-1">Sales by Countries</h5>
-                            <p class="card-subtitle">Monthly Sales Overview</p>
-                        </div>
-                        <div class="dropdown">
-                            <button
-                                class="btn btn-text-secondary rounded-pill text-muted border-0 p-2 me-n1"
-                                type="button"
-                                id="salesByCountry"
-                                data-bs-toggle="dropdown"
-                                aria-haspopup="true"
-                                aria-expanded="false">
-                                <i class="ti ti-dots-vertical ti-md text-muted"></i>
-                            </button>
-                            <div class="dropdown-menu dropdown-menu-end" aria-labelledby="salesByCountry">
-                                <a class="dropdown-item" href="javascript:void(0);">Download</a>
-                                <a class="dropdown-item" href="javascript:void(0);">Refresh</a>
-                                <a class="dropdown-item" href="javascript:void(0);">Share</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card-body">
-                        <ul class="p-0 m-0">
-                            <li class="d-flex align-items-center mb-4">
-                                <div class="avatar flex-shrink-0 me-4">
-                                    <i class="fis fi fi-us rounded-circle fs-2"></i>
-                                </div>
-                                <div class="d-flex w-100 flex-wrap align-items-center justify-content-between gap-2">
-                                    <div class="me-2">
-                                        <div class="d-flex align-items-center">
-                                            <h6 class="mb-0 me-1">$8,567k</h6>
-                                        </div>
-                                        <small class="text-body">United states</small>
-                                    </div>
-                                    <div class="user-progress">
-                                        <p class="text-success fw-medium mb-0 d-flex align-items-center gap-1">
-                                            <i class="ti ti-chevron-up"></i>
-                                            25.8%
-                                        </p>
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="d-flex align-items-center mb-4">
-                                <div class="avatar flex-shrink-0 me-4">
-                                    <i class="fis fi fi-br rounded-circle fs-2"></i>
-                                </div>
-                                <div class="d-flex w-100 flex-wrap align-items-center justify-content-between gap-2">
-                                    <div class="me-2">
-                                        <div class="d-flex align-items-center">
-                                            <h6 class="mb-0 me-1">$2,415k</h6>
-                                        </div>
-                                        <small class="text-body">Brazil</small>
-                                    </div>
-                                    <div class="user-progress">
-                                        <p class="text-danger fw-medium mb-0 d-flex align-items-center gap-1">
-                                            <i class="ti ti-chevron-down"></i>
-                                            6.2%
-                                        </p>
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="d-flex align-items-center mb-4">
-                                <div class="avatar flex-shrink-0 me-4">
-                                    <i class="fis fi fi-in rounded-circle fs-2"></i>
-                                </div>
-                                <div class="d-flex w-100 flex-wrap align-items-center justify-content-between gap-2">
-                                    <div class="me-2">
-                                        <div class="d-flex align-items-center">
-                                            <h6 class="mb-0 me-1">$865k</h6>
-                                        </div>
-                                        <small class="text-body">India</small>
-                                    </div>
-                                    <div class="user-progress">
-                                        <p class="text-success fw-medium mb-0 d-flex align-items-center gap-1">
-                                            <i class="ti ti-chevron-up"></i>
-                                            12.4%
-                                        </p>
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="d-flex align-items-center mb-4">
-                                <div class="avatar flex-shrink-0 me-4">
-                                    <i class="fis fi fi-au rounded-circle fs-2"></i>
-                                </div>
-                                <div class="d-flex w-100 flex-wrap align-items-center justify-content-between gap-2">
-                                    <div class="me-2">
-                                        <div class="d-flex align-items-center">
-                                            <h6 class="mb-0 me-1">$745k</h6>
-                                        </div>
-                                        <small class="text-body">Australia</small>
-                                    </div>
-                                    <div class="user-progress">
-                                        <p class="text-danger fw-medium mb-0 d-flex align-items-center gap-1">
-                                            <i class="ti ti-chevron-down"></i>
-                                            11.9%
-                                        </p>
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="d-flex align-items-center mb-4">
-                                <div class="avatar flex-shrink-0 me-4">
-                                    <i class="fis fi fi-fr rounded-circle fs-2"></i>
-                                </div>
-                                <div class="d-flex w-100 flex-wrap align-items-center justify-content-between gap-2">
-                                    <div class="me-2">
-                                        <div class="d-flex align-items-center">
-                                            <h6 class="mb-0 me-1">$45</h6>
-                                        </div>
-                                        <small class="text-body">France</small>
-                                    </div>
-                                    <div class="user-progress">
-                                        <p class="text-success fw-medium mb-0 d-flex align-items-center gap-1">
-                                            <i class="ti ti-chevron-up"></i>
-                                            16.2%
-                                        </p>
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="d-flex align-items-center">
-                                <div class="avatar flex-shrink-0 me-4">
-                                    <i class="fis fi fi-cn rounded-circle fs-2"></i>
-                                </div>
-                                <div class="d-flex w-100 flex-wrap align-items-center justify-content-between gap-2">
-                                    <div class="me-2">
-                                        <div class="d-flex align-items-center">
-                                            <h6 class="mb-0 me-1">$12k</h6>
-                                        </div>
-                                        <small class="text-body">China</small>
-                                    </div>
-                                    <div class="user-progress">
-                                        <p class="text-success fw-medium mb-0 d-flex align-items-center gap-1">
-                                            <i class="ti ti-chevron-up"></i>
-                                            14.8%
-                                        </p>
-                                    </div>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <!--/ Sales By Country -->
+{{--        <!-- Earning Reports -->--}}
+{{--        <div class="col-lg-6">--}}
+{{--            <div class="card h-100">--}}
+{{--                <div class="card-header pb-0 d-flex justify-content-between">--}}
+{{--                    <div class="card-title mb-0">--}}
+{{--                        <h5 class="mb-1">Earning Reports</h5>--}}
+{{--                        <p class="card-subtitle">Weekly Earnings Overview</p>--}}
+{{--                    </div>--}}
+{{--                    <div class="dropdown">--}}
+{{--                        <button--}}
+{{--                            class="btn btn-text-secondary rounded-pill text-muted border-0 p-2 me-n1"--}}
+{{--                            type="button"--}}
+{{--                            id="earningReportsId"--}}
+{{--                            data-bs-toggle="dropdown"--}}
+{{--                            aria-haspopup="true"--}}
+{{--                            aria-expanded="false">--}}
+{{--                            <i class="ti ti-dots-vertical ti-md text-muted"></i>--}}
+{{--                        </button>--}}
+{{--                        <div class="dropdown-menu dropdown-menu-end" aria-labelledby="earningReportsId">--}}
+{{--                            <a class="dropdown-item" href="javascript:void(0);">View More</a>--}}
+{{--                            <a class="dropdown-item" href="javascript:void(0);">Delete</a>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
+{{--                </div>--}}
+{{--                <div class="card-body">--}}
+{{--                    <div class="row align-items-center g-md-8">--}}
+{{--                        <div class="col-12 col-md-5 d-flex flex-column">--}}
+{{--                            <div class="d-flex gap-2 align-items-center mb-3 flex-wrap">--}}
+{{--                                <h2 class="mb-0">$468</h2>--}}
+{{--                                <div class="badge rounded bg-label-success">+4.2%</div>--}}
+{{--                            </div>--}}
+{{--                            <small class="text-body">You informed of this week compared to last week</small>--}}
+{{--                        </div>--}}
+{{--                        <div class="col-12 col-md-7 ps-xl-8">--}}
+{{--                            <div id="weeklyEarningReports"></div>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
+{{--                    <div class="border rounded p-5 mt-5">--}}
+{{--                        <div class="row gap-4 gap-sm-0">--}}
+{{--                            <div class="col-12 col-sm-4">--}}
+{{--                                <div class="d-flex gap-2 align-items-center">--}}
+{{--                                    <div class="badge rounded bg-label-primary p-1">--}}
+{{--                                        <i class="ti ti-currency-dollar ti-sm"></i>--}}
+{{--                                    </div>--}}
+{{--                                    <h6 class="mb-0 fw-normal">Earnings</h6>--}}
+{{--                                </div>--}}
+{{--                                <h4 class="my-2">$545.69</h4>--}}
+{{--                                <div class="progress w-75" style="height: 4px">--}}
+{{--                                    <div--}}
+{{--                                        class="progress-bar"--}}
+{{--                                        role="progressbar"--}}
+{{--                                        style="width: 65%"--}}
+{{--                                        aria-valuenow="65"--}}
+{{--                                        aria-valuemin="0"--}}
+{{--                                        aria-valuemax="100"></div>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                            <div class="col-12 col-sm-4">--}}
+{{--                                <div class="d-flex gap-2 align-items-center">--}}
+{{--                                    <div class="badge rounded bg-label-info p-1"><i class="ti ti-chart-pie-2 ti-sm"></i></div>--}}
+{{--                                    <h6 class="mb-0 fw-normal">Profit</h6>--}}
+{{--                                </div>--}}
+{{--                                <h4 class="my-2">$256.34</h4>--}}
+{{--                                <div class="progress w-75" style="height: 4px">--}}
+{{--                                    <div--}}
+{{--                                        class="progress-bar bg-info"--}}
+{{--                                        role="progressbar"--}}
+{{--                                        style="width: 50%"--}}
+{{--                                        aria-valuenow="50"--}}
+{{--                                        aria-valuemin="0"--}}
+{{--                                        aria-valuemax="100"></div>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                            <div class="col-12 col-sm-4">--}}
+{{--                                <div class="d-flex gap-2 align-items-center">--}}
+{{--                                    <div class="badge rounded bg-label-danger p-1">--}}
+{{--                                        <i class="ti ti-brand-paypal ti-sm"></i>--}}
+{{--                                    </div>--}}
+{{--                                    <h6 class="mb-0 fw-normal">Expense</h6>--}}
+{{--                                </div>--}}
+{{--                                <h4 class="my-2">$74.19</h4>--}}
+{{--                                <div class="progress w-75" style="height: 4px">--}}
+{{--                                    <div--}}
+{{--                                        class="progress-bar bg-danger"--}}
+{{--                                        role="progressbar"--}}
+{{--                                        style="width: 65%"--}}
+{{--                                        aria-valuenow="65"--}}
+{{--                                        aria-valuemin="0"--}}
+{{--                                        aria-valuemax="100"></div>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
+{{--                </div>--}}
+{{--            </div>--}}
+{{--        </div>--}}
+{{--        <!--/ Earning Reports -->--}}
 
-            <!-- Total Earning -->
-            <div class="col-xxl-4 col-md-6">
-                <div class="card h-100">
-                    <div class="card-header">
-                        <div class="d-flex justify-content-between align-items-center">
-                            <h5 class="mb-0 card-title">Total Earning</h5>
-                            <div class="dropdown">
-                                <button
-                                    class="btn btn-text-secondary rounded-pill text-muted border-0 p-2 me-n1"
-                                    type="button"
-                                    id="totalEarning"
-                                    data-bs-toggle="dropdown"
-                                    aria-haspopup="true"
-                                    aria-expanded="false">
-                                    <i class="ti ti-dots-vertical ti-md text-muted"></i>
-                                </button>
-                                <div class="dropdown-menu dropdown-menu-end" aria-labelledby="totalEarning">
-                                    <a class="dropdown-item" href="javascript:void(0);">View More</a>
-                                    <a class="dropdown-item" href="javascript:void(0);">Delete</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="d-flex align-items-center">
-                            <h2 class="mb-0 me-2">87%</h2>
-                            <i class="ti ti-chevron-up text-success me-1"></i>
-                            <h6 class="text-success mb-0">25.8%</h6>
-                        </div>
-                    </div>
-                    <div class="card-body">
-                        <div id="totalEarningChart"></div>
-                        <div class="d-flex align-items-start my-4">
-                            <div class="badge rounded bg-label-primary p-2 me-4 rounded">
-                                <i class="ti ti-brand-paypal ti-md"></i>
-                            </div>
-                            <div class="d-flex justify-content-between w-100 gap-2 align-items-center">
-                                <div class="me-2">
-                                    <h6 class="mb-0">Total Revenue</h6>
-                                    <small class="text-body">Client Payment</small>
-                                </div>
-                                <h6 class="mb-0 text-success">+$126</h6>
-                            </div>
-                        </div>
-                        <div class="d-flex align-items-start">
-                            <div class="badge rounded bg-label-secondary p-2 me-4 rounded">
-                                <i class="ti ti-currency-dollar ti-md"></i>
-                            </div>
-                            <div class="d-flex justify-content-between w-100 gap-2 align-items-center">
-                                <div class="me-2">
-                                    <h6 class="mb-0">Total Sales</h6>
-                                    <small class="text-body">Refund</small>
-                                </div>
-                                <h6 class="mb-0 text-success">+$98</h6>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!--/ Total Earning -->
+{{--        <!-- Total Earning -->--}}
+{{--        <div class="col-xxl-4 col-md-6">--}}
+{{--            <div class="card h-100">--}}
+{{--                <div class="card-header">--}}
+{{--                    <div class="d-flex justify-content-between align-items-center">--}}
+{{--                        <h5 class="mb-0 card-title">Total Earning</h5>--}}
+{{--                        <div class="dropdown">--}}
+{{--                            <button--}}
+{{--                                class="btn btn-text-secondary rounded-pill text-muted border-0 p-2 me-n1"--}}
+{{--                                type="button"--}}
+{{--                                id="totalEarning"--}}
+{{--                                data-bs-toggle="dropdown"--}}
+{{--                                aria-haspopup="true"--}}
+{{--                                aria-expanded="false">--}}
+{{--                                <i class="ti ti-dots-vertical ti-md text-muted"></i>--}}
+{{--                            </button>--}}
+{{--                            <div class="dropdown-menu dropdown-menu-end" aria-labelledby="totalEarning">--}}
+{{--                                <a class="dropdown-item" href="javascript:void(0);">View More</a>--}}
+{{--                                <a class="dropdown-item" href="javascript:void(0);">Delete</a>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
+{{--                    <div class="d-flex align-items-center">--}}
+{{--                        <h2 class="mb-0 me-2">87%</h2>--}}
+{{--                        <i class="ti ti-chevron-up text-success me-1"></i>--}}
+{{--                        <h6 class="text-success mb-0">25.8%</h6>--}}
+{{--                    </div>--}}
+{{--                </div>--}}
+{{--                <div class="card-body">--}}
+{{--                    <div id="totalEarningChart"></div>--}}
+{{--                    <div class="d-flex align-items-start my-4">--}}
+{{--                        <div class="badge rounded bg-label-primary p-2 me-4 rounded">--}}
+{{--                            <i class="ti ti-brand-paypal ti-md"></i>--}}
+{{--                        </div>--}}
+{{--                        <div class="d-flex justify-content-between w-100 gap-2 align-items-center">--}}
+{{--                            <div class="me-2">--}}
+{{--                                <h6 class="mb-0">Total Revenue</h6>--}}
+{{--                                <small class="text-body">Client Payment</small>--}}
+{{--                            </div>--}}
+{{--                            <h6 class="mb-0 text-success">+$126</h6>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
+{{--                    <div class="d-flex align-items-start">--}}
+{{--                        <div class="badge rounded bg-label-secondary p-2 me-4 rounded">--}}
+{{--                            <i class="ti ti-currency-dollar ti-md"></i>--}}
+{{--                        </div>--}}
+{{--                        <div class="d-flex justify-content-between w-100 gap-2 align-items-center">--}}
+{{--                            <div class="me-2">--}}
+{{--                                <h6 class="mb-0">Total Sales</h6>--}}
+{{--                                <small class="text-body">Refund</small>--}}
+{{--                            </div>--}}
+{{--                            <h6 class="mb-0 text-success">+$98</h6>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
+{{--                </div>--}}
+{{--            </div>--}}
+{{--        </div>--}}
+{{--        <!--/ Total Earning -->--}}
 
-            <!-- Monthly Campaign State -->
-            <div class="col-xxl-4 col-md-6">
-                <div class="card h-100">
-                    <div class="card-header d-flex justify-content-between">
-                        <div class="card-title mb-0">
-                            <h5 class="mb-1">Monthly Campaign State</h5>
-                            <p class="card-subtitle">8.52k Social Visiters</p>
-                        </div>
-                        <div class="dropdown">
-                            <button
-                                class="btn btn-text-secondary rounded-pill text-muted border-0 p-2 me-n1"
-                                type="button"
-                                id="MonthlyCampaign"
-                                data-bs-toggle="dropdown"
-                                aria-haspopup="true"
-                                aria-expanded="false">
-                                <i class="ti ti-dots-vertical ti-md text-muted"></i>
-                            </button>
-                            <div class="dropdown-menu dropdown-menu-end" aria-labelledby="MonthlyCampaign">
-                                <a class="dropdown-item" href="javascript:void(0);">Refresh</a>
-                                <a class="dropdown-item" href="javascript:void(0);">Download</a>
-                                <a class="dropdown-item" href="javascript:void(0);">View All</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card-body">
-                        <ul class="p-0 m-0">
-                            <li class="mb-6 d-flex justify-content-between align-items-center">
-                                <div class="badge bg-label-success rounded p-1_5"><i class="ti ti-mail ti-md"></i></div>
-                                <div class="d-flex justify-content-between w-100 flex-wrap">
-                                    <h6 class="mb-0 ms-4">Emails</h6>
-                                    <div class="d-flex">
-                                        <p class="mb-0">12,346</p>
-                                        <p class="ms-4 text-success mb-0">0.3%</p>
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="mb-6 d-flex justify-content-between align-items-center">
-                                <div class="badge bg-label-info rounded p-1_5"><i class="ti ti-link ti-md"></i></div>
-                                <div class="d-flex justify-content-between w-100 flex-wrap">
-                                    <h6 class="mb-0 ms-4">Opened</h6>
-                                    <div class="d-flex">
-                                        <p class="mb-0">8,734</p>
-                                        <p class="ms-4 text-success mb-0">2.1%</p>
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="mb-6 d-flex justify-content-between align-items-center">
-                                <div class="badge bg-label-warning rounded p-1_5"><i class="ti ti-mouse ti-md"></i></div>
-                                <div class="d-flex justify-content-between w-100 flex-wrap">
-                                    <h6 class="mb-0 ms-4">Clicked</h6>
-                                    <div class="d-flex">
-                                        <p class="mb-0">967</p>
-                                        <p class="ms-4 text-danger mb-0">1.4%</p>
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="mb-6 d-flex justify-content-between align-items-center">
-                                <div class="badge bg-label-primary rounded p-1_5"><i class="ti ti-users ti-md"></i></div>
-                                <div class="d-flex justify-content-between w-100 flex-wrap">
-                                    <h6 class="mb-0 ms-4">Subscribe</h6>
-                                    <div class="d-flex">
-                                        <p class="mb-0">345</p>
-                                        <p class="ms-4 text-success mb-0">8.5%</p>
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="mb-6 d-flex justify-content-between align-items-center">
-                                <div class="badge bg-label-secondary rounded p-1_5">
-                                    <i class="ti ti-alert-triangle ti-md"></i>
-                                </div>
-                                <div class="d-flex justify-content-between w-100 flex-wrap">
-                                    <h6 class="mb-0 ms-4">Complaints</h6>
-                                    <div class="d-flex">
-                                        <p class="mb-0">10</p>
-                                        <p class="ms-4 text-danger mb-0">1.5%</p>
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="d-flex justify-content-between align-items-center">
-                                <div class="badge bg-label-danger rounded p-1_5"><i class="ti ti-ban ti-md"></i></div>
-                                <div class="d-flex justify-content-between w-100 flex-wrap">
-                                    <h6 class="mb-0 ms-4">Unsubscribe</h6>
-                                    <div class="d-flex">
-                                        <p class="mb-0">86</p>
-                                        <p class="ms-4 text-success mb-0">0.8%</p>
-                                    </div>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <!--/ Monthly Campaign State -->
+{{--        <!-- Monthly Campaign State -->--}}
+{{--        <div class="col-xxl-4 col-md-6">--}}
+{{--            <div class="card h-100">--}}
+{{--                <div class="card-header d-flex justify-content-between">--}}
+{{--                    <div class="card-title mb-0">--}}
+{{--                        <h5 class="mb-1">Monthly Campaign State</h5>--}}
+{{--                        <p class="card-subtitle">8.52k Social Visiters</p>--}}
+{{--                    </div>--}}
+{{--                    <div class="dropdown">--}}
+{{--                        <button--}}
+{{--                            class="btn btn-text-secondary rounded-pill text-muted border-0 p-2 me-n1"--}}
+{{--                            type="button"--}}
+{{--                            id="MonthlyCampaign"--}}
+{{--                            data-bs-toggle="dropdown"--}}
+{{--                            aria-haspopup="true"--}}
+{{--                            aria-expanded="false">--}}
+{{--                            <i class="ti ti-dots-vertical ti-md text-muted"></i>--}}
+{{--                        </button>--}}
+{{--                        <div class="dropdown-menu dropdown-menu-end" aria-labelledby="MonthlyCampaign">--}}
+{{--                            <a class="dropdown-item" href="javascript:void(0);">Refresh</a>--}}
+{{--                            <a class="dropdown-item" href="javascript:void(0);">Download</a>--}}
+{{--                            <a class="dropdown-item" href="javascript:void(0);">View All</a>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
+{{--                </div>--}}
+{{--                <div class="card-body">--}}
+{{--                    <ul class="p-0 m-0">--}}
+{{--                        <li class="mb-6 d-flex justify-content-between align-items-center">--}}
+{{--                            <div class="badge bg-label-success rounded p-1_5"><i class="ti ti-mail ti-md"></i></div>--}}
+{{--                            <div class="d-flex justify-content-between w-100 flex-wrap">--}}
+{{--                                <h6 class="mb-0 ms-4">Emails</h6>--}}
+{{--                                <div class="d-flex">--}}
+{{--                                    <p class="mb-0">12,346</p>--}}
+{{--                                    <p class="ms-4 text-success mb-0">0.3%</p>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        </li>--}}
+{{--                        <li class="mb-6 d-flex justify-content-between align-items-center">--}}
+{{--                            <div class="badge bg-label-info rounded p-1_5"><i class="ti ti-link ti-md"></i></div>--}}
+{{--                            <div class="d-flex justify-content-between w-100 flex-wrap">--}}
+{{--                                <h6 class="mb-0 ms-4">Opened</h6>--}}
+{{--                                <div class="d-flex">--}}
+{{--                                    <p class="mb-0">8,734</p>--}}
+{{--                                    <p class="ms-4 text-success mb-0">2.1%</p>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        </li>--}}
+{{--                        <li class="mb-6 d-flex justify-content-between align-items-center">--}}
+{{--                            <div class="badge bg-label-warning rounded p-1_5"><i class="ti ti-mouse ti-md"></i></div>--}}
+{{--                            <div class="d-flex justify-content-between w-100 flex-wrap">--}}
+{{--                                <h6 class="mb-0 ms-4">Clicked</h6>--}}
+{{--                                <div class="d-flex">--}}
+{{--                                    <p class="mb-0">967</p>--}}
+{{--                                    <p class="ms-4 text-danger mb-0">1.4%</p>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        </li>--}}
+{{--                        <li class="mb-6 d-flex justify-content-between align-items-center">--}}
+{{--                            <div class="badge bg-label-primary rounded p-1_5"><i class="ti ti-users ti-md"></i></div>--}}
+{{--                            <div class="d-flex justify-content-between w-100 flex-wrap">--}}
+{{--                                <h6 class="mb-0 ms-4">Subscribe</h6>--}}
+{{--                                <div class="d-flex">--}}
+{{--                                    <p class="mb-0">345</p>--}}
+{{--                                    <p class="ms-4 text-success mb-0">8.5%</p>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        </li>--}}
+{{--                        <li class="mb-6 d-flex justify-content-between align-items-center">--}}
+{{--                            <div class="badge bg-label-secondary rounded p-1_5">--}}
+{{--                                <i class="ti ti-alert-triangle ti-md"></i>--}}
+{{--                            </div>--}}
+{{--                            <div class="d-flex justify-content-between w-100 flex-wrap">--}}
+{{--                                <h6 class="mb-0 ms-4">Complaints</h6>--}}
+{{--                                <div class="d-flex">--}}
+{{--                                    <p class="mb-0">10</p>--}}
+{{--                                    <p class="ms-4 text-danger mb-0">1.5%</p>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        </li>--}}
+{{--                        <li class="d-flex justify-content-between align-items-center">--}}
+{{--                            <div class="badge bg-label-danger rounded p-1_5"><i class="ti ti-ban ti-md"></i></div>--}}
+{{--                            <div class="d-flex justify-content-between w-100 flex-wrap">--}}
+{{--                                <h6 class="mb-0 ms-4">Unsubscribe</h6>--}}
+{{--                                <div class="d-flex">--}}
+{{--                                    <p class="mb-0">86</p>--}}
+{{--                                    <p class="ms-4 text-success mb-0">0.8%</p>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        </li>--}}
+{{--                    </ul>--}}
+{{--                </div>--}}
+{{--            </div>--}}
+{{--        </div>--}}
+{{--        <!--/ Monthly Campaign State -->--}}
 
-            <!-- Source Visit -->
-            <div class="col-xxl-4 col-xl-6 col-lg-12">
-                <div class="card h-100">
-                    <div class="card-header d-flex justify-content-between">
-                        <div class="card-title mb-0">
-                            <h5 class="mb-1">Source Visits</h5>
-                            <p class="card-subtitle">38.4k Visitors</p>
-                        </div>
-                        <div class="dropdown">
-                            <button
-                                class="btn btn-text-secondary rounded-pill text-muted border-0 p-2 me-n1"
-                                type="button"
-                                id="sourceVisits"
-                                data-bs-toggle="dropdown"
-                                aria-haspopup="true"
-                                aria-expanded="false">
-                                <i class="ti ti-dots-vertical ti-md text-muted"></i>
-                            </button>
-                            <div class="dropdown-menu dropdown-menu-end" aria-labelledby="sourceVisits">
-                                <a class="dropdown-item" href="javascript:void(0);">Refresh</a>
-                                <a class="dropdown-item" href="javascript:void(0);">Download</a>
-                                <a class="dropdown-item" href="javascript:void(0);">View All</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card-body">
-                        <ul class="list-unstyled mb-0">
-                            <li class="mb-6">
-                                <div class="d-flex align-items-center">
-                                    <div class="badge bg-label-secondary text-body p-2 me-4 rounded">
-                                        <i class="ti ti-shadow ti-md"></i>
-                                    </div>
-                                    <div class="d-flex justify-content-between w-100 flex-wrap gap-2">
-                                        <div class="me-2">
-                                            <h6 class="mb-0">Direct Source</h6>
-                                            <small class="text-body">Direct link click</small>
-                                        </div>
-                                        <div class="d-flex align-items-center">
-                                            <p class="mb-0">1.2k</p>
-                                            <div class="ms-4 badge bg-label-success">+4.2%</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="mb-6">
-                                <div class="d-flex align-items-center">
-                                    <div class="badge bg-label-secondary text-body p-2 me-4 rounded">
-                                        <i class="ti ti-globe ti-md"></i>
-                                    </div>
-                                    <div class="d-flex justify-content-between w-100 flex-wrap gap-2">
-                                        <div class="me-2">
-                                            <h6 class="mb-0">Social Network</h6>
-                                            <small class="text-body">Social Channels</small>
-                                        </div>
-                                        <div class="d-flex align-items-center">
-                                            <p class="mb-0">31.5k</p>
-                                            <div class="ms-4 badge bg-label-success">+8.2%</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="mb-6">
-                                <div class="d-flex align-items-center">
-                                    <div class="badge bg-label-secondary text-body p-2 me-4 rounded">
-                                        <i class="ti ti-mail ti-md"></i>
-                                    </div>
-                                    <div class="d-flex justify-content-between w-100 flex-wrap gap-2">
-                                        <div class="me-2">
-                                            <h6 class="mb-0">Email Newsletter</h6>
-                                            <small class="text-body">Mail Campaigns</small>
-                                        </div>
-                                        <div class="d-flex align-items-center">
-                                            <p class="mb-0">893</p>
-                                            <div class="ms-4 badge bg-label-success">+2.4%</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="mb-6">
-                                <div class="d-flex align-items-center">
-                                    <div class="badge bg-label-secondary text-body p-2 me-4 rounded">
-                                        <i class="ti ti-external-link ti-md"></i>
-                                    </div>
-                                    <div class="d-flex justify-content-between w-100 flex-wrap gap-2">
-                                        <div class="me-2">
-                                            <h6 class="mb-0">Referrals</h6>
-                                            <small class="text-body">Impact Radius Visits</small>
-                                        </div>
-                                        <div class="d-flex align-items-center">
-                                            <p class="mb-0">342</p>
-                                            <div class="ms-4 badge bg-label-danger">-0.4%</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="mb-6">
-                                <div class="d-flex align-items-center">
-                                    <div class="badge bg-label-secondary text-body p-2 me-4 rounded">
-                                        <i class="ti ti-ad ti-md"></i>
-                                    </div>
-                                    <div class="d-flex justify-content-between w-100 flex-wrap gap-2">
-                                        <div class="me-2">
-                                            <h6 class="mb-0">ADVT</h6>
-                                            <small class="text-body">Google ADVT</small>
-                                        </div>
-                                        <div class="d-flex align-items-center">
-                                            <p class="mb-0">2.15k</p>
-                                            <div class="ms-4 badge bg-label-success">+9.1%</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="d-flex align-items-center">
-                                    <div class="badge bg-label-secondary text-body p-2 me-4 rounded">
-                                        <i class="ti ti-star ti-md"></i>
-                                    </div>
-                                    <div class="d-flex justify-content-between w-100 flex-wrap gap-2">
-                                        <div class="me-2">
-                                            <h6 class="mb-0">Other</h6>
-                                            <small class="text-body">Many Sources</small>
-                                        </div>
-                                        <div class="d-flex align-items-center">
-                                            <p class="mb-0">12.5k</p>
-                                            <div class="ms-4 badge bg-label-success">+6.2%</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <!--/ Source Visit -->
-
-            <!-- Projects table -->
-            <div class="col-xxl-8">
-                <div class="card">
-                    <div class="card-datatable table-responsive">
-                        <table class="datatables-projects table table-sm">
-                            <thead>
-                            <tr>
-                                <th></th>
-                                <th></th>
-                                <th>Project</th>
-                                <th>Leader</th>
-                                <th>Team</th>
-                                <th class="w-px-200">Progress</th>
-                                <th>Action</th>
-                            </tr>
-                            </thead>
-                        </table>
-                    </div>
-                </div>
-            </div>
-            <!--/ Projects table -->
+{{--        <!-- Source Visit -->--}}
+{{--        <div class="col-xxl-4 col-xl-6 col-lg-12">--}}
+{{--            <div class="card h-100">--}}
+{{--                <div class="card-header d-flex justify-content-between">--}}
+{{--                    <div class="card-title mb-0">--}}
+{{--                        <h5 class="mb-1">Source Visits</h5>--}}
+{{--                        <p class="card-subtitle">38.4k Visitors</p>--}}
+{{--                    </div>--}}
+{{--                    <div class="dropdown">--}}
+{{--                        <button--}}
+{{--                            class="btn btn-text-secondary rounded-pill text-muted border-0 p-2 me-n1"--}}
+{{--                            type="button"--}}
+{{--                            id="sourceVisits"--}}
+{{--                            data-bs-toggle="dropdown"--}}
+{{--                            aria-haspopup="true"--}}
+{{--                            aria-expanded="false">--}}
+{{--                            <i class="ti ti-dots-vertical ti-md text-muted"></i>--}}
+{{--                        </button>--}}
+{{--                        <div class="dropdown-menu dropdown-menu-end" aria-labelledby="sourceVisits">--}}
+{{--                            <a class="dropdown-item" href="javascript:void(0);">Refresh</a>--}}
+{{--                            <a class="dropdown-item" href="javascript:void(0);">Download</a>--}}
+{{--                            <a class="dropdown-item" href="javascript:void(0);">View All</a>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
+{{--                </div>--}}
+{{--                <div class="card-body">--}}
+{{--                    <ul class="list-unstyled mb-0">--}}
+{{--                        <li class="mb-6">--}}
+{{--                            <div class="d-flex align-items-center">--}}
+{{--                                <div class="badge bg-label-secondary text-body p-2 me-4 rounded">--}}
+{{--                                    <i class="ti ti-shadow ti-md"></i>--}}
+{{--                                </div>--}}
+{{--                                <div class="d-flex justify-content-between w-100 flex-wrap gap-2">--}}
+{{--                                    <div class="me-2">--}}
+{{--                                        <h6 class="mb-0">Direct Source</h6>--}}
+{{--                                        <small class="text-body">Direct link click</small>--}}
+{{--                                    </div>--}}
+{{--                                    <div class="d-flex align-items-center">--}}
+{{--                                        <p class="mb-0">1.2k</p>--}}
+{{--                                        <div class="ms-4 badge bg-label-success">+4.2%</div>--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        </li>--}}
+{{--                        <li class="mb-6">--}}
+{{--                            <div class="d-flex align-items-center">--}}
+{{--                                <div class="badge bg-label-secondary text-body p-2 me-4 rounded">--}}
+{{--                                    <i class="ti ti-globe ti-md"></i>--}}
+{{--                                </div>--}}
+{{--                                <div class="d-flex justify-content-between w-100 flex-wrap gap-2">--}}
+{{--                                    <div class="me-2">--}}
+{{--                                        <h6 class="mb-0">Social Network</h6>--}}
+{{--                                        <small class="text-body">Social Channels</small>--}}
+{{--                                    </div>--}}
+{{--                                    <div class="d-flex align-items-center">--}}
+{{--                                        <p class="mb-0">31.5k</p>--}}
+{{--                                        <div class="ms-4 badge bg-label-success">+8.2%</div>--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        </li>--}}
+{{--                        <li class="mb-6">--}}
+{{--                            <div class="d-flex align-items-center">--}}
+{{--                                <div class="badge bg-label-secondary text-body p-2 me-4 rounded">--}}
+{{--                                    <i class="ti ti-mail ti-md"></i>--}}
+{{--                                </div>--}}
+{{--                                <div class="d-flex justify-content-between w-100 flex-wrap gap-2">--}}
+{{--                                    <div class="me-2">--}}
+{{--                                        <h6 class="mb-0">Email Newsletter</h6>--}}
+{{--                                        <small class="text-body">Mail Campaigns</small>--}}
+{{--                                    </div>--}}
+{{--                                    <div class="d-flex align-items-center">--}}
+{{--                                        <p class="mb-0">893</p>--}}
+{{--                                        <div class="ms-4 badge bg-label-success">+2.4%</div>--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        </li>--}}
+{{--                        <li class="mb-6">--}}
+{{--                            <div class="d-flex align-items-center">--}}
+{{--                                <div class="badge bg-label-secondary text-body p-2 me-4 rounded">--}}
+{{--                                    <i class="ti ti-external-link ti-md"></i>--}}
+{{--                                </div>--}}
+{{--                                <div class="d-flex justify-content-between w-100 flex-wrap gap-2">--}}
+{{--                                    <div class="me-2">--}}
+{{--                                        <h6 class="mb-0">Referrals</h6>--}}
+{{--                                        <small class="text-body">Impact Radius Visits</small>--}}
+{{--                                    </div>--}}
+{{--                                    <div class="d-flex align-items-center">--}}
+{{--                                        <p class="mb-0">342</p>--}}
+{{--                                        <div class="ms-4 badge bg-label-danger">-0.4%</div>--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        </li>--}}
+{{--                        <li class="mb-6">--}}
+{{--                            <div class="d-flex align-items-center">--}}
+{{--                                <div class="badge bg-label-secondary text-body p-2 me-4 rounded">--}}
+{{--                                    <i class="ti ti-ad ti-md"></i>--}}
+{{--                                </div>--}}
+{{--                                <div class="d-flex justify-content-between w-100 flex-wrap gap-2">--}}
+{{--                                    <div class="me-2">--}}
+{{--                                        <h6 class="mb-0">ADVT</h6>--}}
+{{--                                        <small class="text-body">Google ADVT</small>--}}
+{{--                                    </div>--}}
+{{--                                    <div class="d-flex align-items-center">--}}
+{{--                                        <p class="mb-0">2.15k</p>--}}
+{{--                                        <div class="ms-4 badge bg-label-success">+9.1%</div>--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        </li>--}}
+{{--                        <li>--}}
+{{--                            <div class="d-flex align-items-center">--}}
+{{--                                <div class="badge bg-label-secondary text-body p-2 me-4 rounded">--}}
+{{--                                    <i class="ti ti-star ti-md"></i>--}}
+{{--                                </div>--}}
+{{--                                <div class="d-flex justify-content-between w-100 flex-wrap gap-2">--}}
+{{--                                    <div class="me-2">--}}
+{{--                                        <h6 class="mb-0">Other</h6>--}}
+{{--                                        <small class="text-body">Many Sources</small>--}}
+{{--                                    </div>--}}
+{{--                                    <div class="d-flex align-items-center">--}}
+{{--                                        <p class="mb-0">12.5k</p>--}}
+{{--                                        <div class="ms-4 badge bg-label-success">+6.2%</div>--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        </li>--}}
+{{--                    </ul>--}}
+{{--                </div>--}}
+{{--            </div>--}}
+{{--        </div>--}}
+{{--        <!--/ Source Visit -->--}}
         </div>
     <!-- / Content -->
 @endsection
@@ -1365,236 +1345,6 @@
                 totalEarningChart.render();
             }
 
-            //  For Datatable
-            // --------------------------------------------------------------------
-            var dt_projects_table = $('.datatables-projects');
-
-            if (dt_projects_table.length) {
-                var dt_project = dt_projects_table.DataTable({
-                    ajax: assetsPath + 'json/user-profile.json',
-                    columns: [
-                        { data: '' },
-                        { data: 'id' },
-                        { data: 'project_name' },
-                        { data: 'project_leader' },
-                        { data: '' },
-                        { data: 'status' },
-                        { data: '' }
-                    ],
-                    columnDefs: [
-                        {
-                            // For Responsive
-                            className: 'control',
-                            searchable: false,
-                            orderable: false,
-                            responsivePriority: 2,
-                            targets: 0,
-                            render: function (data, type, full, meta) {
-                                return '';
-                            }
-                        },
-                        {
-                            // For Checkboxes
-                            targets: 1,
-                            orderable: false,
-                            searchable: false,
-                            responsivePriority: 3,
-                            checkboxes: true,
-                            render: function () {
-                                return '<input type="checkbox" class="dt-checkboxes form-check-input">';
-                            },
-                            checkboxes: {
-                                selectAllRender: '<input type="checkbox" class="form-check-input">'
-                            }
-                        },
-                        {
-                            // Avatar image/badge, Name and post
-                            targets: 2,
-                            responsivePriority: 4,
-                            render: function (data, type, full, meta) {
-                                var $user_img = full['project_img'],
-                                    $name = full['project_name'],
-                                    $date = full['date'];
-                                if ($user_img) {
-                                    // For Avatar image
-                                    var $output =
-                                        '<img src="' + assetsPath + 'img/icons/brands/' + $user_img + '" alt="Avatar" class="rounded-circle">';
-                                } else {
-                                    // For Avatar badge
-                                    var stateNum = Math.floor(Math.random() * 6);
-                                    var states = ['success', 'danger', 'warning', 'info', 'primary', 'secondary'];
-                                    var $state = states[stateNum],
-                                        $name = full['project_name'],
-                                        $initials = $name.match(/\b\w/g) || [];
-                                    $initials = (($initials.shift() || '') + ($initials.pop() || '')).toUpperCase();
-                                    $output = '<span class="avatar-initial rounded-circle bg-label-' + $state + '">' + $initials + '</span>';
-                                }
-                                // Creates full output for row
-                                var $row_output =
-                                    '<div class="d-flex justify-content-left align-items-center">' +
-                                    '<div class="avatar-wrapper">' +
-                                    '<div class="avatar avatar-sm me-3">' +
-                                    $output +
-                                    '</div>' +
-                                    '</div>' +
-                                    '<div class="d-flex flex-column">' +
-                                    '<h6 class="text-truncate mb-0">' +
-                                    $name +
-                                    '</h6>' +
-                                    '<small class="text-truncate">' +
-                                    $date +
-                                    '</small>' +
-                                    '</div>' +
-                                    '</div>';
-                                return $row_output;
-                            }
-                        },
-                        {
-                            // Task
-                            targets: 3,
-                            render: function (data, type, full, meta) {
-                                var $task = full['project_leader'];
-                                return '<span class="text-heading">' + $task + '</span>';
-                            }
-                        },
-                        {
-                            // Teams
-                            targets: 4,
-                            orderable: false,
-                            searchable: false,
-                            render: function (data, type, full, meta) {
-                                var $team = full['team'],
-                                    $team_item = '',
-                                    $team_count = 0;
-                                for (var i = 0; i < $team.length; i++) {
-                                    $team_item +=
-                                        '<li data-bs-toggle="tooltip" data-popup="tooltip-custom" data-bs-placement="top" title="Kim Karlos" class="avatar avatar-sm pull-up">' +
-                                        '<img class="rounded-circle" src="' +
-                                        assetsPath +
-                                        'img/avatars/' +
-                                        $team[i] +
-                                        '"  alt="Avatar">' +
-                                        '</li>';
-                                    $team_count++;
-                                    if ($team_count > 2) break;
-                                }
-                                if ($team_count > 2) {
-                                    var $remainingAvatars = $team.length - 3;
-                                    if ($remainingAvatars > 0) {
-                                        $team_item +=
-                                            '<li class="avatar avatar-sm">' +
-                                            '<span class="avatar-initial rounded-circle pull-up text-heading" data-bs-toggle="tooltip" data-bs-placement="top" title="' +
-                                            $remainingAvatars +
-                                            ' more">+' +
-                                            $remainingAvatars +
-                                            '</span >' +
-                                            '</li>';
-                                    }
-                                }
-                                var $team_output =
-                                    '<div class="d-flex align-items-center">' +
-                                    '<ul class="list-unstyled d-flex align-items-center avatar-group mb-0 z-2">' +
-                                    $team_item +
-                                    '</ul>' +
-                                    '</div>';
-                                return $team_output;
-                            }
-                        },
-                        {
-                            // Label
-                            targets: -2,
-                            render: function (data, type, full, meta) {
-                                var $status_number = full['status'];
-                                return (
-                                    '<div class="d-flex align-items-center">' +
-                                    '<div class="progress w-100 me-3" style="height: 6px;">' +
-                                    '<div class="progress-bar" style="width: ' +
-                                    $status_number +
-                                    '" aria-valuenow="' +
-                                    $status_number +
-                                    '" aria-valuemin="0" aria-valuemax="100"></div>' +
-                                    '</div>' +
-                                    '<span class="text-heading">' +
-                                    $status_number +
-                                    '</span></div>'
-                                );
-                            }
-                        },
-                        {
-                            // Actions
-                            targets: -1,
-                            searchable: false,
-                            title: 'Action',
-                            orderable: false,
-                            render: function (data, type, full, meta) {
-                                return (
-                                    '<div class="d-inline-block">' +
-                                    '<a href="javascript:;" class="btn btn-icon btn-text-secondary waves-effect waves-light rounded-pill dropdown-toggle hide-arrow" data-bs-toggle="dropdown"><i class="ti ti-dots-vertical ti-md"></i></a>' +
-                                    '<div class="dropdown-menu dropdown-menu-end m-0">' +
-                                    '<a href="javascript:;" class="dropdown-item">Details</a>' +
-                                    '<a href="javascript:;" class="dropdown-item">Archive</a>' +
-                                    '<div class="dropdown-divider"></div>' +
-                                    '<a href="javascript:;" class="dropdown-item text-danger delete-record">Delete</a>' +
-                                    '</div>' +
-                                    '</div>'
-                                );
-                            }
-                        }
-                    ],
-                    order: [[2, 'desc']],
-                    dom: '<"card-header pb-0 pt-sm-0"<"head-label text-center"><"d-flex justify-content-center justify-content-md-end"f>>t<"row mx-2"<"col-sm-12 col-md-6"i><"col-sm-12 col-md-6"p>>',
-                    displayLength: 5,
-                    lengthMenu: [5, 10, 25, 50, 75, 100],
-                    language: {
-                        search: '',
-                        searchPlaceholder: 'Search Project',
-                        paginate: {
-                            next: '<i class="ti ti-chevron-right ti-sm"></i>',
-                            previous: '<i class="ti ti-chevron-left ti-sm"></i>'
-                        }
-                    },
-                    responsive: {
-                        details: {
-                            display: $.fn.dataTable.Responsive.display.modal({
-                                header: function (row) {
-                                    var data = row.data();
-                                    return 'Details of "' + data['project_name'] + '" Project';
-                                }
-                            }),
-                            type: 'column',
-                            renderer: function (api, rowIdx, columns) {
-                                var data = $.map(columns, function (col, i) {
-                                    return col.title !== '' // ? Do not show row in modal popup if title is blank (for check box)
-                                        ? '<tr data-dt-row="' +
-                                        col.rowIndex +
-                                        '" data-dt-column="' +
-                                        col.columnIndex +
-                                        '">' +
-                                        '<td>' +
-                                        col.title +
-                                        ':' +
-                                        '</td> ' +
-                                        '<td>' +
-                                        col.data +
-                                        '</td>' +
-                                        '</tr>'
-                                        : '';
-                                }).join('');
-
-                                return data ? $('<table class="table"/><tbody />').append(data) : false;
-                            }
-                        }
-                    }
-                });
-                $('div.head-label').html('<h5 class="card-title mb-0">Project List</h5>');
-            }
-
-            // Filter form control to default size
-            // ? setTimeout used for multilingual table initialization
-            setTimeout(() => {
-                $('.dataTables_filter .form-control').removeClass('form-control-sm');
-                $('.dataTables_length .form-select').removeClass('form-select-sm');
-            }, 300);
         })();
     </script>
 
