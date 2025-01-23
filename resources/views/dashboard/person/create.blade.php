@@ -309,9 +309,10 @@
                                 <select class="select2" id="zone" name="zone">
                                     <option label=" "></option>
                                     @foreach($zones as $zone)
-                                    <option value="{{ $zone->id }}">{{ $zone->name }}  - {{ $zone->area->name }}</option>
+                                        <option value="{{ $zone->id }}">{{ $zone->name }}  - {{ $zone->area->name }}</option>
                                     @endforeach
                                 </select>
+                                <small> عليك فتح مربع جديد اذا غير موجود <a href="{{ route('zones.index') }}"> اضافة مربع جديد</a> </small>
                             </div>
 
 
