@@ -57,7 +57,7 @@ return [
             ],
             [
                 'label' => 'المربعات السكنية',
-                'route' => '',
+                'route' => 'zones.index',
             ],
         ],
     ],

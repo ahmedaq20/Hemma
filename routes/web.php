@@ -98,6 +98,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/areas/{id}/users', [\App\Http\Controllers\AreaController::class, 'users'])
         ->name('areas.show.users');
 
+    Route::get('/zones', [\App\Http\Controllers\ZoneController::class, 'index'])
+        ->name('zones.index');
+    Route::post('/zones/store', [\App\Http\Controllers\ZoneController::class, 'store'])
+        ->name('zones.store');
+
+
 
     Route::get('partners', [\App\Http\Controllers\PartnerController::class, 'index'])
         ->name('partners.index');
