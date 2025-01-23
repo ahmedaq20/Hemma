@@ -293,18 +293,24 @@
                                     class="form-control"
                                     placeholder="المفوض" />
                             </div>
+
+                            @php
+                                if (!\Illuminate\Support\Facades\Auth::user()->hasRole('مدير النظام'))
+                                {
+                                    $zones = \App\Models\Zone::where('area_id', Auth::user()->area_id)->get();
+                                }else{
+                                    $zones = \App\Models\Zone::all();
+                                }
+                             @endphp
+
+
                             <div class="col-sm-4">
                                 <label class="form-label" for="zone">المربع</label>
                                 <select class="select2" id="zone" name="zone">
                                     <option label=" "></option>
-                                    <option value="1">1</option>
-                                    <option value="2">2</option>
-                                    <option value="3">3</option>
-                                    <option value="4">4</option>
-                                    <option value="5">5</option>
-                                    <option value="6">6</option>
-                                    <option value="7">7</option>
-                                    <option value="8">8</option>
+                                    @foreach($zones as $zone)
+                                    <option value="{{ $zone->id }}">{{ $zone->name }}  - {{ $zone->area->name }}</option>
+                                    @endforeach
                                 </select>
                             </div>
 

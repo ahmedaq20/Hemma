@@ -18,4 +18,9 @@ class Zone extends Model
         'delegate_name',
         'area_id',
     ];
+
+    public function area()
+    {
+        return $this->belongsTo(\App\Models\Area::class, 'area_id', 'id');
+    }
 }
