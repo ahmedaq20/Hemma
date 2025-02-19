@@ -105,7 +105,7 @@ class PersonController
             'wife_id_number4' => 'nullable|string',
             'male_number' => 'required|nullable|numeric',
             'female_number' => 'required|nullable|numeric',
-            'zone' => 'required|integer|in:1,2,3,4,5,6,7,8',
+            'zone' => 'required|integer',
             'damage_type' => 'required|in:partial,total'
         ]);
 
@@ -227,7 +227,7 @@ class PersonController
             'wife_id_number4' => 'nullable|string',
             'male_number' => 'required|nullable|numeric',
             'female_number' => 'required|nullable|numeric',
-            'zone' => 'required|integer|in:1,2,3,4,5,6,7,8',
+            'zone' => 'required|integer',
             'damage_type' => 'required|in:partial,total'
         ]);
 
