@@ -105,7 +105,8 @@ class PersonController
             'wife_id_number4' => 'nullable|string',
             'male_number' => 'required|nullable|numeric',
             'female_number' => 'required|nullable|numeric',
-            'zone' => 'required|integer|in:1,2,3,4,5,6,7,8'
+            'zone' => 'required|integer|in:1,2,3,4,5,6,7,8',
+            'damage_type' => 'required|in:partial,total'
         ]);
 
         $idNumber = $request->input('id_number');
@@ -147,6 +148,7 @@ class PersonController
         $address = \Illuminate\Support\Facades\DB::table('gov')->where('id_gov', $person[0]->gov_id)->get('name_gov')[0]->name_gov . " - " . $person[0]->live;
 
 
+
         $person = Person::create([
             'id_number' => $request->id_number,
 			'f_name' => $person[0]->fname,
@@ -174,6 +176,7 @@ class PersonController
             'male_number' => $request->male_number,
             'female_number' => $request->female_number,
             'zone' => $request->zone,
+            'damage_type' => $request->damage_type,
         ]);
 
 
@@ -224,7 +227,8 @@ class PersonController
             'wife_id_number4' => 'nullable|string',
             'male_number' => 'required|nullable|numeric',
             'female_number' => 'required|nullable|numeric',
-            'zone' => 'required|integer|in:1,2,3,4,5,6,7,8'
+            'zone' => 'required|integer|in:1,2,3,4,5,6,7,8',
+            'damage_type' => 'required|in:partial,total'
         ]);
 
         if ($request->social_status == 'married' && $request->wife_id_number == null){

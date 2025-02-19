@@ -236,7 +236,7 @@
                         </div>
                         <div class="row g-6">
 
-                            <div class="col-sm-6">
+                            <div class="col-sm-6 col-md-4">
                                 <label class="form-label" for="phone">رقم الهاتف</label>
                                 <input
                                     type="text"
@@ -246,21 +246,7 @@
                                     placeholder="0599999999" />
                             </div>
 
-{{--                            @if (\Illuminate\Support\Facades\Auth::user()->hasRole('مدير النظام'))--}}
-{{--                                <div class="col-sm-6">--}}
-{{--                                    <label class="form-label" for="area_id">المنطقة</label>--}}
-{{--                                    <select class="select2" id="area_id" name="area_id">--}}
-{{--                                        <option label=" "></option>--}}
-{{--                                        @foreach($areas as $area)--}}
-{{--                                            <option value="{{ $area->id }}">{{ $area->name }}</option>--}}
-{{--                                        @endforeach--}}
-{{--                                    </select>--}}
-{{--                                </div>--}}
-{{--                            @else--}}
-{{--                                <input type="hidden" id="area_id" name="area_id" value="{{ \Illuminate\Support\Facades\Auth::user()->area_id }}">--}}
-{{--                            @endif--}}
-
-                            <div class="col-sm-6">
+                            <div class="col-sm-6 col-md-4">
                                 <label class="form-label" for="area_id">المنطقة</label>
                                 <select class="select2" id="area_id" name="area_id"
                                         @if (!\Illuminate\Support\Facades\Auth::user()->hasRole('مدير النظام')) disabled @endif>
@@ -272,8 +258,19 @@
                                         </option>
                                     @endforeach
                                 </select>
+                                @if (!\Illuminate\Support\Facades\Auth::user()->hasRole('مدير النظام'))
+                                    <input type="hidden" name="area_id" value="{{ \Illuminate\Support\Facades\Auth::user()->area_id }}">
+                                @endif
                             </div>
 
+                            <div class="col-sm-4">
+                                <label class="form-label" for="damage_type">نوع الضرر</label>
+                                <select class="select2" id="damage_type" name="damage_type">
+                                    <option label=" "></option>
+                                    <option value="total">هدم كلي</option>
+                                    <option value="partial">ضرر جزئي قابل للسكن</option>
+                                </select>
+                            </div>
 
                             <div class="col-sm-4">
                                 <label class="form-label" for="residence">الاقامة</label>
