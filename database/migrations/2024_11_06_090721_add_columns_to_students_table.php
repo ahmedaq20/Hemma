@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('students', function (Blueprint $table) {
+        Schema::table('student', function (Blueprint $table) {
             $table->string('name_en')->after('name')->nullable();
             $table->string('last_address')->after('phone')->nullable();
             $table->string('new_address')->after('last_address')->nullable();
