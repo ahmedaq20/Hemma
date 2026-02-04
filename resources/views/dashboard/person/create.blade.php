@@ -157,6 +157,7 @@
                                     id="family_number"
                                     name="family_number"
                                     class="form-control"
+                                    value="0"
                                     placeholder="0" />
                             </div>
                             <div class="col-sm-4">
@@ -166,6 +167,7 @@
                                     id="male_number"
                                     name="male_number"
                                     class="form-control"
+                                    value="0"
                                     placeholder="0" />
                             </div>
                             <div class="col-sm-4">
@@ -175,6 +177,7 @@
                                     id="female_number"
                                     name="female_number"
                                     class="form-control"
+                                    value="0"
                                     placeholder="0" />
                             </div>
 
@@ -185,6 +188,7 @@
                                     id="number_of_children_0_2"
                                     name="number_of_children_0_2"
                                     class="form-control"
+                                    value="0"
                                     placeholder="0" />
                             </div>
                             <div class="col-sm-3">
@@ -194,6 +198,7 @@
                                     id="number_of_children_2_6"
                                     name="number_of_children_2_6"
                                     class="form-control"
+                                    value="0"
                                     placeholder="0" />
                             </div>
                             <div class="col-sm-3">
@@ -203,6 +208,7 @@
                                     id="number_of_children_6_18"
                                     name="number_of_children_6_18"
                                     class="form-control"
+                                    value="0"
                                     placeholder="0" />
                             </div>
                             <div class="col-sm-3">
@@ -211,6 +217,7 @@
                                     type="number"
                                     id="older_number"
                                     name="older_number"
+                                    value="0"
                                     class="form-control"
                                     placeholder="0" />
                             </div>
