@@ -102,7 +102,7 @@ class addUsersSeeder extends Seeder
                 'username' => $username,
                 'phone' => '0000000000',
                 'area_id' => $area_id,
-                'email' => $username. '@almawasi-ass.com',
+                'email' => $username. '@massarpal.org',
                 'password' => bcrypt('12345')
             ]);
 
