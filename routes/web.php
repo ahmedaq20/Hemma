@@ -160,16 +160,31 @@ Route::middleware('auth')->group(function () {
         $person = \Illuminate\Support\Facades\DB::select("SELECT * FROM sgaza WHERE id = ?", [$id]);
 
         if (!empty($person)) {
+            $personR = $person[0];
+
+            // Pre-fetch birth place
+            $regResult = \Illuminate\Support\Facades\DB::table('reg')->where('id_reg', $personR->CI_BIRTH_CD)->first();
+            $personR->birth_place = $regResult ? $regResult->name_reg : '--';
+
+            // Pre-fetch residence
+            $govResult = \Illuminate\Support\Facades\DB::table('gov')->where('id_gov', $personR->gov_id)->first();
+            $personR->gov_name = $govResult ? $govResult->name_gov : '--';
+
             $relation = DB::table('sgaza as s')
                 ->leftJoin('relations as r', 'r.CF_ID_RELATIVE', '=', 's.id')
                 ->select(
                     's.*',
                     'r.CF_RELATIVE_CD as relation_mumber',
                 )
-                ->where('r.CF_ID_NUM', $person[0]->id)
+                ->where('r.CF_ID_NUM', $personR->id)
                 ->get();
 
-            $personR = $person[0];
+            // Pre-fetch gov names for relations
+            foreach ($relation as $r) {
+                $govResult = \Illuminate\Support\Facades\DB::table('gov')->where('id_gov', $r->gov_id)->first();
+                $r->gov_name = $govResult ? $govResult->name_gov : '--';
+            }
+
             return view('ctz.search', compact('personR', 'relation'));
         } else {
             return view('ctz.search', [
@@ -214,28 +229,25 @@ Route::middleware('auth')->group(function () {
 
 require __DIR__.'/auth.php';
 
-Route::get('create/permission', function () {
-
+Route::middleware('auth')->get('create/permission', function () {
+    if (!\Illuminate\Support\Facades\Auth::user()->hasRole('مدير النظام')) {
+        abort(403);
+    }
 
     $permissionName = request()->p;
     $guardName = 'web';
 
-//dd(\Spatie\Permission\Models\Permission::all());
-    // Check if the permission exists, if not, create it
     if (!\Spatie\Permission\Models\Permission::where('name', $permissionName)->where('guard_name', $guardName)->exists()) {
         \Spatie\Permission\Models\Permission::create(['name' => $permissionName, 'guard_name' => $guardName]);
     }
 
-    // Find the role by name
     $role = \Spatie\Permission\Models\Role::findByName('مدير النظام', $guardName);
-
-    // Give the permission to the role
     $role->givePermissionTo($permissionName);
 
     return 'Permission assigned successfully!';
 });
 
-Route::get('search-json', function (){
+Route::middleware('auth')->get('search-json', function (){
 
     $people = Person::get(['id_number', 'f_name', 's_name', 'g_name', 'l_name'])
         ->map(function ($person) {

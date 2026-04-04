@@ -48,7 +48,13 @@ class MessageController
             'content' => 'string',
         ]);
 
-        $message = Message::create($request->only(['sender_id', 'subject', 'content', 'parent_id']));
+        $content = strip_tags($request->content, '<p><br><b><i><u><strong><em><ul><ol><li><h1><h2><h3><h4><h5><h6><a><img><table><tr><td><th><thead><tbody><span><div><hr>');
+        $message = Message::create([
+            'sender_id' => $request->sender_id,
+            'subject' => $request->subject,
+            'content' => $content,
+            'parent_id' => $request->parent_id,
+        ]);
 
         // Attach the recipients
         $message->recipients()->attach($request->recipient_id);

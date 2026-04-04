@@ -23,4 +23,9 @@ class Zone extends Model
     {
         return $this->belongsTo(\App\Models\Area::class, 'area_id', 'id');
     }
+
+    public function persons()
+    {
+        return $this->hasMany(\App\Models\Person::class, 'zone_id');
+    }
 }

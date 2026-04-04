@@ -97,6 +97,8 @@ class StudentController
             ], 422);
         }
 
+        $room = Room::findOrFail($room_id);
+
         foreach ($newStudents as $student) {
             Student::create([
                 "id_number" => $student['id_number'],
@@ -114,9 +116,7 @@ class StudentController
                 'school_id' => $school_id,
             ]);
 
-            $room = Room::findOrFail($room_id);
             ++$room->number_of_students;
-            $room->save();
 
             if ($room->number_of_students > 30) {
                 $room->status = 'closed';
@@ -124,17 +124,18 @@ class StudentController
                 break;
             }
         }
+
+        $room->save();
         return response()->json(['success' => 'Done Successfully']) ;
 
     }
 
     public function showStudents($id)
     {
+        $room = Room::findOrFail($id);
         $students = Student::where('room_id', $id)->get();
-        $school = $students->first()->school;
-        $room = $students->first()->room;
+        $school = $room->school;
 
-//        dd($students->first()->school);
         return view('dashboard.edu.student.show', compact('students', 'school', 'room'));
     }
 
