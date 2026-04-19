@@ -30,10 +30,12 @@ class PersonController
             $people = Person::with('area:id,name')->orderBy('created_at', 'desc')->get();
             $numberOfAcceptPersons = Person::where('status', 'approved')->count();
             $numberOfPatients = Person::whereNot('health_status', 'good')->count();
-            $notComplete = Person::where('social_status', 'married')
-                ->where('wife_id_number', null)
-                ->orWhere('phone' ,null)
-                ->orWhere('social_status', null)
+            $notComplete = Person::where(function ($query) {
+                    $query->where('social_status', 'married')
+                        ->whereNull('wife_id_number');
+                })
+                ->orWhereNull('phone')
+                ->orWhereNull('social_status')
                 ->count();
         }else{
             $userArea = Auth::user()->area_id;
@@ -45,10 +47,18 @@ class PersonController
                 ->where('area_id', $userArea)
                 ->count();
             $notComplete = Person::where('area_id', $userArea)
-                ->where('social_status', 'married')
-                ->where('wife_id_number', null)
-                ->orWhere('phone' ,null)
-                ->orWhere('social_status', null)
+                ->where(function ($query) {
+                    $query->where('social_status', 'married')
+                        ->whereNull('wife_id_number');
+                })
+                ->orWhere(function ($query) use ($userArea) {
+                    $query->where('area_id', $userArea)
+                        ->whereNull('phone');
+                })
+                ->orWhere(function ($query) use ($userArea) {
+                    $query->where('area_id', $userArea)
+                        ->whereNull('social_status');
+                })
                 ->count();
         }
 
@@ -274,14 +284,20 @@ class PersonController
 
     public function storeFromApi(Request $request){
         $token = DB::table('personal_access_tokens')
-            ->where('token', $request->token) // Replace with your condition to retrieve the token
+            ->where('token', $request->token)
             ->first();
+
+        if ($token === null) {
+            return response()->json([
+                'error' => 'Invalid token',
+                'code' => 401
+            ]);
+        }
 
         $user = User::findOrFail($token->tokenable_id);
         Auth::login($user);
 
-        if (!$token == null) {
-            $rules = [
+        $rules = [
                 'id_number' => 'required|numeric|unique:people,id_number',
                 'family_number' => 'required',
                 'number_of_children_0_2' => 'required|numeric',
@@ -387,14 +403,9 @@ class PersonController
                 'zone' => $request->zone,
             ]);
 
-            return response()->json([
-                'person' => $person,
-                'code' => 200
-            ]);
-        }
-
         return response()->json([
-            'code' => 302
+            'person' => $person,
+            'code' => 200
         ]);
     }
 

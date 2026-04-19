@@ -10,9 +10,8 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Session;
 
 Route::get('/', function () {
-//    return view('home');
-    return redirect('login');
-});
+    return view('welcome');
+})->name('home');
 //Route::get('/donation', function () {
 //    return view('donation');
 //});
@@ -145,61 +144,9 @@ Route::middleware('auth')->group(function () {
     Route::get('ptp/export/{id}', [\App\Http\Controllers\ProjectController::class, 'export'])->name('ptp.export');
 
     // ---------------------------------------------------------------------
-    Route::get('ctz', function (){
-        $personR = null;
-        return view('ctz.search', compact('personR'));
-    })->name('ctz.index');
-
-    Route::get('ctz/result', function (\Illuminate\Http\Request $request){
-        if (!$request->has('id_num')) {
-            return redirect()->route('ctz.index');
-        }
-
-        $id = $request->input('id_num');
-
-        $person = \Illuminate\Support\Facades\DB::select("SELECT * FROM sgaza WHERE id = ?", [$id]);
-
-        if (!empty($person)) {
-            $relation = DB::table('sgaza as s')
-                ->leftJoin('relations as r', 'r.CF_ID_RELATIVE', '=', 's.id')
-                ->select(
-                    's.*',
-                    'r.CF_RELATIVE_CD as relation_mumber',
-                )
-                ->where('r.CF_ID_NUM', $person[0]->id)
-                ->get();
-
-            $personR = $person[0];
-            return view('ctz.search', compact('personR', 'relation'));
-        } else {
-            return view('ctz.search', [
-                'personR' => null,
-                'relation' => null,
-            ]);
-        }
-    })->name('ctz.result');
-
-
-
-
-    Route::post('ctz/result/json', function (\Illuminate\Http\Request $request){
-        $id = $request->input('id_number');
-        $person = \Illuminate\Support\Facades\DB::select("SELECT * FROM sgaza WHERE id = ?", [$id]);
-        if (!empty($person)) {
-            // Retrieve address details
-            $address = \Illuminate\Support\Facades\DB::table('gov')
-                    ->where('id_gov', $person[0]->gov_id)
-                    ->value('name_gov') . " - " . $person[0]->live;
-
-            // Add the address directly to the $person object
-            $person[0]->address = $address;
-
-            return response()->json($person);
-        }
-        return response()->json($person);
-    })->name('ctz.result.json');
-
-
+    Route::get('ctz', [\App\Http\Controllers\CtzController::class, 'index'])->name('ctz.index');
+    Route::get('ctz/result', [\App\Http\Controllers\CtzController::class, 'result'])->name('ctz.result');
+    Route::post('ctz/result/json', [\App\Http\Controllers\CtzController::class, 'resultJson'])->name('ctz.result.json');
     // ---------------------------------------------------------------------
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -214,28 +161,25 @@ Route::middleware('auth')->group(function () {
 
 require __DIR__.'/auth.php';
 
-Route::get('create/permission', function () {
-
+Route::middleware('auth')->get('create/permission', function () {
+    if (!\Illuminate\Support\Facades\Auth::user()->hasRole('مدير النظام')) {
+        abort(403);
+    }
 
     $permissionName = request()->p;
     $guardName = 'web';
 
-//dd(\Spatie\Permission\Models\Permission::all());
-    // Check if the permission exists, if not, create it
     if (!\Spatie\Permission\Models\Permission::where('name', $permissionName)->where('guard_name', $guardName)->exists()) {
         \Spatie\Permission\Models\Permission::create(['name' => $permissionName, 'guard_name' => $guardName]);
     }
 
-    // Find the role by name
     $role = \Spatie\Permission\Models\Role::findByName('مدير النظام', $guardName);
-
-    // Give the permission to the role
     $role->givePermissionTo($permissionName);
 
     return 'Permission assigned successfully!';
 });
 
-Route::get('search-json', function (){
+Route::middleware('auth')->get('search-json', function (){
 
     $people = Person::get(['id_number', 'f_name', 's_name', 'g_name', 'l_name'])
         ->map(function ($person) {

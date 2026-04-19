@@ -18,8 +18,8 @@ class Message extends Model
         'read_at',
     ];
 
-    protected $dates = [
-        'read_at',
+    protected $casts = [
+        'read_at' => 'datetime',
     ];
 
     public function sender()

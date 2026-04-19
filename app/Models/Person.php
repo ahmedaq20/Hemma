@@ -60,6 +60,16 @@ class Person extends Model
         return $this->belongsTo(\App\Models\Area::class, 'area_id', 'id');
     }
 
+    public function creator()
+    {
+        return $this->belongsTo(\App\Models\User::class, 'created_by');
+    }
+
+    public function zone()
+    {
+        return $this->belongsTo(\App\Models\Zone::class, 'zone_id');
+    }
+
     public function projects()
     {
         return $this->belongsToMany(Project::class, 'projects_persons', 'person_id', 'project_id')

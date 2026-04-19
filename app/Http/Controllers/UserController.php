@@ -34,7 +34,7 @@ class UserController
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'username' => ['required', 'max:15', 'string', 'unique:' . User::class],
-            'password' => ['required'],
+            'password' => ['required', 'string', 'min:8'],
             'area_id' => 'required|exists:areas,id',
             'phone' => 'required|numeric',
             'roles' => 'required|array',
@@ -108,7 +108,7 @@ class UserController
         $user = User::where('username', $username)
             ->first();
 
-        if (!$user == null && Hash::check($request->password, $user->password)) {
+        if ($user !== null && Hash::check($request->password, $user->password)) {
             Auth::login($user);
 
             $token = DB::table('personal_access_tokens')

@@ -45,15 +45,11 @@
                         </div>
                         <div class="row">
                             <p class="card-text col">تاريخ الميلاد: {{ $personR->dob }}</p>
-                            @php
-                                $result = \Illuminate\Support\Facades\DB::table('reg')->where('id_reg', $personR->CI_BIRTH_CD)->get('name_reg');
-                                $reg = $result->isNotEmpty() ? $result[0]->name_reg : '--';
-                            @endphp
-                            <p class="card-text col">مكان الولادة: {{ $reg }}</p>
+                            <p class="card-text col">مكان الولادة: {{ $personR->birth_place }}</p>
                         </div>
                         <div class="row">
                             <p class="card-text col">مكان
-                                السكن: {{ \Illuminate\Support\Facades\DB::table('gov')->where('id_gov', $personR->gov_id)->get('name_gov')[0]->name_gov }}
+                                السكن: {{ $personR->gov_name }}
                                 - {{ $personR->live }}</p>
                             <p class="card-text col"> الجنس:
                                 @if($personR->gender == 1)
@@ -145,7 +141,7 @@
                                                 @endif
                                             </p>
                                             <p class="card-text col">مكان
-                                                السكن: {{ \Illuminate\Support\Facades\DB::table('gov')->where('id_gov', $r->gov_id)->get('name_gov')[0]->name_gov }}
+                                                السكن: {{ $r->gov_name }}
                                                 - {{ $r->live }}</p>
 
                                         </div>
