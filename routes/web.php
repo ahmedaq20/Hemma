@@ -108,6 +108,12 @@ Route::middleware('auth')->group(function () {
         ->name('partners.index');
     Route::get('api/all-partners', [\App\Http\Controllers\PartnerController::class, 'getPartnerJson'])
         ->name('partners.json');
+    Route::post('partners/store', [\App\Http\Controllers\PartnerController::class, 'store'])
+        ->name('partners.store');
+    Route::post('partners/{id}/update', [\App\Http\Controllers\PartnerController::class, 'update'])
+        ->name('partners.update');
+    Route::delete('partners/{id}', [\App\Http\Controllers\PartnerController::class, 'destroy'])
+        ->name('partners.destroy');
 
     // End New Routes
 
