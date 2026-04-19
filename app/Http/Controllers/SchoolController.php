@@ -42,6 +42,11 @@ class SchoolController
     public function show($id)
     {
         $school = School::findOrFail($id);
+
+        if (!Auth::user()->hasRole('مدير النظام') && $school->user_id !== Auth::id()) {
+            abort(403);
+        }
+
         $rooms = Room::where('school_id', $id)->get();
         return view('dashboard.edu.school.details.overview', compact('school', 'rooms'));
     }
@@ -74,7 +79,13 @@ class SchoolController
 
     public function destroy($id): JsonResponse
     {
-        School::findOrFail($id)->delete();
+        $school = School::findOrFail($id);
+
+        if (!Auth::user()->hasRole('مدير النظام') && $school->user_id !== Auth::id()) {
+            abort(403);
+        }
+
+        $school->delete();
         return response()->json(['success' => 'تم حذف بنجاح']);
     }
 }

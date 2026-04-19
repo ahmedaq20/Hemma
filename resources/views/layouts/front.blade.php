@@ -220,7 +220,7 @@
                 <div class="footer-item">
                     <div class="footer-logo">
                         <a class="logo" href="#">
-                            <img src="assets/front/img/logo-large.png" style="width: 90%;" alt="Logo" />
+                            <img src="{{ asset('assets/front/img/logo-large.png') }}" style="width: 90%;" alt="Logo" />
                         </a>
                         <p>
                             تسعى الجمعية أن تكون مؤسسة رائدة  في مجال العمل الخيري بمفهوم علمي  ، لها فلسفتها ومنهجها الخاص في أداء رسالتها الإنسانية  التي من خلالها  تحقق الأهداف التنموية التي تنهض بالمجتمع  وتبني قدراته

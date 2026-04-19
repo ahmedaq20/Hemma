@@ -87,9 +87,10 @@ class MessageController
      */
     public function show(Message $message)
     {
-        $this->markAsRead($message);
+        $this->updateReadTimestamp($message);
         $message->load(['sender', 'recipients', 'attachments']);
-        return view('messages.show', compact('message'));
+        $users = User::get(['id', 'name']);
+        return view('messages.show', compact('message', 'users'));
     }
 
     /**
@@ -163,16 +164,23 @@ class MessageController
         return $html;
     }
 
+    /**
+     * Mark a message as read via HTTP PATCH route.
+     */
     public function markAsRead(Message $message)
     {
+        $this->updateReadTimestamp($message);
+        return redirect()->route('messages.index');
+    }
 
-        $user = Auth::user();
-
+    /**
+     * Internal helper: record the read timestamp for the authenticated user.
+     */
+    private function updateReadTimestamp(Message $message): void
+    {
         DB::table('message_recipients')
             ->where('message_id', $message->id)
-            ->where('recipient_id', $user->id)
+            ->where('recipient_id', Auth::id())
             ->update(['read_at' => now()]);
-
-        return redirect()->route('messages.index');
     }
 }

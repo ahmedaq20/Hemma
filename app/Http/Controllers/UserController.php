@@ -17,7 +17,7 @@ class UserController
 {
     public function index()
     {
-        $users = User::all();
+        $users = User::with(['area:id,name', 'roles:id,name'])->paginate(50);
         $roles = Role::pluck('name', 'name')->all();
         $areas = Area::all();
         return view('dashboard.user.index', compact('users', 'areas', 'roles'));
@@ -70,10 +70,12 @@ class UserController
     public function update(Request $request, User $user)
     {
         $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'phone' => 'required|numeric',
-            'roles' => 'required|array',
-            'roles.*' => 'exists:roles,name',
+            'name'              => ['required', 'string', 'max:255'],
+            'phone'             => 'required|numeric',
+            'roles'             => 'required|array',
+            'roles.*'           => 'exists:roles,name',
+            'password'          => ['nullable', 'string', 'min:8', 'confirmed'],
+            'password_confirmation' => ['nullable', 'string'],
         ]);
 
         if ($request->area_id == 'null'){
@@ -82,11 +84,17 @@ class UserController
             ]);
         }
 
-        $user->update([
-            'name' => $request->name,
+        $updateData = [
+            'name'    => $request->name,
             'area_id' => $request->area_id,
-            'phone' => $request->phone,
-        ]);
+            'phone'   => $request->phone,
+        ];
+
+        if ($request->filled('password')) {
+            $updateData['password'] = Hash::make($request->password);
+        }
+
+        $user->update($updateData);
 
         $user->roles()->detach();
         $user->assignRole($request->roles);
@@ -104,33 +112,28 @@ class UserController
 
     public function getToken(Request $request)
     {
-        $username = $request->username;
-        $user = User::where('username', $username)
-            ->first();
+        $request->validate([
+            'username' => 'required|string',
+            'password' => 'required|string',
+        ]);
+
+        $user = User::where('username', $request->username)->first();
 
         if ($user !== null && Hash::check($request->password, $user->password)) {
-            Auth::login($user);
+            // Revoke all previous tokens and issue a fresh one so the
+            // plaintext token is returned exactly once (never stored).
+            $user->tokens()->delete();
+            $newToken = $user->createToken('api_token');
 
-            $token = DB::table('personal_access_tokens')
-                ->where('tokenable_id', $user->id) // Replace with your condition to retrieve the token
-                ->value('token');
-
-            if (Auth::check()) {
-                return response()->json([
-                    'user' => $user,
-                    'token' => $token,
-                ]);
-            } else {
-                return response()->json([
-                    'error' => 'User authentication failed after login attempt.',
-                    'code' => 401
-                ]);
-            }
-
+            return response()->json([
+                'user' => $user->only(['id', 'name', 'username', 'area_id']),
+                'token' => $newToken->plainTextToken,
+            ]);
         }
+
         return response()->json([
-            'error' => '',
-            'code' => 401
-        ]);
+            'error' => 'بيانات الاعتماد غير صحيحة',
+            'code' => 401,
+        ], 401);
     }
 }

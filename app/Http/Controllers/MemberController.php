@@ -60,10 +60,21 @@ class MemberController
     }
 
     /**
+     * Abort with 403 if the current user does not own this member record.
+     */
+    private function authorizeOwnership(Member $member): void
+    {
+        if (!Auth::user()->hasRole('مدير النظام') && $member->user_id !== Auth::id()) {
+            abort(403);
+        }
+    }
+
+    /**
      * Display the specified resource.
      */
     public function show(Member $member)
     {
+        $this->authorizeOwnership($member);
         return view('members.show', compact('member'));
     }
 
@@ -72,6 +83,7 @@ class MemberController
      */
     public function edit(Member $member)
     {
+        $this->authorizeOwnership($member);
         $users = User::where('area_id', '!=', null)->get();
         return view('members.edit', compact('member', 'users'));
     }
@@ -81,6 +93,7 @@ class MemberController
      */
     public function update(Request $request, Member $member)
     {
+        $this->authorizeOwnership($member);
         $request->validate([
             'name' => 'required|string|max:255',
             'photo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
@@ -112,6 +125,8 @@ class MemberController
      */
     public function destroy(Member $member)
     {
+        $this->authorizeOwnership($member);
+
         if ($member->photo) {
             Storage::disk('public')->delete($member->photo);
         }

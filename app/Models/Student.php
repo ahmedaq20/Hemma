@@ -11,7 +11,12 @@ class Student extends Model
 
     protected $fillable = [
         'name', 'name_en', 'id_number', 'dob', 'old_school', 'last_address', 'new_address', 'phone', 'branch', 'room_id', 'school_id',
-        'gender', 'level'
+        'gender', 'level',
+    ];
+
+    protected $casts = [
+        'dob'   => 'date',
+        'level' => 'integer',
     ];
 
     public function school()

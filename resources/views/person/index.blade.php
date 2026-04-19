@@ -50,7 +50,7 @@
                                                         <label for="area_id" class="form-label">المنطقة</label>
                                                         <select name="area_id" class="form-control" id="area_id"
                                                                 required>
-                                                            @foreach(\App\Models\Area::all() as $area)
+                                                            @foreach($areas ?? \App\Models\Area::all() as $area)
                                                                 <option
                                                                         value="{{ $area->id }}">{{ $area->name }}</option>
                                                             @endforeach

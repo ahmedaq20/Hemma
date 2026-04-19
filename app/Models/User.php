@@ -75,4 +75,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(School::class);
     }
+
+    public function kitchens()
+    {
+        return $this->hasMany(Kitchen::class);
+    }
 }

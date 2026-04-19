@@ -40,6 +40,14 @@ class StudentController
     public function multiCreate($roomId)
     {
         $room = Room::findOrFail($roomId);
+
+        if (!Auth::user()->hasRole('مدير النظام')) {
+            $ownedSchoolIds = School::where('user_id', Auth::id())->pluck('id');
+            if (!$ownedSchoolIds->contains($room->school_id)) {
+                abort(403);
+            }
+        }
+
         return view('dashboard.edu.student.create', compact('room'));
     }
 
@@ -53,27 +61,45 @@ class StudentController
 //            'students.*.school_id' => 'required|exists:schools,id',
 //        ]);
 
-        $level = $request->students[0]['value'];
-        $branch = $request->students[1]['value'];
-        $room_id = $request->students[2]['value'];
-        $school_id = $request->students[3]['value'];
+        // Find metadata fields by name rather than by positional index
+        $findValue = static function (array $items, string $fieldName): mixed {
+            foreach ($items as $item) {
+                if (($item['name'] ?? null) === $fieldName) {
+                    return $item['value'] ?? null;
+                }
+            }
+            return null;
+        };
+
+        $students  = $request->students ?? [];
+        $level     = $findValue($students, 'level');
+        $branch    = $findValue($students, 'branch');
+        $room_id   = $findValue($students, 'room_id');
+        $school_id = $findValue($students, 'school_id');
 
         if ($level === null) {
             return response()->json([
                 'errors' => 'لا يوجد قيمة للمرحلة الدراسية للطلاب',
-            ], 421);
+            ], 422);
         }
 
+        if (!$room_id || !$school_id) {
+            return response()->json([
+                'errors' => 'بيانات الغرفة أو المدرسة مفقودة',
+            ], 422);
+        }
 
         $newStudents = [];
-        $student = $request->students;
-        $length = count($student);
-        for ($i = 4; $i < $length; $i++) {
-            preg_match('/students\[(.+)]\[(.+)]/', $student[$i]['name'], $matches);
-            $studentIndex = $matches[1] ?? null;
-            $studentName = $matches[2] ?? null;
-
-            $newStudents[$studentIndex][$studentName]  =  $student[$i]['value'];
+        $length = count($students);
+        for ($i = 0; $i < $length; $i++) {
+            $name = $students[$i]['name'] ?? '';
+            preg_match('/students\[(.+)]\[(.+)]/', $name, $matches);
+            if (count($matches) < 3) {
+                continue; // skip metadata fields (level, branch, room_id, school_id)
+            }
+            $studentIndex = $matches[1];
+            $studentName  = $matches[2];
+            $newStudents[$studentIndex][$studentName] = $students[$i]['value'];
         }
 
         // Validation rules
@@ -99,40 +125,60 @@ class StudentController
 
         $room = Room::findOrFail($room_id);
 
+        // Ownership check for bulk store
+        if (!Auth::user()->hasRole('مدير النظام')) {
+            $ownedSchoolIds = School::where('user_id', Auth::id())->pluck('id');
+            if (!$ownedSchoolIds->contains((int) $school_id)) {
+                abort(403);
+            }
+        }
+
         foreach ($newStudents as $student) {
+            // Enforce capacity cap before inserting
+            if ($room->number_of_students >= 30) {
+                $room->status = 'closed';
+                break;
+            }
+
             Student::create([
-                "id_number" => $student['id_number'],
-                "name" => $student['name'],
-                "name_en" => $student['name_en'],
-                "dob" => $student['dob'],
-                "phone" => $student['phone'],
-                "old_school" => $student['old_school'],
-                "new_address" => $student['new_address'],
-                "last_address" => $student['last_address'],
-                "gender" => $student['gender'],
-                'branch' => $branch,
-                'level' => $level,
-                'room_id' => $room_id,
-                'school_id' => $school_id,
+                'id_number'   => $student['id_number'],
+                'name'        => $student['name'],
+                'name_en'     => $student['name_en'] ?? null,
+                'dob'         => $student['dob'],
+                'phone'       => $student['phone'] ?? null,
+                'old_school'  => $student['old_school'] ?? null,
+                'new_address' => $student['new_address'] ?? null,
+                'last_address'=> $student['last_address'] ?? null,
+                'gender'      => $student['gender'],
+                'branch'      => $branch,
+                'level'       => $level,
+                'room_id'     => $room_id,
+                'school_id'   => $school_id,
             ]);
 
             ++$room->number_of_students;
 
-            if ($room->number_of_students > 30) {
+            if ($room->number_of_students >= 30) {
                 $room->status = 'closed';
-                $room->save();
-                break;
             }
         }
 
         $room->save();
-        return response()->json(['success' => 'Done Successfully']) ;
+        return response()->json(['success' => 'Done Successfully']);
 
     }
 
     public function showStudents($id)
     {
         $room = Room::findOrFail($id);
+
+        if (!Auth::user()->hasRole('مدير النظام')) {
+            $ownedSchoolIds = School::where('user_id', Auth::id())->pluck('id');
+            if (!$ownedSchoolIds->contains($room->school_id)) {
+                abort(403);
+            }
+        }
+
         $students = Student::where('room_id', $id)->get();
         $school = $room->school;
 
@@ -165,7 +211,16 @@ class StudentController
 
     public function destroy($id): JsonResponse
     {
-        Student::findOrFail($id)->delete();
+        $student = Student::findOrFail($id);
+
+        if (!Auth::user()->hasRole('مدير النظام')) {
+            $ownedSchoolIds = School::where('user_id', Auth::id())->pluck('id');
+            if (!$ownedSchoolIds->contains($student->school_id)) {
+                abort(403);
+            }
+        }
+
+        $student->delete();
         return response()->json(['success' => 'تم حذف بنجاح']);
     }
 }
