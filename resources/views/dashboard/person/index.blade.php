@@ -139,6 +139,59 @@
             </div>
         </div>
 
+    <div class="modal fade" id="importModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <form class="modal-content" action="{{ route('persons.import') }}" method="POST" enctype="multipart/form-data">
+                @csrf
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalCenterTitle">استيراد بيانات من ملف اكسل</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="mb-3">
+                        <label class="form-label">المنطقة</label>
+                        <select name="area_id" class="form-select" required>
+                            <option value="">اختر المنطقة</option>
+                            @foreach($areas as $area)
+                                <option value="{{ $area->id }}">{{ $area->name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">الملف</label>
+                        <input type="file" name="file" class="form-control" accept=".xlsx,.xls,.csv" required>
+                    </div>
+
+                    {{-- أخطاء التحقق --}}
+                    @if($errors->any())
+                        <div class="alert alert-danger">
+                            <ul class="mb-0">
+                                @foreach($errors->all() as $e)
+                                    <li>{{ $e }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+
+                    {{-- رسالة نجاح --}}
+                    @if(session('success'))
+                        <div class="alert alert-success">{{ session('success') }}</div>
+                    @endif
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">اغلاق</button>
+                    <button type="submit" class="btn btn-primary">استيراد</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
 
 @endsection
 
@@ -365,6 +418,15 @@
                         }
                     },
                     buttons: [
+                        @can('import-data')
+                        {
+                            className: 'btn btn-label-success  me-4 waves-effect waves-light border-none',
+                            text: '<i class="ti ti-file-import ti-xs me-sm-1"></i> <span class="d-none d-sm-inline-block">استيراد</span>',
+                            action: function () {
+                                $('#importModal').modal('show');
+                            }
+                        },
+                        @endcan
                         @can('export-data')
                         {
                             extend: 'collection',

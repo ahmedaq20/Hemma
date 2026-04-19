@@ -2,82 +2,59 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Area;
-use App\Models\Employee;
-use App\Models\Person;
-use App\Models\Project;
-use App\Models\School;
-use App\Models\Student;
+use App\Services\DashboardService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class DashboardController
 {
+    public function __construct(
+        private DashboardService $dashboardService
+    ) {}
+
+    /**
+     * Display the dashboard with statistics
+     */
     public function index()
     {
-        $numberOfPersons = null;
-        $numberOfAcceptPersons = null;
-        $numberOfPatients = null;
-        $numberOfAreas = null;
-        $numberOfProjects = null;
-        $notComplete = null;
-        $numberOfSchools = null;
-        $numberOfStudents = null;
-        $numberOfEmployees = null;
+        $user    = auth()->user();
+        $isAdmin = $user->hasRole('مدير النظام');
+        $areaId  = $isAdmin ? null : $user->area_id;
 
-        if (Auth::user()->hasRole('مدير النظام')){
-            $numberOfPersons = Person::count();
-            $numberOfAcceptPersons = Person::where('status', 'approved')->count();
-            $numberOfPatients = Person::whereNot('health_status', 'good')->count();
-            $numberOfAreas = Area::count();
-            $numberOfProjects = Project::count();
-            $notComplete = Person::where('social_status', 'married')
-                ->where('wife_id_number', null)
-                ->orWhere('phone' ,null)
-                ->orWhere('social_status', null)
-                ->count();
+        $stats     = $this->dashboardService->getDashboardData();
+        $breakdown = $this->dashboardService->getIncompleteDataBreakdown($areaId);
+        $recent    = $this->dashboardService->getRecentPersons($areaId, 6);
 
-            // for edu section
-            $numberOfSchools = School::count();
-            $numberOfStudents = Student::count();
-            $numberOfEmployees = Employee::count();
-        }else{
-            if (Auth::user()->hasRole('مدخل بيانات')) {
-                $userArea = Auth::user()->area_id;
-                $numberOfPersons = Person::where('area_id', $userArea)->count();
-                $numberOfAcceptPersons = Person::where('status', 'approved')
-                    ->where('area_id', $userArea)
-                    ->count();
-                $numberOfPatients = Person::whereNot('health_status', 'good')
-                    ->where('area_id', $userArea)
-                    ->count();
-                $notComplete = Person::where('area_id', $userArea)
-                    ->where('social_status', 'married')
-                    ->where('wife_id_number', null)
-                    ->orWhere('phone', null)
-                    ->orWhere('social_status', null)
-                    ->count();
-            }
+        // Area distribution for chart — admin sees all areas, others see one
+        $areaStats = $isAdmin
+            ? $this->dashboardService->getPersonsByArea()
+            : collect();
 
-            // for edu section
-            $userId = Auth::user()->id;
-            $schoolIds = School::where('user_id', $userId)->pluck('id');
-
-            $numberOfSchools = School::where('user_id', $userId)->count();
-            $numberOfStudents = Student::whereIn('school_id', $schoolIds)->count();
-            $numberOfEmployees = Employee::whereIn('school_id', $schoolIds)->count();
-        }
+        // Approval rate (avoid division by zero)
+        $total    = max($stats['total_persons'], 1);
+        $approved = $stats['approved_persons'];
+        $approvedPct = round(($approved / $total) * 100);
+        $waitingPct  = 100 - $approvedPct;
 
         return view('dashboard.index', [
-            'numberOfPersons' => $numberOfPersons,
-            'numberOfAcceptPersons' => $numberOfAcceptPersons,
-            'numberOfPatients' => $numberOfPatients,
-            'numberOfAreas' => $numberOfAreas,
-            'numberOfProjects' => $numberOfProjects,
-            'notComplete' => $notComplete,
-            'numberOfSchools' => $numberOfSchools,
-            'numberOfStudents' => $numberOfStudents,
-            'numberOfEmployees' => $numberOfEmployees,
+            // Core stats
+            'numberOfPersons'      => $stats['total_persons'],
+            'numberOfAcceptPersons'=> $stats['approved_persons'],
+            'numberOfPatients'     => $stats['patients'],
+            'numberOfAreas'        => $stats['total_areas'],
+            'numberOfProjects'     => $stats['total_projects'],
+            'notComplete'          => $stats['incomplete_data'],
+            // Education stats
+            'numberOfSchools'      => $stats['total_schools'],
+            'numberOfStudents'     => $stats['total_students'],
+            'numberOfEmployees'    => $stats['total_employees'],
+            // Enriched data
+            'incompleteBreakdown'  => $breakdown,
+            'recentPersons'        => $recent,
+            'areaStats'            => $areaStats,
+            'approvedPct'          => $approvedPct,
+            'waitingPct'           => $waitingPct,
+            'isAdmin'              => $isAdmin,
         ]);
     }
 }

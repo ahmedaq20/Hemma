@@ -18,3 +18,5 @@ yarn-error.log
 /.idea
 /.vscode
 note.txt
+.claude
+ARCHITECTURE.md

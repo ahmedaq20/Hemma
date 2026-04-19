@@ -278,8 +278,15 @@ class CrudGenerator extends GeneratorCommand
         $this->buildLayout();
 
         foreach (['index', 'create', 'edit', 'form', 'show'] as $view) {
+            $path = $this->isCustomStubFolder()
+                ? "views/{$this->options['stack']}/$view"
+                : match ($this->options['stack']) {
+                    'livewire' => $this->isLaravel12() ? "views/{$this->options['stack']}/12/$view" : "views/{$this->options['stack']}/default/$view",
+                    default => "views/{$this->options['stack']}/$view"
+                };
+
             $viewTemplate = str_replace(
-                array_keys($replace), array_values($replace), $this->getStub("views/{$this->options['stack']}/$view")
+                array_keys($replace), array_values($replace), $this->getStub($path)
             );
 
             $this->write($this->_getViewPath($view), $viewTemplate);

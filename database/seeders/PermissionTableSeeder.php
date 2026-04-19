@@ -43,11 +43,12 @@ class PermissionTableSeeder extends Seeder
             'data-check',
             'edu-follow',
             'export-data',
+            'import-data',
             'kitchens-follow',
         ];
 
         foreach ($permissions as $permission) {
-            Permission::create(['name' => $permission]);
+            Permission::firstOrCreate(['name' => $permission]);
         }
     }
 }
