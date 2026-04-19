@@ -297,8 +297,7 @@ class PersonController
         $user = User::findOrFail($token->tokenable_id);
         Auth::login($user);
 
-        {
-            $rules = [
+        $rules = [
                 'id_number' => 'required|numeric|unique:people,id_number',
                 'family_number' => 'required',
                 'number_of_children_0_2' => 'required|numeric',
@@ -404,14 +403,9 @@ class PersonController
                 'zone' => $request->zone,
             ]);
 
-            return response()->json([
-                'person' => $person,
-                'code' => 200
-            ]);
-        }
-
         return response()->json([
-            'code' => 302
+            'person' => $person,
+            'code' => 200
         ]);
     }
 

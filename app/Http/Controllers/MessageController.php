@@ -48,7 +48,7 @@ class MessageController
             'content' => 'string',
         ]);
 
-        $content = strip_tags($request->content, '<p><br><b><i><u><strong><em><ul><ol><li><h1><h2><h3><h4><h5><h6><a><img><table><tr><td><th><thead><tbody><span><div><hr>');
+        $content = $this->sanitizeHtml($request->content);
         $message = Message::create([
             'sender_id' => $request->sender_id,
             'subject' => $request->subject,
@@ -133,6 +133,34 @@ class MessageController
     {
         $message->delete();
         return redirect()->route('messages.index')->with('success', 'Message deleted successfully.');
+    }
+
+    /**
+     * Sanitize HTML content to prevent XSS.
+     * Strips disallowed tags, then removes dangerous attributes
+     * such as event handlers (on*) and javascript: URIs.
+     */
+    private function sanitizeHtml(?string $html): string
+    {
+        if (empty($html)) {
+            return '';
+        }
+
+        // 1. Strip all tags except a safe whitelist
+        $allowed = '<p><br><b><i><u><strong><em><ul><ol><li>'
+            . '<h1><h2><h3><h4><h5><h6><a><img>'
+            . '<table><tr><td><th><thead><tbody>'
+            . '<span><div><hr><blockquote>';
+        $html = strip_tags($html, $allowed);
+
+        // 2. Remove all on* event handler attributes (onclick, onload, onerror …)
+        $html = preg_replace('/\s+on\w+\s*=\s*(["\']).*?\1/i', '', $html);
+        $html = preg_replace('/\s+on\w+\s*=\s*[^\s>]+/i', '', $html);
+
+        // 3. Remove javascript: and data: URIs from href / src attributes
+        $html = preg_replace('/(href|src)\s*=\s*(["\'])\s*(javascript|data|vbscript):[^"\']*\2/i', '$1=$2#$2', $html);
+
+        return $html;
     }
 
     public function markAsRead(Message $message)

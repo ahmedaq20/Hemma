@@ -10,9 +10,8 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Session;
 
 Route::get('/', function () {
-//    return view('home');
-    return redirect('login');
-});
+    return view('welcome');
+})->name('home');
 //Route::get('/donation', function () {
 //    return view('donation');
 //});
@@ -145,76 +144,9 @@ Route::middleware('auth')->group(function () {
     Route::get('ptp/export/{id}', [\App\Http\Controllers\ProjectController::class, 'export'])->name('ptp.export');
 
     // ---------------------------------------------------------------------
-    Route::get('ctz', function (){
-        $personR = null;
-        return view('ctz.search', compact('personR'));
-    })->name('ctz.index');
-
-    Route::get('ctz/result', function (\Illuminate\Http\Request $request){
-        if (!$request->has('id_num')) {
-            return redirect()->route('ctz.index');
-        }
-
-        $id = $request->input('id_num');
-
-        $person = \Illuminate\Support\Facades\DB::select("SELECT * FROM sgaza WHERE id = ?", [$id]);
-
-        if (!empty($person)) {
-            $personR = $person[0];
-
-            // Pre-fetch birth place
-            $regResult = \Illuminate\Support\Facades\DB::table('reg')->where('id_reg', $personR->CI_BIRTH_CD)->first();
-            $personR->birth_place = $regResult ? $regResult->name_reg : '--';
-
-            // Pre-fetch residence
-            $govResult = \Illuminate\Support\Facades\DB::table('gov')->where('id_gov', $personR->gov_id)->first();
-            $personR->gov_name = $govResult ? $govResult->name_gov : '--';
-
-            $relation = DB::table('sgaza as s')
-                ->leftJoin('relations as r', 'r.CF_ID_RELATIVE', '=', 's.id')
-                ->select(
-                    's.*',
-                    'r.CF_RELATIVE_CD as relation_mumber',
-                )
-                ->where('r.CF_ID_NUM', $personR->id)
-                ->get();
-
-            // Pre-fetch gov names for relations
-            foreach ($relation as $r) {
-                $govResult = \Illuminate\Support\Facades\DB::table('gov')->where('id_gov', $r->gov_id)->first();
-                $r->gov_name = $govResult ? $govResult->name_gov : '--';
-            }
-
-            return view('ctz.search', compact('personR', 'relation'));
-        } else {
-            return view('ctz.search', [
-                'personR' => null,
-                'relation' => null,
-            ]);
-        }
-    })->name('ctz.result');
-
-
-
-
-    Route::post('ctz/result/json', function (\Illuminate\Http\Request $request){
-        $id = $request->input('id_number');
-        $person = \Illuminate\Support\Facades\DB::select("SELECT * FROM sgaza WHERE id = ?", [$id]);
-        if (!empty($person)) {
-            // Retrieve address details
-            $address = \Illuminate\Support\Facades\DB::table('gov')
-                    ->where('id_gov', $person[0]->gov_id)
-                    ->value('name_gov') . " - " . $person[0]->live;
-
-            // Add the address directly to the $person object
-            $person[0]->address = $address;
-
-            return response()->json($person);
-        }
-        return response()->json($person);
-    })->name('ctz.result.json');
-
-
+    Route::get('ctz', [\App\Http\Controllers\CtzController::class, 'index'])->name('ctz.index');
+    Route::get('ctz/result', [\App\Http\Controllers\CtzController::class, 'result'])->name('ctz.result');
+    Route::post('ctz/result/json', [\App\Http\Controllers\CtzController::class, 'resultJson'])->name('ctz.result.json');
     // ---------------------------------------------------------------------
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
