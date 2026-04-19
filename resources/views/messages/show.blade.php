@@ -137,7 +137,7 @@
                                 <label for="recipient_id">اعادة توجيه إلى</label>
                                 <select name="recipient_id[]" id="recipient_id" class="form-control"
                                         multiple="multiple">
-                                    @foreach(\App\Models\User::all() as $user)
+                                    @foreach($users as $user)
                                         <option value="{{ $user->id }}" {{ isset($message) && in_array($user->id, $message->recipients->pluck('id')->toArray()) ? 'selected' : '' }}>{{ $user->name }}</option>
                                     @endforeach
                                 </select>

@@ -47,8 +47,8 @@ class Person extends Model
         'older_number',
         'male_number',
         'female_number',
-        'zone',
-        'damage_type'
+        'zone_id',
+        'damage_type',
         ];
 
 

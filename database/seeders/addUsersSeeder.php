@@ -90,20 +90,24 @@ class addUsersSeeder extends Seeder
             $faker = \Faker\Factory::create();
             $username = $username . '_' . $faker->unique()->numberBetween(1, 1000);
 
+            $area_id = null;
             $areas = Area::all();
-            foreach ( $areas as $area){
+            foreach ($areas as $area) {
                 if (\Illuminate\Support\Str::contains($user, $area->name)) {
                     $area_id = $area->id;
+                    break;
                 }
             }
 
+            $defaultPassword = env('SEEDER_DEFAULT_PASSWORD', 'ChangeMe@2024!');
+
             $user = User::create([
-                'name' => $user,
+                'name'     => $user,
                 'username' => $username,
-                'phone' => '0000000000',
-                'area_id' => $area_id,
-                'email' => $username. '@massarpal.org',
-                'password' => bcrypt('12345')
+                'phone'    => '0000000000',
+                'area_id'  => $area_id,
+                'email'    => $username . '@massarpal.org',
+                'password' => bcrypt($defaultPassword),
             ]);
 
             $user->assignRole([2]);

@@ -37,29 +37,57 @@ class PersonsToProjectController
 
         $validatedData = $request->validate([
             'project_id' => 'required|integer|exists:projects,id',
-            'beneficiaries_number' => 'required|integer',
-            'persons' => 'required|array',
-            'persons.*' => 'required|integer|exists:people,id',
+            'persons'    => 'required|array|min:1',
+            'persons.*'  => 'required|integer|exists:people,id',
         ]);
 
         $project_id = $validatedData['project_id'];
-        $persons = $validatedData['persons'];
+        $persons    = array_unique($validatedData['persons']);
+
+        $project = Project::findOrFail($project_id);
+
+        // Enforce beneficiaries cap
+        $currentCount = DB::table('projects_persons')
+            ->where('project_id', $project_id)
+            ->count();
+
+        if ($project->beneficiaries_number !== null &&
+            ($currentCount + count($persons)) > $project->beneficiaries_number) {
+            return redirect()->back()
+                ->withErrors(['persons' => 'عدد المستفيدين المحددين يتجاوز الحد المسموح به للمشروع (' . $project->beneficiaries_number . ')']);
+        }
+
+        // Skip persons already enrolled in this project
+        $alreadyEnrolled = DB::table('projects_persons')
+            ->where('project_id', $project_id)
+            ->whereIn('person_id', $persons)
+            ->pluck('person_id')
+            ->all();
+
+        $newPersons = array_values(array_diff($persons, $alreadyEnrolled));
+
+        if (empty($newPersons)) {
+            return redirect()->back()
+                ->with('info', 'جميع المستفيدين المحددين مضافون بالفعل إلى هذا المشروع');
+        }
 
         $data = [];
-        foreach ($persons as $person_id) {
+        $now  = now();
+        foreach ($newPersons as $person_id) {
             $data[] = [
                 'project_id' => $project_id,
-                'person_id' => $person_id,
-                'created_at' => now(),
-                'updated_at' => now(),
+                'person_id'  => $person_id,
+                'created_at' => $now,
+                'updated_at' => $now,
             ];
         }
 
-//        dd($data);
-        DB::table('projects_persons')->insert($data);
+        DB::transaction(function () use ($data) {
+            DB::table('projects_persons')->insert($data);
+        });
 
-        return redirect()->back();
-
+        return redirect()->back()
+            ->with('success', 'تمت إضافة ' . count($newPersons) . ' مستفيد للمشروع بنجاح');
     }
 
 }

@@ -15,12 +15,14 @@ class CreateAdminUserSeeder extends Seeder
      */
     public function run(): void
     {
+        $adminPassword = env('ADMIN_SEEDER_PASSWORD', 'ChangeMe@Admin2024!');
+
         $user = User::create([
-            'name' => 'sohaib alaqad',
-            'username' => 'salaqad',
-            'phone' => '0597746573',
-            'email' => 'salaqad@gmail.com',
-            'password' => bcrypt('sohaib@alaqad')
+            'name'     => env('ADMIN_SEEDER_NAME', 'sohaib alaqad'),
+            'username' => env('ADMIN_SEEDER_USERNAME', 'salaqad'),
+            'phone'    => env('ADMIN_SEEDER_PHONE', '0000000000'),
+            'email'    => env('ADMIN_SEEDER_EMAIL', 'salaqad@massarpal.org'),
+            'password' => bcrypt($adminPassword),
         ]);
 
         $role = Role::create(['name' => 'مدير النظام']);

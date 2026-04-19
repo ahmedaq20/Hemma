@@ -27,7 +27,7 @@ class PersonController
     public function index(Request $request): View
     {
         if (Auth::user()->hasRole('مدير النظام')){
-            $people = Person::with('area:id,name')->orderBy('created_at', 'desc')->get();
+            $people = Person::with('area:id,name')->orderBy('created_at', 'desc')->paginate(50);
             $numberOfAcceptPersons = Person::where('status', 'approved')->count();
             $numberOfPatients = Person::whereNot('health_status', 'good')->count();
             $notComplete = Person::where(function ($query) {
@@ -39,7 +39,7 @@ class PersonController
                 ->count();
         }else{
             $userArea = Auth::user()->area_id;
-            $people = Person::with('area:id,name')->where('area_id', Auth::user()->area_id)->orderBy('created_at', 'desc')->get();
+            $people = Person::with('area:id,name')->where('area_id', Auth::user()->area_id)->orderBy('created_at', 'desc')->paginate(50);
             $numberOfAcceptPersons = Person::where('status', 'approved')
                 ->where('area_id', $userArea)
                 ->count();
@@ -63,10 +63,11 @@ class PersonController
         }
 
         return view('dashboard.person.index', [
-            'people' => $people,
-            'numberOfAcceptPersons' => $numberOfAcceptPersons,
-            'numberOfPatients' => $numberOfPatients,
-            'notComplete' => $notComplete,
+            'people'               => $people,
+            'numberOfAcceptPersons'=> $numberOfAcceptPersons,
+            'numberOfPatients'     => $numberOfPatients,
+            'notComplete'          => $notComplete,
+            'areas'                => Area::all(),
         ]);
     }
 
@@ -115,7 +116,7 @@ class PersonController
             'wife_id_number4' => 'nullable|string',
             'male_number' => 'required|nullable|numeric',
             'female_number' => 'required|nullable|numeric',
-            'zone' => 'required|integer',
+            'zone_id' => 'nullable|integer|exists:zones,id',
             'damage_type' => 'required|in:partial,total'
         ]);
 
@@ -185,7 +186,7 @@ class PersonController
             'created_by' => Auth::user()->id,
             'male_number' => $request->male_number,
             'female_number' => $request->female_number,
-            'zone' => $request->zone,
+            'zone_id' => $request->zone_id,
             'damage_type' => $request->damage_type,
         ]);
 
@@ -237,7 +238,7 @@ class PersonController
             'wife_id_number4' => 'nullable|string',
             'male_number' => 'required|nullable|numeric',
             'female_number' => 'required|nullable|numeric',
-            'zone' => 'required|integer',
+            'zone_id' => 'nullable|integer|exists:zones,id',
             'damage_type' => 'required|in:partial,total'
         ]);
 
@@ -315,7 +316,7 @@ class PersonController
                 'wife_id_number4' => 'nullable|string',
                 'male_number' => 'required|nullable|numeric',
                 'female_number' => 'required|nullable|numeric',
-                'zone' => 'required|integer|in:1,2,3,4,5,6,7,8'
+                'zone_id' => 'nullable|integer|exists:zones,id',
             ];
 
             // Create a Validator instance
@@ -400,7 +401,7 @@ class PersonController
                 'created_by' => Auth::user()->id,
                 'male_number' => $request->male_number,
                 'female_number' => $request->female_number,
-                'zone' => $request->zone,
+                'zone_id' => $request->zone_id,
             ]);
 
         return response()->json([

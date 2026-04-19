@@ -19,6 +19,10 @@ class Room extends Model
         'school_id',
     ];
 
+    protected $casts = [
+        'number_of_students' => 'integer',
+    ];
+
     public function school()
     {
         return $this->belongsTo(School::class);
