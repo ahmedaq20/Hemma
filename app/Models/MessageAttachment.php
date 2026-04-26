@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class MessageAttachment extends Model
+{
+    protected $table = 'attachments';
+
+    protected $fillable = [
+        'message_id',
+        'file_path',
+        'original_name',
+        'mime_type',
+        'size',
+    ];
+
+    public function message()
+    {
+        return $this->belongsTo(Message::class);
+    }
+}
