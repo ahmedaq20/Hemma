@@ -211,6 +211,7 @@
                 <th>الاسم</th>
                 <th>المنطقة</th>
                 <th>الحي</th>
+                <th>الزوجات</th>
                 <th>الحالة</th>
                 <th>الملاحظات</th>
               </tr>
@@ -223,6 +224,17 @@
                   <td>{{ $row['display_name'] ?: '-' }}</td>
                   <td>{{ $row['data']['area_id'] ?? '-' }}</td>
                   <td>{{ $row['data']['zone_id'] ?? '-' }}</td>
+                  <td>
+                    @php($wives = collect($row['data']['family_members'] ?? [])->where('relationship', 'wife')->values())
+                    @if ($wives->isNotEmpty())
+                      <span class="badge bg-label-info">{{ $wives->count() }}</span>
+                      <div class="small text-muted mt-1">
+                        {{ $wives->map(fn ($wife) => trim(implode(' ', array_filter([$wife['first_name'] ?? null, $wife['second_name'] ?? null, $wife['third_name'] ?? null, $wife['last_name'] ?? null]))) ?: ($wife['id_number'] ?? null))->filter()->implode('، ') }}
+                      </div>
+                    @else
+                      <span class="text-muted">-</span>
+                    @endif
+                  </td>
                   <td>
                     <span class="badge {{ $row['is_valid'] ? 'bg-label-success' : 'bg-label-danger' }}">
                       {{ $row['is_valid'] ? 'جاهز' : 'غير صالح' }}
@@ -242,7 +254,7 @@
                 </tr>
               @empty
                 <tr>
-                  <td colspan="7" class="text-center py-4">لا توجد صفوف للمعاينة.</td>
+                  <td colspan="8" class="text-center py-4">لا توجد صفوف للمعاينة.</td>
                 </tr>
               @endforelse
             </tbody>

@@ -180,6 +180,7 @@ Route::middleware('auth')->group(function () {
         Route::post('people/import/upload', [PersonImportController::class, 'upload'])->name('people.import.upload')->middleware('permission:manage-relief');
         Route::post('people/import/preview', [PersonImportController::class, 'preview'])->name('people.import.preview')->middleware('permission:manage-relief');
         Route::post('people/import', [PersonImportController::class, 'import'])->name('people.import.store')->middleware('permission:manage-relief');
+        Route::get('people/import/errors/{reportToken}', [PersonImportController::class, 'downloadErrors'])->name('people.import.errors.download')->middleware('permission:manage-relief');
         Route::resource('people', PersonController::class)->only(['index']);
         Route::resource('people', PersonController::class)->except(['index', 'show'])->middleware('permission:manage-relief');
         Route::post('people/{person}/approve', [PersonController::class, 'approve'])->name('people.approve')->middleware('permission:manage-relief');

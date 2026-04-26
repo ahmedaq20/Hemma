@@ -50,12 +50,16 @@ class PeopleImportService
             'zone_name' => 'اسم الحي الحالي',
             'health_status' => 'الوضع الصحي',
             'damage_type' => 'نوع الضرر',
-            'wife_id_number' => 'رقم هوية الزوجة',
-            'wife_full_name' => 'اسم الزوجة - تقسيم تلقائي',
-            'wife_first_name' => 'اسم الزوجة الأول',
-            'wife_second_name' => 'اسم الزوجة الثاني',
-            'wife_third_name' => 'اسم الزوجة الثالث',
-            'wife_last_name' => 'عائلة الزوجة',
+            'wife_1_id_number' => 'رقم هوية الزوجة الأولى',
+            'wife_1_full_name' => 'اسم الزوجة الأولى - تقسيم تلقائي',
+            'wife_2_id_number' => 'رقم هوية الزوجة الثانية',
+            'wife_2_full_name' => 'اسم الزوجة الثانية - تقسيم تلقائي',
+            'wife_3_id_number' => 'رقم هوية الزوجة الثالثة',
+            'wife_3_full_name' => 'اسم الزوجة الثالثة - تقسيم تلقائي',
+            'wife_4_id_number' => 'رقم هوية الزوجة الرابعة',
+            'wife_4_full_name' => 'اسم الزوجة الرابعة - تقسيم تلقائي',
+            'wife_id_number' => 'رقم هوية الزوجة - قديم',
+            'wife_full_name' => 'اسم الزوجة - قديم',
         ];
     }
 
@@ -137,18 +141,20 @@ class PeopleImportService
     /**
      * @param array<int, array<int, string|null>> $rows
      * @param array<string, mixed> $mapping
-     * @return array{created_count: int, skipped_count: int, failed_count: int, errors: array<int, string>}
+     * @return array{total_count: int, created_count: int, skipped_count: int, failed_count: int, errors: array<int, string>, error_rows: array<int, array<string, mixed>>}
      */
     public function import(array $rows, array $mapping, array $fixedLocation = [], bool $createMissingLocations = false): array
     {
         $normalizedMapping = $this->normalizeMapping($mapping);
+        $total = count($rows);
         $created = 0;
         $skipped = 0;
         $failed = 0;
         $errors = [];
+        $errorRows = [];
         $seenIds = [];
 
-        DB::transaction(function () use ($rows, $normalizedMapping, $fixedLocation, $createMissingLocations, &$created, &$skipped, &$failed, &$errors, &$seenIds): void {
+        DB::transaction(function () use ($rows, $normalizedMapping, $fixedLocation, $createMissingLocations, &$created, &$skipped, &$failed, &$errors, &$errorRows, &$seenIds): void {
             foreach ($rows as $index => $row) {
                 $built = $this->buildData($row, $normalizedMapping, $fixedLocation, $createMissingLocations, true);
                 $idNumber = $built['data']['id_number'] ?? null;
@@ -163,14 +169,18 @@ class PeopleImportService
 
                 if ($idNumber && Person::where('id_number', $idNumber)->exists()) {
                     $skipped++;
-                    $errors[] = "السطر {$rowNumber}: رقم الهوية موجود مسبقاً.";
+                    $message = 'رقم الهوية موجود مسبقاً.';
+                    $errors[] = "السطر {$rowNumber}: {$message}";
+                    $errorRows[] = $this->errorRow($rowNumber, $idNumber, $message, 'متخطى');
 
                     continue;
                 }
 
                 if ($built['errors'] !== []) {
                     $failed++;
-                    $errors[] = "السطر {$rowNumber}: ".implode('، ', $built['errors']);
+                    $message = implode('، ', $built['errors']);
+                    $errors[] = "السطر {$rowNumber}: {$message}";
+                    $errorRows[] = $this->errorRow($rowNumber, $idNumber, $message, 'خطأ');
 
                     continue;
                 }
@@ -181,10 +191,25 @@ class PeopleImportService
         });
 
         return [
+            'total_count' => $total,
             'created_count' => $created,
             'skipped_count' => $skipped,
             'failed_count' => $failed,
             'errors' => array_slice($errors, 0, 25),
+            'error_rows' => $errorRows,
+        ];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function errorRow(int $rowNumber, mixed $idNumber, string $message, string $status): array
+    {
+        return [
+            'row_number' => $rowNumber,
+            'id_number' => $idNumber ?: 'غير متوفر',
+            'status' => $status,
+            'message' => $message,
         ];
     }
 
@@ -218,16 +243,25 @@ class PeopleImportService
             $data['id_number'] = $this->digits($data['id_number']);
         }
 
-        $wife = $this->extractWifeData($data);
+        if (isset($data['phone'])) {
+            $data['phone'] = $this->normalizePhone($data['phone']);
+        }
+
+        $wives = $this->extractWivesData($data);
         $this->applySgazaData($data);
-        if ($wife !== []) {
+        $familyMembers = [];
+        foreach ($wives as $wife) {
             $this->applySgazaData($wife);
             $wife['gender'] = $this->normalizeGender($wife['gender'] ?? null);
             $wife['date_of_birth'] = $this->normalizeDate($wife['date_of_birth'] ?? null);
-            $data['family_members'] = [$wife + [
+            $familyMembers[] = $wife + [
                 'relationship' => 'wife',
                 'marital_status' => 'married',
-            ]];
+            ];
+        }
+
+        if ($familyMembers !== []) {
+            $data['family_members'] = $familyMembers;
         }
 
         if (! empty($fixedLocation['area_id'])) {
@@ -298,7 +332,7 @@ class PeopleImportService
             'family_members.*.origin_gov_name' => ['nullable', 'string', 'max:255'],
             'family_members.*.origin_reg_name' => ['nullable', 'string', 'max:255'],
             'family_members.*.is_sgaza_matched' => ['nullable', 'boolean'],
-        ]);
+        ], $this->validationMessages(), $this->validationAttributes());
 
         if ($validator->fails()) {
             $errors = array_merge($errors, $validator->errors()->all());
@@ -384,12 +418,16 @@ class PeopleImportService
             'origin_reg_id' => ['رقم المنطقة', 'معرف المنطقة', 'reg_id'],
             'date_of_birth' => ['تاريخ الميلاد', 'dob'],
             'status' => ['الحالة', 'حالة الاعتماد'],
-            'wife_id_number' => ['رقم هوية الزوجة', 'هوية الزوجة', 'زوجه هويه'],
-            'wife_full_name' => ['اسم الزوجة', 'اسم الزوجه'],
-            'wife_first_name' => ['اسم الزوجة الأول', 'اسم الزوجه الاول'],
-            'wife_second_name' => ['اسم الزوجة الثاني', 'اسم الزوجه الثاني'],
-            'wife_third_name' => ['اسم الزوجة الثالث', 'اسم الزوجه الثالث'],
-            'wife_last_name' => ['عائلة الزوجة', 'عائله الزوجه'],
+            'wife_1_id_number' => ['رقم هوية الزوجة الأولى', 'رقم هوية الزوجة الاولى', 'رقم هويه الزوجه الاولي', 'هوية الزوجة الأولى', 'هوية الزوجة', 'رقم هوية الزوجة'],
+            'wife_1_full_name' => ['اسم الزوجة الأولى', 'اسم الزوجة الاولى', 'اسم الزوجه الاولي', 'اسم الزوجة'],
+            'wife_2_id_number' => ['رقم هوية الزوجة الثانية', 'رقم هويه الزوجه الثانيه', 'هوية الزوجة الثانية'],
+            'wife_2_full_name' => ['اسم الزوجة الثانية', 'اسم الزوجه الثانيه'],
+            'wife_3_id_number' => ['رقم هوية الزوجة الثالثة', 'رقم هويه الزوجه الثالثه', 'هوية الزوجة الثالثة'],
+            'wife_3_full_name' => ['اسم الزوجة الثالثة', 'اسم الزوجه الثالثه'],
+            'wife_4_id_number' => ['رقم هوية الزوجة الرابعة', 'رقم هويه الزوجه الرابعه', 'هوية الزوجة الرابعة'],
+            'wife_4_full_name' => ['اسم الزوجة الرابعة', 'اسم الزوجه الرابعه'],
+            'wife_id_number' => ['رقم هوية الزوجة - قديم'],
+            'wife_full_name' => ['اسم الزوجة - قديم'],
         ];
 
         foreach ($synonyms as $field => $headers) {
@@ -418,6 +456,7 @@ class PeopleImportService
         }
 
         $value = trim((string) $value);
+        $value = preg_replace('/[\x{200E}\x{200F}\x{202A}-\x{202E}]/u', '', $value) ?? $value;
 
         return $value === '' ? null : $this->arabicDigitsToEnglish($value);
     }
@@ -440,7 +479,32 @@ class PeopleImportService
 
     private function digits(string $value): string
     {
+        $value = $this->arabicDigitsToEnglish(trim($value));
+        $value = preg_replace('/[\x{200E}\x{200F}\x{202A}-\x{202E}]/u', '', $value) ?? $value;
+
+        if (preg_match('/^\d+\.0+$/', $value)) {
+            return (string) preg_replace('/\.0+$/', '', $value);
+        }
+
+        if (preg_match('/^\d+(?:\.\d+)?E[+-]?\d+$/i', $value) && is_numeric($value)) {
+            return number_format((float) $value, 0, '', '');
+        }
+
         return preg_replace('/\D+/', '', $value) ?? '';
+    }
+
+    private function normalizePhone(string $value): ?string
+    {
+        $value = $this->arabicDigitsToEnglish(trim($value));
+        $value = preg_replace('/[\x{200E}\x{200F}\x{202A}-\x{202E}]/u', '', $value) ?? $value;
+
+        if (! preg_match('/\d/', $value)) {
+            return null;
+        }
+
+        $value = preg_replace('/[^\d+]/', '', $value) ?? $value;
+
+        return $value === '' ? null : $value;
     }
 
     private function normalizeGender(?string $value): ?string
@@ -556,28 +620,24 @@ class PeopleImportService
 
     /**
      * @param array<string, mixed> $data
-     * @return array<string, mixed>
+     * @return array<int, array<string, mixed>>
      */
-    private function extractWifeData(array &$data): array
+    private function extractWivesData(array &$data): array
     {
-        $wife = [];
+        $wives = [];
 
-        if (! empty($data['wife_id_number'])) {
-            $wife['id_number'] = $this->digits((string) $data['wife_id_number']);
+        for ($index = 1; $index <= 4; $index++) {
+            $wife = $this->extractSingleWifeData($data, "wife_{$index}");
+            if ($wife !== []) {
+                $wives[] = $wife;
+            }
         }
 
-        if (! empty($data['wife_full_name'])) {
-            $parts = preg_split('/\s+/u', trim((string) $data['wife_full_name'])) ?: [];
-            $wife['first_name'] = $parts[0] ?? null;
-            $wife['second_name'] = $parts[1] ?? null;
-            $wife['third_name'] = $parts[2] ?? null;
-            $wife['last_name'] = count($parts) > 3 ? implode(' ', array_slice($parts, 3)) : ($parts[3] ?? null);
-        }
-
-        foreach (['first_name', 'second_name', 'third_name', 'last_name'] as $nameField) {
-            $source = 'wife_'.$nameField;
-            if (! empty($data[$source])) {
-                $wife[$nameField] = $data[$source];
+        $legacyWife = $this->extractSingleWifeData($data, 'wife');
+        if ($legacyWife !== []) {
+            $wifeIds = collect($wives)->pluck('id_number')->filter()->all();
+            if (empty($legacyWife['id_number']) || ! in_array($legacyWife['id_number'], $wifeIds, true)) {
+                $wives[] = $legacyWife;
             }
         }
 
@@ -586,8 +646,43 @@ class PeopleImportService
                 unset($data[$field]);
             }
         }
+        unset($data['wife_id_number'], $data['wife_full_name']);
+
+        return $wives;
+    }
+
+    /**
+     * @param array<string, mixed> $data
+     * @return array<string, mixed>
+     */
+    private function extractSingleWifeData(array $data, string $prefix): array
+    {
+        $wife = [];
+
+        if (! empty($data["{$prefix}_id_number"])) {
+            $wife['id_number'] = $this->digits((string) $data["{$prefix}_id_number"]);
+        }
+
+        if (! empty($data["{$prefix}_full_name"])) {
+            $wife = array_merge($wife, $this->splitFullName((string) $data["{$prefix}_full_name"]));
+        }
 
         return collect($wife)->filter(fn ($value) => filled($value))->isNotEmpty() ? $wife : [];
+    }
+
+    /**
+     * @return array<string, string|null>
+     */
+    private function splitFullName(string $fullName): array
+    {
+        $parts = preg_split('/\s+/u', trim($fullName)) ?: [];
+
+        return [
+            'first_name' => $parts[0] ?? null,
+            'second_name' => $parts[1] ?? null,
+            'third_name' => $parts[2] ?? null,
+            'last_name' => count($parts) > 3 ? implode(' ', array_slice($parts, 3)) : ($parts[3] ?? null),
+        ];
     }
 
     /**
@@ -629,5 +724,73 @@ class PeopleImportService
         }
 
         $data['is_sgaza_matched'] = true;
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    private function validationMessages(): array
+    {
+        return [
+            'id_number.required' => 'رقم هوية المستفيد مطلوب.',
+            'id_number.digits' => 'رقم هوية المستفيد يجب أن يتكون من 9 أرقام.',
+            'phone.regex' => 'رقم الهاتف يحتوي على أحرف غير مسموحة.',
+            'family_members.*.id_number.digits' => 'رقم هوية الزوجة يجب أن يتكون من 9 أرقام.',
+            'family_members.*.relationship.required_with' => 'صلة القرابة مطلوبة عند إضافة فرد عائلة.',
+            'required' => 'حقل :attribute مطلوب.',
+            'required_with' => 'حقل :attribute مطلوب عند إدخال بيانات مرتبطة به.',
+            'digits' => 'حقل :attribute يجب أن يتكون من :digits أرقام.',
+            'string' => 'حقل :attribute يجب أن يكون نصاً.',
+            'integer' => 'حقل :attribute يجب أن يكون رقماً صحيحاً.',
+            'max' => 'حقل :attribute تجاوز الحد المسموح.',
+            'date' => 'حقل :attribute يجب أن يكون تاريخاً صالحاً.',
+            'exists' => 'القيمة المحددة في :attribute غير موجودة.',
+            'in' => 'القيمة المحددة في :attribute غير صحيحة.',
+            'array' => 'حقل :attribute يجب أن يكون قائمة بيانات.',
+            'boolean' => 'حقل :attribute يجب أن يكون نعم أو لا.',
+            'regex' => 'حقل :attribute يحتوي على صيغة غير صحيحة.',
+        ];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    private function validationAttributes(): array
+    {
+        return [
+            'id_number' => 'رقم هوية المستفيد',
+            'first_name' => 'الاسم الأول',
+            'last_name' => 'اسم العائلة',
+            'phone' => 'رقم الهاتف',
+            'gender' => 'الجنس',
+            'marital_status' => 'الحالة الاجتماعية',
+            'displacement_place' => 'مكان النزوح',
+            'housing_address' => 'عنوان السكن قبل النزوح',
+            'origin_gov_id' => 'معرف المحافظة الأصلية',
+            'origin_gov_name' => 'المحافظة الأصلية',
+            'origin_reg_id' => 'معرف المنطقة الأصلية',
+            'origin_reg_name' => 'المنطقة الأصلية',
+            'date_of_birth' => 'تاريخ الميلاد',
+            'status' => 'حالة الاعتماد',
+            'area_id' => 'المنطقة',
+            'zone_id' => 'الحي',
+            'health_status' => 'الوضع الصحي',
+            'damage_type' => 'نوع الضرر',
+            'family_members' => 'أفراد العائلة',
+            'family_members.*.id_number' => 'رقم هوية الزوجة',
+            'family_members.*.first_name' => 'اسم الزوجة الأول',
+            'family_members.*.second_name' => 'اسم الزوجة الثاني',
+            'family_members.*.third_name' => 'اسم الزوجة الثالث',
+            'family_members.*.last_name' => 'اسم عائلة الزوجة',
+            'family_members.*.mother_name' => 'اسم أم الزوجة',
+            'family_members.*.relationship' => 'صلة القرابة',
+            'family_members.*.gender' => 'جنس الزوجة',
+            'family_members.*.date_of_birth' => 'تاريخ ميلاد الزوجة',
+            'family_members.*.marital_status' => 'الحالة الاجتماعية للزوجة',
+            'family_members.*.housing_address' => 'عنوان سكن الزوجة',
+            'family_members.*.origin_gov_name' => 'محافظة الزوجة الأصلية',
+            'family_members.*.origin_reg_name' => 'منطقة الزوجة الأصلية',
+            'family_members.*.is_sgaza_matched' => 'مطابقة الزوجة مع السجل المدني',
+        ];
     }
 }
