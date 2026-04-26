@@ -34,7 +34,7 @@ Route::prefix('v1')->name('api.v1.')->group(function () {
         Route::middleware('auth:sanctum')->post('logout', [AuthController::class, 'logout']);
     });
 
-    Route::middleware('auth:sanctum')->group(function () {
+    Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
         // Permission-scoped dashboard statistics (served from cache)
         Route::get('stats', StatsController::class)->name('stats');
 
