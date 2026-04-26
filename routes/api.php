@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\V1\Auth\AuthController;
 use App\Http\Controllers\Api\V1\HealthCheckController;
+use App\Http\Controllers\Api\V1\StatsController;
 use App\Http\Controllers\Api\V1\Education\EmployeeController as EducationEmployeeController;
 use App\Http\Controllers\Api\V1\Education\RoomController as EducationRoomController;
 use App\Http\Controllers\Api\V1\Education\SectionController as EducationSectionController;
@@ -34,6 +35,9 @@ Route::prefix('v1')->name('api.v1.')->group(function () {
     });
 
     Route::middleware('auth:sanctum')->group(function () {
+        // Permission-scoped dashboard statistics (served from cache)
+        Route::get('stats', StatsController::class)->name('stats');
+
         Route::apiResource('users', UserController::class)->only(['index', 'store', 'show', 'update'])->middleware('permission:manage-users');
         Route::get('roles', [RoleController::class, 'index'])->name('roles.index')->middleware('permission:manage-roles');
         Route::post('roles/assign', [RoleController::class, 'assign'])->name('roles.assign')->middleware('permission:manage-roles');
