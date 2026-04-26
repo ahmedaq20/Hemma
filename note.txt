@@ -1,0 +1,42 @@
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+||                    Daily notes for project                 ||
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+##################[    Problem in server   ]###################
+
+- add new schools from exel file on whatsapp and users
+
+##################[        New notes       ]###################
+
+2. Store school logo on server using ajax
+3. add statistic and open new room in home page for permission edu-follow only
+    and may be to admins dashboards
+6. add image for employees
+8. enable edit student
+9. add new section "kindergarten system" in edu system
+11. show students in rooms
+12. add students in one submit form
+
+
+students[0][id_number]
+
+##################[        Done notes      ]###################
+
+- add status for school table [active or no ];
+- delete type from school table and add to room table
+- add logo for each school
+
+Room Table
+1. add type
+2. manual add new room if room is full
+4. add name for each class
+5. add note for each class
+
+- delete old dashboard and add new on url massarpal.org
+- add new branch [legal branch]
+- on server "when add new employee schools don't show in list"
+
+
+########################################################
+
+
