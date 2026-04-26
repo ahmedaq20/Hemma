@@ -165,7 +165,7 @@ class DatabaseSeeder extends Seeder
 
         $this->call([
             HomepageSectionSeeder::class,
-            DemoSeeder::class,
+            //DemoSeeder::class,
         ]);
     }
 }
