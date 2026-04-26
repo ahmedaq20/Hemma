@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\V1\Auth\AuthController;
+use App\Http\Controllers\Api\V1\HealthCheckController;
 use App\Http\Controllers\Api\V1\Education\EmployeeController as EducationEmployeeController;
 use App\Http\Controllers\Api\V1\Education\RoomController as EducationRoomController;
 use App\Http\Controllers\Api\V1\Education\SectionController as EducationSectionController;
@@ -24,6 +25,9 @@ use App\Http\Controllers\Api\V1\Users\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->name('api.v1.')->group(function () {
+    // Public health-check — no authentication required
+    Route::get('health', HealthCheckController::class)->name('health');
+
     Route::prefix('auth')->name('auth.')->group(function () {
         Route::post('login', [AuthController::class, 'login'])->middleware('throttle:login');
         Route::middleware('auth:sanctum')->post('logout', [AuthController::class, 'logout']);
