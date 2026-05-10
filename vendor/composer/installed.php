@@ -3,7 +3,7 @@
         'name' => 'laravel/laravel',
         'pretty_version' => '2.0.0.x-dev',
         'version' => '2.0.0.9999999-dev',
-        'reference' => '029b26927d1382e8acfc5b5febb28d86d07d1f32',
+        'reference' => '8f44d12b77aa4a6aa84fecf9be4845526eaea161',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -454,7 +454,7 @@
         'laravel/laravel' => array(
             'pretty_version' => '2.0.0.x-dev',
             'version' => '2.0.0.9999999-dev',
-            'reference' => '029b26927d1382e8acfc5b5febb28d86d07d1f32',
+            'reference' => '8f44d12b77aa4a6aa84fecf9be4845526eaea161',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
@@ -911,8 +911,8 @@
             'dev_requirement' => false,
             'provided' => array(
                 0 => '1.0 || 2.0 || 3.0',
-                1 => '3.0.0',
-                2 => '1.0|2.0|3.0',
+                1 => '1.0|2.0|3.0',
+                2 => '3.0.0',
             ),
         ),
         'psr/simple-cache' => array(

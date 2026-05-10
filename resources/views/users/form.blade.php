@@ -147,6 +147,7 @@
                 <input class="form-check-input"
                        type="checkbox"
                        name="roles[]"
+                       form="user-form"
                        value="{{ $role->name }}"
                        id="role-{{ $role->id }}"
                        @checked(in_array($role->name, old('roles', $selectedRoles))) />

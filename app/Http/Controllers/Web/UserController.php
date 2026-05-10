@@ -20,7 +20,7 @@ class UserController extends Controller
     public function index(): View
     {
         return view('users.index', [
-            'users' => User::with('area')->orderBy('name')->get(),
+            'users' => User::with(['area', 'roles'])->orderBy('name')->get(),
         ]);
     }
 
@@ -29,7 +29,7 @@ class UserController extends Controller
         return view('users.form', [
             'user' => new User(),
             'areas' => Area::orderBy('name')->get(),
-            'roles' => class_exists(Role::class) ? Role::orderBy('name')->get() : collect(),
+            'roles' => class_exists(Role::class) ? Role::where('guard_name', 'web')->orderBy('name')->get() : collect(),
             'selectedRoles' => [],
             'pageTitle' => 'إضافة مستخدم',
             'formAction' => route('users.store'),
@@ -56,7 +56,7 @@ class UserController extends Controller
         return view('users.form', [
             'user' => $user,
             'areas' => Area::orderBy('name')->get(),
-            'roles' => class_exists(Role::class) ? Role::orderBy('name')->get() : collect(),
+            'roles' => class_exists(Role::class) ? Role::where('guard_name', 'web')->orderBy('name')->get() : collect(),
             'selectedRoles' => method_exists($user, 'getRoleNames') ? $user->getRoleNames()->toArray() : [],
             'pageTitle' => 'تعديل المستخدم',
             'formAction' => route('users.update', $user),

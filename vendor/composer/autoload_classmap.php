@@ -224,6 +224,7 @@ return array(
     'App\\Services\\EducationReportService' => $baseDir . '/app/Services/EducationReportService.php',
     'App\\Services\\EducationService' => $baseDir . '/app/Services/EducationService.php',
     'App\\Services\\FamilyService' => $baseDir . '/app/Services/FamilyService.php',
+    'App\\Services\\Imports\\ImportErrorReportWriter' => $baseDir . '/app/Services/Imports/ImportErrorReportWriter.php',
     'App\\Services\\Imports\\PeopleImportService' => $baseDir . '/app/Services/Imports/PeopleImportService.php',
     'App\\Services\\Imports\\XlsxReader' => $baseDir . '/app/Services/Imports/XlsxReader.php',
     'App\\Services\\KitchenReportService' => $baseDir . '/app/Services/KitchenReportService.php',

@@ -17,7 +17,7 @@ class UserController extends Controller
 
     public function index(): AnonymousResourceCollection
     {
-        return UserResource::collection(User::with('area')->paginate());
+        return UserResource::collection(User::with(['area', 'roles'])->paginate());
     }
 
     public function store(StoreUserRequest $request): UserResource
@@ -31,12 +31,12 @@ class UserController extends Controller
         method_exists($user, 'syncRoles') && $user->syncRoles($roles);
         $this->activityLog->log('user.created', $user, null, $user->toArray());
 
-        return new UserResource($user->load('area'));
+        return new UserResource($user->load(['area', 'roles']));
     }
 
     public function show(User $user): UserResource
     {
-        return new UserResource($user->load('area'));
+        return new UserResource($user->load(['area', 'roles']));
     }
 
     public function update(UpdateUserRequest $request, User $user): UserResource
@@ -56,6 +56,6 @@ class UserController extends Controller
         method_exists($user, 'syncRoles') && $user->syncRoles($roles);
         $this->activityLog->log('user.updated', $user, $old, $user->toArray());
 
-        return new UserResource($user->load('area'));
+        return new UserResource($user->load(['area', 'roles']));
     }
 }

@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Area;
 use App\Models\User;
+use Database\Seeders\CreateAdminUserSeeder;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 use Spatie\Permission\Models\Permission;
@@ -166,6 +167,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             HomepageSectionSeeder::class,
             //DemoSeeder::class,
+            CreateAdminUserSeeder::class
         ]);
     }
 }

@@ -21,7 +21,7 @@ class StoreUserRequest extends FormRequest
             'password' => ['required', 'string', 'min:8'],
             'area_id' => ['nullable', 'exists:areas,id'],
             'roles' => ['nullable', 'array'],
-            'roles.*' => ['string'],
+            'roles.*' => ['string', Rule::exists('roles', 'name')->where('guard_name', 'web')],
         ];
     }
 }
