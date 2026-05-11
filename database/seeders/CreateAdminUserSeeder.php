@@ -19,7 +19,7 @@ class CreateAdminUserSeeder extends Seeder
         app(PermissionRegistrar::class)->forgetCachedPermissions();
 
         $adminPassword = env('ADMIN_SEEDER_PASSWORD', 'password');
-        $adminUsername = env('ADMIN_SEEDER_USERNAME', 'ahmedaq2');
+        $adminUsername = env('ADMIN_SEEDER_USERNAME', 'ahmedaq20');
         $adminEmail = env('ADMIN_SEEDER_EMAIL', 'ahmedaq20@massarpal.org');
 
         $user = User::query()
