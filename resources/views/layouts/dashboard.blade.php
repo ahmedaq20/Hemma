@@ -57,6 +57,9 @@
     <link rel="stylesheet" href="{{ asset('assets/vendor/libs/bootstrap-select/bootstrap-select.css') }}" />
     <link rel="stylesheet" href="{{ asset('assets/vendor/libs/select2/select2.css') }}" />
     <link rel="stylesheet" href="{{ asset('assets/vendor/libs/sweetalert2/sweetalert2.css') }}" />
+    @if (file_exists(public_path('hot')) || file_exists(public_path('build/manifest.json')))
+        @vite('resources/css/app.css')
+    @endif
 
 
     <!-- Page CSS -->
@@ -75,7 +78,7 @@
     <script src="{{ asset('assets/js/config.js') }}"></script>
 </head>
 
-<body>
+<body class="massar-premium-theme">
 <!-- Layout wrapper -->
 <div class="layout-wrapper layout-content-navbar">
     <div class="layout-container">

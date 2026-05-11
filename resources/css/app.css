@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './design-system.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -6,6 +7,29 @@
 @source '../**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Inter', 'Cairo', 'Alexandria', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif;
+
+    --color-ds-ocean-950: #06101d;
+    --color-ds-ocean-900: #09172a;
+    --color-ds-ocean-850: #0d2038;
+    --color-ds-ocean-800: #102a46;
+    --color-ds-cyan-500: #16c8ff;
+    --color-ds-cyan-400: #38d7ff;
+    --color-ds-blue-600: #2563eb;
+    --color-ds-blue-500: #3b82f6;
+    --color-ds-surface: #ffffff;
+    --color-ds-surface-muted: #f6f8fb;
+    --color-ds-surface-raised: #ffffff;
+    --color-ds-border: #e5eaf1;
+    --color-ds-border-soft: #eef2f7;
+    --color-ds-text: #0f172a;
+    --color-ds-text-soft: #334155;
+    --color-ds-text-muted: #64748b;
+    --shadow-ds-card: 0 14px 38px rgba(15, 23, 42, 0.07);
+    --shadow-ds-soft: 0 8px 22px rgba(15, 23, 42, 0.06);
+    --shadow-ds-glow: 0 0 0 1px rgba(22, 200, 255, 0.18), 0 14px 38px rgba(22, 200, 255, 0.18);
+    --radius-ds-sm: 0.5rem;
+    --radius-ds-md: 0.75rem;
+    --radius-ds-lg: 1rem;
+    --radius-ds-xl: 1.25rem;
 }

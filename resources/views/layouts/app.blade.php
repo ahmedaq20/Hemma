@@ -17,6 +17,9 @@
   <link rel="stylesheet" href="{{ asset('assets/vendor/libs/datatables-responsive-bs5/responsive.bootstrap5.css') }}" />
   <link rel="stylesheet" href="{{ asset('assets/vendor/libs/datatables-buttons-bs5/buttons.bootstrap5.css') }}" />
   <link rel="stylesheet" href="{{ asset('assets/vendor/libs/toastr/toastr.css') }}" />
+  @if (file_exists(public_path('hot')) || file_exists(public_path('build/manifest.json')))
+    @vite('resources/css/app.css')
+  @endif
   <style>
     .massar-table-card .card-header {
       border-bottom: 1px solid var(--bs-border-color);
@@ -181,7 +184,7 @@
   <script src="{{ asset('assets/vendor/js/helpers.js') }}"></script>
   <script src="{{ asset('assets/js/config.js') }}"></script>
 </head>
-<body>
+<body class="massar-premium-theme">
   <div class="layout-wrapper layout-content-navbar">
     <div class="layout-container">
       <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
