@@ -87,65 +87,53 @@
         <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
             <div class="app-brand demo">
                 <a href="/" class="app-brand-link">
-              <span class="app-brand-logo demo" style="width: 50px; height: 50px;">
-                  <img src="{{ asset('assets/img/logo.png') }}" alt="logo" width="50">
-              </span>
-                    <span class="app-brand-text demo menu-text fw-bold" style="font-size: 11pt">مسار للإغاثة والتنمية</span>
-                </a>
-
-                <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto">
-                    <i class="ti menu-toggle-icon d-none d-xl-block align-middle"></i>
-                    <i class="ti ti-x d-block d-xl-none ti-md align-middle"></i>
+                    <span class="app-brand-logo demo" style="width: 50px; height: 50px;">
+                        <img src="{{ asset('assets/img/logo.png') }}" alt="logo" width="50">
+                    </span>
+                    <span class="app-brand-text demo menu-text fw-bold" style="font-size: 14pt">همة - لوحة التحكم</span>
                 </a>
             </div>
 
             <div class="menu-inner-shadow"></div>
-
+            <div class="sidebar-bg-silhouette">
+                <svg viewBox="0 0 260 100" preserveAspectRatio="none" style="width: 100%; height: 100%;">
+                    <path d="M0,100 L0,80 L40,40 L90,85 L140,30 L190,75 L230,20 L260,60 L260,100 Z" fill="rgba(255,255,255,0.05)"></path>
+                    <path d="M0,100 L0,90 L60,50 L120,95 L180,45 L220,85 L260,55 L260,100 Z" fill="rgba(255,255,255,0.03)"></path>
+                </svg>
+            </div>
             <ul class="menu-inner py-1">
-                <!-- Dashboards -->
-
-{{--                @foreach(config('sidebar') as $item)--}}
-{{--                    @if($item['permission'])--}}
-{{--                        @can($item['permission'])--}}
-{{--                    @endif--}}
-{{--                    <li class="menu-item {{ Route::currentRouteName() === $item['route'] ? 'active' : '' }}">--}}
-{{--                        <a href="{{ $item['route'] ? route($item['route']) : '' }}" class="menu-link {{ count($item['children']) ? 'menu-toggle' : '' }}">--}}
-{{--                            <i class="menu-icon tf-icons ti {{ $item['icon'] }}"></i>--}}
-{{--                            <div data-i18n="{{ $item['label'] }}">{{ $item['label'] }}</div>--}}
-{{--                        </a>--}}
-
-{{--                        @if (count($item['children']))--}}
-{{--                            <ul class="menu-sub">--}}
-{{--                                @foreach ($item['children'] as $child)--}}
-{{--                                    <li class="menu-item {{ Route::currentRouteName() === $child['route'] ? 'active' : '' }}">--}}
-{{--                                        <a href="{{ $child['route'] ? route($child['route']) : '' }}" class="menu-link">--}}
-{{--                                            <div data-i18n="{{ $child['label'] }}">{{ $child['label'] }}</div>--}}
-{{--                                        </a>--}}
-{{--                                    </li>--}}
-{{--                                @endforeach--}}
-{{--                            </ul>--}}
-{{--                        @endif--}}
-{{--                    </li>--}}
-{{--                    @if($item['permission'])--}}
-{{--                        @endcan--}}
-{{--                    @endif--}}
-{{--                @endforeach--}}
-
+                <li class="menu-item mb-4">
+                    <a href="/" class="menu-link" style="background: rgba(255,255,255,0.05); border-radius: 12px;">
+                        <i class="menu-icon tf-icons ti ti-home"></i>
+                        <div data-i18n="الدخول كموظف">الدخول كموظف</div>
+                    </a>
+                </li>
 
                 @foreach(config('sidebar') as $item)
-                    @if($item['permission'])
-                        @can($item['permission'])
-                            <li class="menu-item {{ Route::currentRouteName() === $item['route'] ? 'active' : '' }}">
-                                <a href="{{ $item['route'] ? route($item['route']) : '' }}" class="menu-link {{ count($item['children']) ? 'menu-toggle' : '' }}">
+                    @if(($item['type'] ?? 'item') === 'header')
+                        <li class="menu-header small">
+                            <span class="menu-header-text">{{ $item['label'] }}</span>
+                            <div class="menu-header-line"></div>
+                        </li>
+                    @else
+                        @php
+                            $hasPermission = !$item['permission'] || auth()->user()->can($item['permission']);
+                            $isActive = Route::currentRouteName() === $item['route'];
+                            $hasChildren = count($item['children']) > 0;
+                        @endphp
+
+                        @if($hasPermission)
+                            <li class="menu-item {{ $isActive ? 'active' : '' }} {{ $hasChildren ? 'menu-toggle' : '' }}">
+                                <a href="{{ $item['route'] ? route($item['route']) : 'javascript:void(0);' }}" class="menu-link {{ $hasChildren ? 'menu-toggle' : '' }}">
                                     <i class="menu-icon tf-icons ti {{ $item['icon'] }}"></i>
                                     <div data-i18n="{{ $item['label'] }}">{{ $item['label'] }}</div>
                                 </a>
 
-                                @if (count($item['children']))
+                                @if ($hasChildren)
                                     <ul class="menu-sub">
                                         @foreach ($item['children'] as $child)
                                             <li class="menu-item {{ Route::currentRouteName() === $child['route'] ? 'active' : '' }}">
-                                                <a href="{{ $child['route'] ? route($child['route']) : '' }}" class="menu-link">
+                                                <a href="{{ $child['route'] ? route($child['route']) : 'javascript:void(0);' }}" class="menu-link">
                                                     <div data-i18n="{{ $child['label'] }}">{{ $child['label'] }}</div>
                                                 </a>
                                             </li>
@@ -153,31 +141,18 @@
                                     </ul>
                                 @endif
                             </li>
-                        @endcan
-                    @else
-                        <li class="menu-item {{ Route::currentRouteName() === $item['route'] ? 'active' : '' }}">
-                            <a href="{{ $item['route'] ? route($item['route']) : '' }}" class="menu-link {{ count($item['children']) ? 'menu-toggle' : '' }}">
-                                <i class="menu-icon tf-icons ti {{ $item['icon'] }}"></i>
-                                <div data-i18n="{{ $item['label'] }}">{{ $item['label'] }}</div>
-                            </a>
-
-                            @if (count($item['children']))
-                                <ul class="menu-sub">
-                                    @foreach ($item['children'] as $child)
-                                        <li class="menu-item {{ Route::currentRouteName() === $child['route'] ? 'active' : '' }}">
-                                            <a href="{{ $child['route'] ? route($child['route']) : '' }}" class="menu-link">
-                                                <div data-i18n="{{ $child['label'] }}">{{ $child['label'] }}</div>
-                                            </a>
-                                        </li>
-                                    @endforeach
-                                </ul>
-                            @endif
-                        </li>
+                        @endif
                     @endif
                 @endforeach
-
-
             </ul>
+            
+            {{-- Mountain Silhouette Background --}}
+            <div class="sidebar-bg-silhouette">
+                <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0,200 L0,150 L50,100 L100,160 L150,80 L200,170 L250,120 L300,180 L300,200 Z" fill="rgba(255,255,255,0.03)" />
+                    <path d="M0,200 L0,170 L40,140 L80,180 L130,120 L180,190 L230,150 L280,195 L300,190 L300,200 Z" fill="rgba(255,255,255,0.05)" />
+                </svg>
+            </div>
         </aside>
         <!-- / Menu -->
 

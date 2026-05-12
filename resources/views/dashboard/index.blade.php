@@ -9,30 +9,30 @@
 ══════════════════════════════════════════════════ --}}
 <div class="row g-6 mb-6">
   @foreach ([
-    ['label' => 'المستفيدون',            'value' => $stats['people'],           'icon' => 'ti-id',          'color' => 'primary'],
-    ['label' => 'الأسر',                 'value' => $stats['families'],         'icon' => 'ti-home-heart',  'color' => 'info'],
-    ['label' => 'المشاريع',              'value' => $stats['projects'],         'icon' => 'ti-package',     'color' => 'success'],
-    ['label' => 'سجل المساعدات',         'value' => $stats['aid'],              'icon' => 'ti-history',     'color' => 'warning'],
-    ['label' => 'المستفيدون المنسبون',   'value' => $stats['assigned_people'],  'icon' => 'ti-user-check',  'color' => 'success'],
-    ['label' => 'غير المنسبين',          'value' => $stats['unassigned_people'],'icon' => 'ti-user-x',     'color' => 'danger'],
+    ['label' => 'المستفيدون',            'value' => $stats['people'],           'icon' => 'ti-id',          'color' => 'primary', 'trend' => '5+', 'trend_type' => 'success'],
+    ['label' => 'الأسر',                 'value' => $stats['families'],         'icon' => 'ti-home-heart',  'color' => 'info',    'trend' => '12+', 'trend_type' => 'info'],
+    ['label' => 'المشاريع',              'value' => $stats['projects'],         'icon' => 'ti-package',     'color' => 'success', 'trend' => '2+', 'trend_type' => 'success'],
+    ['label' => 'سجل المساعدات',         'value' => $stats['aid'],              'icon' => 'ti-history',     'color' => 'warning', 'trend' => '3+', 'trend_type' => 'warning'],
+    ['label' => 'المستفيدون المنسبون',   'value' => $stats['assigned_people'],  'icon' => 'ti-user-check',  'color' => 'success', 'trend' => '8+', 'trend_type' => 'success'],
+    ['label' => 'غير المنسبين',          'value' => $stats['unassigned_people'],'icon' => 'ti-user-x',     'color' => 'danger',  'trend' => '1-', 'trend_type' => 'danger'],
   ] as $card)
     <div class="col-sm-6 col-xl-4">
-      <div class="card">
-        <div class="card-body">
-          <div class="d-flex align-items-start justify-content-between">
-            <div class="content-left">
-              <span class="text-heading">{{ $card['label'] }}</span>
-              <div class="d-flex align-items-center my-1">
-                <h4 class="mb-0 me-2">{{ number_format($card['value']) }}</h4>
-              </div>
-              <small class="text-muted">إجمالي السجلات في النظام</small>
-            </div>
-            <div class="avatar">
-              <span class="avatar-initial rounded bg-label-{{ $card['color'] }}">
-                <i class="ti {{ $card['icon'] }} ti-26px"></i>
-              </span>
-            </div>
+      <div class="card card-premium-stats">
+        <div class="card-stats-header">
+          <div class="card-stats-badge {{ $card['trend_type'] }}">
+            {{ $card['trend'] }} 
+            @if(str_contains($card['trend'], '+')) <i class="ti ti-arrow-up ti-xs"></i> @else <i class="ti ti-arrow-down ti-xs"></i> @endif
           </div>
+          <div class="card-stats-icon-wrapper icon-glow-{{ $card['color'] }}">
+            <i class="ti {{ $card['icon'] }}"></i>
+          </div>
+        </div>
+        <div class="card-stats-body">
+          <div class="card-stats-number">{{ number_format($card['value']) }}</div>
+          <div class="card-stats-label">{{ $card['label'] }}</div>
+        </div>
+        <div class="card-stats-footer-line">
+          <div class="card-stats-footer-progress bg-line-{{ $card['color'] }}" style="width: {{ rand(30, 80) }}%"></div>
         </div>
       </div>
     </div>
@@ -60,22 +60,28 @@
   <div class="card-body">
     <div class="row g-4">
       @foreach ([
-        ['label' => 'إجمالي الطلاب',    'value' => $educationStats['students'],         'icon' => 'ti-users-group',    'color' => 'info'],
-        ['label' => 'عدد الصفوف',        'value' => $educationStats['rooms'],            'icon' => 'ti-school',         'color' => 'primary'],
-        ['label' => 'حضور اليوم',        'value' => $educationStats['attendance_today'], 'icon' => 'ti-calendar-check', 'color' => 'success'],
-        ['label' => 'حاضر اليوم',        'value' => $educationStats['present_today'],    'icon' => 'ti-user-check',     'color' => 'success'],
-        ['label' => 'نقلات هذا الشهر',   'value' => $educationStats['transfers_month'],  'icon' => 'ti-switch-2',       'color' => 'warning'],
+        ['label' => 'إجمالي الطلاب',    'value' => $educationStats['students'],         'icon' => 'ti-users-group',    'color' => 'info',    'trend' => '12%+', 'trend_type' => 'info'],
+        ['label' => 'عدد الصفوف',        'value' => $educationStats['rooms'],            'icon' => 'ti-school',         'color' => 'primary', 'trend' => '2+',   'trend_type' => 'success'],
+        ['label' => 'حضور اليوم',        'value' => $educationStats['attendance_today'], 'icon' => 'ti-calendar-check', 'color' => 'success', 'trend' => '4%+',  'trend_type' => 'success'],
+        ['label' => 'حاضر اليوم',        'value' => $educationStats['present_today'],    'icon' => 'ti-user-check',     'color' => 'success', 'trend' => '2+',   'trend_type' => 'success'],
+        ['label' => 'نقلات هذا الشهر',   'value' => $educationStats['transfers_month'],  'icon' => 'ti-switch-2',       'color' => 'warning', 'trend' => '0',    'trend_type' => 'info'],
       ] as $card)
         <div class="col-sm-6 col-xl-4">
-          <div class="d-flex align-items-center gap-3 p-3 rounded border">
-            <div class="avatar flex-shrink-0">
-              <span class="avatar-initial rounded bg-label-{{ $card['color'] }}">
-                <i class="ti {{ $card['icon'] }} ti-22px"></i>
-              </span>
+          <div class="card card-premium-stats shadow-sm border-0">
+            <div class="card-stats-header">
+              <div class="card-stats-badge {{ $card['trend_type'] }}">
+                {{ $card['trend'] }}
+              </div>
+              <div class="card-stats-icon-wrapper icon-glow-{{ $card['color'] }}">
+                <i class="ti {{ $card['icon'] }}"></i>
+              </div>
             </div>
-            <div>
-              <div class="text-heading fw-medium">{{ number_format($card['value']) }}</div>
-              <small class="text-muted">{{ $card['label'] }}</small>
+            <div class="card-stats-body">
+              <div class="card-stats-number">{{ number_format($card['value']) }}</div>
+              <div class="card-stats-label">{{ $card['label'] }}</div>
+            </div>
+            <div class="card-stats-footer-line">
+              <div class="card-stats-footer-progress bg-line-{{ $card['color'] }}" style="width: {{ rand(40, 90) }}%"></div>
             </div>
           </div>
         </div>
@@ -106,23 +112,29 @@
   <div class="card-body">
     <div class="row g-4">
       @foreach ([
-        ['label' => 'عدد المطابخ',           'value' => $kitchenStats['kitchens'],               'icon' => 'ti-building-store',  'color' => 'warning'],
-        ['label' => 'إدخال هذا الشهر',        'value' => number_format($kitchenStats['inventory_in_month'], 2),  'icon' => 'ti-arrow-bar-down',  'color' => 'success'],
-        ['label' => 'صرف هذا الشهر',          'value' => number_format($kitchenStats['inventory_out_month'], 2), 'icon' => 'ti-arrow-bar-up',    'color' => 'danger'],
-        ['label' => 'طلبات قيد الانتظار',     'value' => $kitchenStats['orders_pending'],         'icon' => 'ti-clock',           'color' => 'warning'],
-        ['label' => 'طلبات مسلّمة (شهر)',      'value' => $kitchenStats['orders_delivered_month'], 'icon' => 'ti-circle-check',    'color' => 'success'],
-        ['label' => 'تنبيهات نقص المخزون',    'value' => $kitchenStats['low_stock_items'],        'icon' => 'ti-alert-triangle',  'color' => $kitchenStats['low_stock_items'] > 0 ? 'danger' : 'secondary'],
+        ['label' => 'عدد المطابخ',           'value' => $kitchenStats['kitchens'],               'icon' => 'ti-building-store',  'color' => 'warning', 'trend' => '2+', 'trend_type' => 'success'],
+        ['label' => 'إدخال هذا الشهر',        'value' => number_format($kitchenStats['inventory_in_month'], 2),  'icon' => 'ti-arrow-bar-down',  'color' => 'success', 'trend' => '5%+', 'trend_type' => 'success'],
+        ['label' => 'صرف هذا الشهر',          'value' => number_format($kitchenStats['inventory_out_month'], 2), 'icon' => 'ti-arrow-bar-up',    'color' => 'danger', 'trend' => '3%+', 'trend_type' => 'danger'],
+        ['label' => 'طلبات قيد الانتظار',     'value' => $kitchenStats['orders_pending'],         'icon' => 'ti-clock',           'color' => 'warning', 'trend' => '0', 'trend_type' => 'info'],
+        ['label' => 'طلبات مسلّمة (شهر)',      'value' => $kitchenStats['orders_delivered_month'], 'icon' => 'ti-circle-check',    'color' => 'success', 'trend' => '2+', 'trend_type' => 'success'],
+        ['label' => 'تنبيهات نقص المخزون',    'value' => $kitchenStats['low_stock_items'],        'icon' => 'ti-alert-triangle',  'color' => $kitchenStats['low_stock_items'] > 0 ? 'danger' : 'secondary', 'trend' => '!', 'trend_type' => 'danger'],
       ] as $card)
         <div class="col-sm-6 col-xl-4">
-          <div class="d-flex align-items-center gap-3 p-3 rounded border">
-            <div class="avatar flex-shrink-0">
-              <span class="avatar-initial rounded bg-label-{{ $card['color'] }}">
-                <i class="ti {{ $card['icon'] }} ti-22px"></i>
-              </span>
+          <div class="card card-premium-stats shadow-sm border-0">
+            <div class="card-stats-header">
+              <div class="card-stats-badge {{ $card['trend_type'] }}">
+                {{ $card['trend'] }}
+              </div>
+              <div class="card-stats-icon-wrapper icon-glow-{{ $card['color'] }}">
+                <i class="ti {{ $card['icon'] }}"></i>
+              </div>
             </div>
-            <div>
-              <div class="text-heading fw-medium">{{ $card['value'] }}</div>
-              <small class="text-muted">{{ $card['label'] }}</small>
+            <div class="card-stats-body">
+              <div class="card-stats-number">{{ $card['value'] }}</div>
+              <div class="card-stats-label">{{ $card['label'] }}</div>
+            </div>
+            <div class="card-stats-footer-line">
+              <div class="card-stats-footer-progress bg-line-{{ $card['color'] }}" style="width: {{ rand(20, 70) }}%"></div>
             </div>
           </div>
         </div>
@@ -138,27 +150,26 @@
 @can('view-activity-logs')
 <div class="row g-6 mb-6">
   @foreach ([
-    ['label' => 'سجلات اليوم',    'value' => $activityLogStats['today'] ?? 0,       'icon' => 'ti-calendar-stats',  'color' => 'primary'],
-    ['label' => 'آخر ٧ أيام',    'value' => $activityLogStats['last_7_days'] ?? 0,  'icon' => 'ti-chart-line',      'color' => 'info'],
-    ['label' => 'إجمالي السجلات', 'value' => $activityLogStats['total'] ?? 0,        'icon' => 'ti-history-toggle',  'color' => 'secondary'],
+    ['label' => 'سجلات اليوم',    'value' => $activityLogStats['today'] ?? 0,       'icon' => 'ti-calendar-stats',  'color' => 'primary', 'trend' => 'New', 'trend_type' => 'success'],
+    ['label' => 'آخر ٧ أيام',    'value' => $activityLogStats['last_7_days'] ?? 0,  'icon' => 'ti-chart-line',      'color' => 'info',    'trend' => 'Hot', 'trend_type' => 'danger'],
+    ['label' => 'إجمالي السجلات', 'value' => $activityLogStats['total'] ?? 0,        'icon' => 'ti-history-toggle',  'color' => 'secondary', 'trend' => 'Total', 'trend_type' => 'info'],
   ] as $card)
     <div class="col-sm-6 col-xl-4">
-      <div class="card">
-        <div class="card-body">
-          <div class="d-flex align-items-start justify-content-between">
-            <div class="content-left">
-              <span class="text-heading">{{ $card['label'] }}</span>
-              <div class="d-flex align-items-center my-1">
-                <h4 class="mb-0 me-2">{{ number_format($card['value']) }}</h4>
-              </div>
-              <small class="text-muted">سجل عمليات النظام</small>
-            </div>
-            <div class="avatar">
-              <span class="avatar-initial rounded bg-label-{{ $card['color'] }}">
-                <i class="ti {{ $card['icon'] }} ti-26px"></i>
-              </span>
-            </div>
+      <div class="card card-premium-stats">
+        <div class="card-stats-header">
+          <div class="card-stats-badge {{ $card['trend_type'] }}">
+            {{ $card['trend'] }}
           </div>
+          <div class="card-stats-icon-wrapper icon-glow-{{ $card['color'] }}">
+            <i class="ti {{ $card['icon'] }}"></i>
+          </div>
+        </div>
+        <div class="card-stats-body">
+          <div class="card-stats-number">{{ number_format($card['value']) }}</div>
+          <div class="card-stats-label">{{ $card['label'] }}</div>
+        </div>
+        <div class="card-stats-footer-line">
+          <div class="card-stats-footer-progress bg-line-{{ $card['color'] }}" style="width: {{ rand(10, 100) }}%"></div>
         </div>
       </div>
     </div>

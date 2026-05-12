@@ -187,32 +187,40 @@
 <body class="massar-premium-theme">
   <div class="layout-wrapper layout-content-navbar">
     <div class="layout-container">
-      <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+      <aside id="layout-menu" class="layout-menu sidebar-premium menu-vertical menu bg-menu-theme">
         <div class="app-brand demo">
           <a href="{{ route('dashboard') }}" class="app-brand-link">
-            <span class="app-brand-text demo menu-text fw-bold">Massar</span>
-          </a>
-          <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto">
-            <i class="ti menu-toggle-icon d-none d-xl-block align-middle"></i>
-            <i class="ti ti-x d-block d-xl-none ti-md align-middle"></i>
+            <span class="app-brand-text demo menu-text fw-bold" style="font-size: 14pt">همة - لوحة التحكم</span>
           </a>
         </div>
         <div class="menu-inner-shadow"></div>
+        <div class="sidebar-bg-silhouette">
+            <svg viewBox="0 0 260 100" preserveAspectRatio="none" style="width: 100%; height: 100%;">
+                <path d="M0,100 L0,80 L40,40 L90,85 L140,30 L190,75 L230,20 L260,60 L260,100 Z" fill="rgba(255,255,255,0.05)"></path>
+                <path d="M0,100 L0,90 L60,50 L120,95 L180,45 L220,85 L260,55 L260,100 Z" fill="rgba(255,255,255,0.03)"></path>
+            </svg>
+        </div>
         <ul class="menu-inner py-1">
+          <li class="menu-header small">
+              <span class="menu-header-text">الرئيسية</span>
+              <div class="menu-header-line"></div>
+          </li>
+
           <li class="menu-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
             <a href="{{ route('dashboard') }}" class="menu-link"><i class="menu-icon tf-icons ti ti-smart-home"></i><div>الرئيسية</div></a>
           </li>
-          @can('manage-homepage')
-            <li class="menu-item {{ request()->routeIs('homepage.*') ? 'active' : '' }}">
-              <a href="{{ route('homepage.index') }}" class="menu-link"><i class="menu-icon tf-icons ti ti-layout-navbar"></i><div>الصفحة الرئيسية</div></a>
-            </li>
-          @endcan
-          @can('view-reports-center')
-            <li class="menu-item {{ request()->routeIs('reports.*') ? 'active' : '' }}">
-              <a href="{{ route('reports.index') }}" class="menu-link"><i class="menu-icon tf-icons ti ti-chart-donut-3"></i><div>مركز التقارير</div></a>
-            </li>
-          @endcan
+
+          <li class="menu-header small">
+              <span class="menu-header-text">النظام والإدارة</span>
+              <div class="menu-header-line"></div>
+          </li>
+
           @if(auth()->user()?->can('manage-users') || auth()->user()?->can('manage-roles') || auth()->user()?->can('manage-permissions') || auth()->user()?->can('view-activity-logs'))
+            @can('manage-homepage')
+            <li class="menu-item {{ request()->routeIs('homepage.*') ? 'active' : '' }}">
+              <a href="{{ route('homepage.index') }}" class="menu-link"><i class="menu-icon tf-icons ti ti-layout-navbar"></i><div>إدارة العرض</div></a>
+            </li>
+          @endcan
             <li class="menu-item {{ request()->routeIs('users.*') || request()->routeIs('access.*') ? 'open active' : '' }}">
               <a href="javascript:void(0);" class="menu-link menu-toggle">
                 <i class="menu-icon tf-icons ti ti-settings"></i>
@@ -256,6 +264,11 @@
               </a>
             </li>
           @endcan
+
+          <li class="menu-header small">
+              <span class="menu-header-text">القطاعات التشغيلية</span>
+              <div class="menu-header-line"></div>
+          </li>
 
           @can('view-relief')
             <li class="menu-item {{ request()->routeIs('relief.*') ? 'open active' : '' }}">
@@ -368,22 +381,53 @@
               </ul>
             </li>
           @endcan
+          <li class="menu-header small">
+              <span class="menu-header-text">االتقارير</span>
+              <div class="menu-header-line"></div>
+          </li>
+          @can('view-reports-center')
+            <li class="menu-item {{ request()->routeIs('reports.*') ? 'active' : '' }}">
+              <a href="{{ route('reports.index') }}" class="menu-link"><i class="menu-icon tf-icons ti ti-chart-donut-3"></i><div>مركز التقارير</div></a>
+            </li>
+          @endcan
         </ul>
+
+        {{-- Mountain Silhouette Background --}}
+        <div class="sidebar-bg-silhouette">
+            <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0,200 L0,150 L50,100 L100,160 L150,80 L200,170 L250,120 L300,180 L300,200 Z" fill="rgba(255,255,255,0.03)" />
+                <path d="M0,200 L0,170 L40,140 L80,180 L130,120 L180,190 L230,150 L280,195 L300,190 L300,200 Z" fill="rgba(255,255,255,0.05)" />
+            </svg>
+        </div>
       </aside>
       <div class="layout-page">
-        <nav class="layout-navbar container-xxl navbar navbar-expand-xl navbar-detached align-items-center bg-navbar-theme">
-          <div class="navbar-nav-right d-flex align-items-center w-100 justify-content-between">
-            <div class="d-flex align-items-center gap-3">
-              <a class="nav-item nav-link px-0 me-xl-6 d-xl-none layout-menu-toggle" href="javascript:void(0)">
+        <nav class="layout-navbar navbar navbar-expand-xl align-items-center bg-navbar-theme" id="layout-navbar">
+          <div class="container-fluid d-flex align-items-center w-100" id="navbar-collapse">
+            
+            <!-- Right side: Toggle & Date -->
+            <div class="navbar-nav align-items-center gap-2">
+              <a class="nav-item nav-link px-0 layout-menu-toggle" href="javascript:void(0)">
                 <i class="ti ti-menu-2 ti-md"></i>
               </a>
-              <h4 class="mb-0">{{ $pageTitle ?? 'Massar' }}</h4>
+              <div class="nav-item d-none d-md-flex align-items-center gap-2 text-muted ms-2">
+                <i class="ti ti-calendar ti-sm"></i>
+                <span class="small fw-medium">{{ \Carbon\Carbon::now()->locale('ar')->translatedFormat('l، d F Y') }}</span>
+              </div>
             </div>
-            <div class="massar-navbar-actions">
+            <div class="navbar-nav align-items-center flex-grow-1 justify-content-center px-4">
+              <div class="nav-item navbar-search-wrapper w-100" style="max-width: 500px;">
+                <div class="navbar-search-custom">
+                  <input type="text" class="form-control" placeholder="ابحث عن موظف، خدمة، طلب..." aria-label="Search...">
+                  <i class="ti ti-search"></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="massar-navbar-actions d-flex align-items-center gap-2">
               <div class="dropdown">
-                <button class="btn btn-icon btn-text-secondary rounded-pill dropdown-toggle hide-arrow" type="button" id="notificationsDropdown" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" title="الإشعارات">
+                <button class="btn btn-icon btn-text-secondary rounded-pill dropdown-toggle hide-arrow position-relative" type="button" id="notificationsDropdown" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" title="الإشعارات">
                   <i class="ti ti-bell ti-md"></i>
-                  <span id="notifications-badge" class="badge bg-danger rounded-pill badge-notifications position-absolute top-0 start-50 d-none">0</span>
+                  <span id="notifications-badge" class="badge bg-danger rounded-pill badge-notifications-premium d-none">0</span>
                 </button>
                 <div class="dropdown-menu dropdown-menu-end p-0 massar-notifications-menu" aria-labelledby="notificationsDropdown">
                   <div class="d-flex align-items-center justify-content-between px-4 py-3 border-bottom">
@@ -413,31 +457,59 @@
                 </div>
               </div>
 
+              <!-- Messages -->
+              <div class="nav-item">
+                <button class="btn btn-icon btn-text-secondary rounded-pill position-relative" type="button">
+                  <i class="ti ti-mail ti-md"></i>
+                  <span class="badge bg-primary rounded-pill badge-notifications-premium">5</span>
+                </button>
+              </div>
+
+              <!-- Vertical Divider -->
+              <div class="nav-item d-none d-md-block mx-2">
+                <div class="vr h-100 opacity-10" style="min-height: 24px;"></div>
+              </div>
+
               <div class="dropdown">
-                <button class="btn btn-text-secondary rounded-pill dropdown-toggle hide-arrow d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                  <span class="avatar avatar-sm bg-primary text-white">
-                    <span class="avatar-initial rounded-circle">{{ mb_substr(auth()->user()->name, 0, 1) }}</span>
-                  </span>
-                  <span class="d-none d-md-inline fw-medium">{{ auth()->user()->name }}</span>
+                <button class="btn btn-text-secondary rounded-pill dropdown-toggle hide-arrow d-flex align-items-center gap-3 px-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  <div class="text-end d-none d-md-block">
+                    <div class="fw-bold d-block text-dark" style="line-height: 1.2;">{{ auth()->user()->name }}</div>
+                    <small class="text-muted d-block" style="font-size: 0.7rem;">مدير النظام</small>
+                  </div>
+                  <div class="avatar avatar-md shadow-sm">
+                    <span class="avatar-initial rounded bg-label-dark fw-bold" style="background-color: #232a3b !important; color: #fff !important;">S</span>
+                  </div>
                 </button>
                 <ul class="dropdown-menu dropdown-menu-end">
                   <li>
                     <a class="dropdown-item" href="{{ route('profile.show') }}">
-                      <i class="ti ti-user me-2"></i>
-                      الملف الشخصي
+                      <i class="ti ti-user-check me-2 ti-sm"></i>
+                      <span>ملفي الشخصي</span>
                     </a>
                   </li>
-                  <li><hr class="dropdown-divider"></li>
                   <li>
-                    <form action="{{ route('logout') }}" method="POST">
+                    <div class="dropdown-divider"></div>
+                  </li>
+                  <li>
+                    <form method="POST" action="{{ route('logout') }}">
                       @csrf
-                      <button class="dropdown-item text-danger" type="submit">
-                        <i class="ti ti-logout me-2"></i>
-                        تسجيل الخروج
+                      <button type="submit" class="dropdown-item d-flex align-items-center">
+                        <i class="ti ti-logout me-2 ti-sm"></i>
+                        <span>تسجيل الخروج</span>
                       </button>
                     </form>
                   </li>
                 </ul>
+              </div>
+
+              <!-- Logout Shortcut -->
+              <div class="nav-item">
+                <form method="POST" action="{{ route('logout') }}" id="logout-form-quick">
+                  @csrf
+                  <a class="nav-link text-muted px-2" href="javascript:void(0);" onclick="document.getElementById('logout-form-quick').submit();">
+                    <i class="ti ti-logout-2 ti-md"></i>
+                  </a>
+                </form>
               </div>
             </div>
           </div>
