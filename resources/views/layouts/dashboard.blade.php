@@ -95,12 +95,6 @@
             </div>
 
             <div class="menu-inner-shadow"></div>
-            <div class="sidebar-bg-silhouette">
-                <svg viewBox="0 0 260 100" preserveAspectRatio="none" style="width: 100%; height: 100%;">
-                    <path d="M0,100 L0,80 L40,40 L90,85 L140,30 L190,75 L230,20 L260,60 L260,100 Z" fill="rgba(255,255,255,0.05)"></path>
-                    <path d="M0,100 L0,90 L60,50 L120,95 L180,45 L220,85 L260,55 L260,100 Z" fill="rgba(255,255,255,0.03)"></path>
-                </svg>
-            </div>
             <ul class="menu-inner py-1">
                 <li class="menu-item mb-4">
                     <a href="/" class="menu-link" style="background: rgba(255,255,255,0.05); border-radius: 12px;">
@@ -146,12 +140,10 @@
                 @endforeach
             </ul>
             
-            {{-- Mountain Silhouette Background --}}
-            <div class="sidebar-bg-silhouette">
-                <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M0,200 L0,150 L50,100 L100,160 L150,80 L200,170 L250,120 L300,180 L300,200 Z" fill="rgba(255,255,255,0.03)" />
-                    <path d="M0,200 L0,170 L40,140 L80,180 L130,120 L180,190 L230,150 L280,195 L300,190 L300,200 Z" fill="rgba(255,255,255,0.05)" />
-                </svg>
+            {{-- Luxury Marble Background --}}
+            <div class="sidebar-bg-luxury-marble">
+                <div class="marble-texture"></div>
+                <div class="marble-overlay"></div>
             </div>
         </aside>
         <!-- / Menu -->

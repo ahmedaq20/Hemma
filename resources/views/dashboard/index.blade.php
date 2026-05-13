@@ -176,8 +176,8 @@
   @endforeach
 </div>
 
-<div class="card">
-  <div class="card-header d-flex align-items-center justify-content-between">
+<div class="premium-table-container mt-6">
+  <div class="card-header d-flex align-items-center justify-content-between px-0">
     <h5 class="card-title mb-0">
       <i class="ti ti-history me-2 text-secondary"></i>آخر العمليات
     </h5>
@@ -186,31 +186,31 @@
     </a>
   </div>
   <div class="table-responsive">
-    <table class="table border-top massar-datatable" data-page-length="10" data-search-placeholder="ابحث في السجل">
+    <table class="table massar-premium-table massar-datatable" data-page-length="10" data-search-placeholder="ابحث عن موظف بالاسم، الهوية، أو أي معلومة متاحة..">
       <thead>
         <tr>
-          <th>الوقت</th>
-          <th>المستخدم</th>
-          <th>الإجراء</th>
-          <th>النموذج</th>
-          <th>المعرف</th>
-          <th>IP</th>
+          <th><span class="th-content">الوقت</span></th>
+          <th><span class="th-content">المستخدم</span></th>
+          <th><span class="th-content">الإجراء</span></th>
+          <th><span class="th-content">النموذج</span></th>
+          <th><span class="th-content">المعرف</span></th>
+          <th><span class="th-content">IP</span></th>
         </tr>
       </thead>
       <tbody>
         @forelse ($recentActivityLogs as $log)
           <tr>
             <td>
-              <small class="text-muted">{{ $log->created_at?->format('Y-m-d H:i') }}</small>
+              <small class="text-muted fw-medium">{{ $log->created_at?->format('Y-m-d H:i') }}</small>
             </td>
             <td>
-              <div class="d-flex align-items-center gap-2">
+              <div class="d-flex align-items-center justify-content-center gap-2">
                 <span class="avatar avatar-xs">
                   <span class="avatar-initial rounded-circle bg-label-primary" style="font-size:.65rem;">
                     {{ mb_substr($log->user?->name ?? 'ن', 0, 1) }}
                   </span>
                 </span>
-                <span class="text-heading">{{ $log->user?->name ?? 'النظام' }}</span>
+                <span class="text-heading fw-bold">{{ $log->user?->name ?? 'النظام' }}</span>
               </div>
             </td>
             <td><code class="text-body">{{ $log->action }}</code></td>

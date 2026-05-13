@@ -345,8 +345,8 @@ html:not([dir="rtl"]) .sidebar-premium {
 }
 
 .sidebar-premium .app-brand {
-    padding-top: 2rem !important;
-    padding-bottom: 1.5rem !important;
+    padding-top: 1rem !important;
+    padding-bottom: 0.5rem !important;
     justify-content: center !important;
     min-height: auto !important;
     height: auto !important;
@@ -390,15 +390,44 @@ html:not([dir="rtl"]) .sidebar-premium {
     transform: translateY(-50%) scale(1.1);
 }
 
-.sidebar-bg-silhouette {
+.sidebar-bg-luxury-marble {
     position: absolute;
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 150px;
+    height: 280px;
+    overflow: hidden;
     pointer-events: none;
     z-index: 0;
-    opacity: 0.8;
+    opacity: 0.5;
+    /* Container opacity */
+    mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+.marble-texture {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../../public/assets/img/textures/black_marble.png');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.4;
+    /* Texture opacity */
+}
+
+.marble-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top,
+            rgba(15, 23, 42, 0.1) 0%,
+            rgba(15, 23, 42, 0.6) 100%);
+    /* Lighter overlay */
+    backdrop-filter: blur(0.5px);
 }
 
 .layout-navbar {
@@ -665,6 +694,313 @@ html:not([dir="rtl"]) .sidebar-premium {
 
 .bg-line-info {
     background: #00cfe8;
+}
+
+/* Premium Table Design - Diamond Header Style */
+.premium-table-container {
+    padding: 1rem 0;
+    background: #fff;
+    border-radius: 20px;
+    max-width: 100% !important;
+    overflow: hidden;
+    /* Strict clip */
+    margin: 0 !important;
+}
+
+.premium-table-container .table-responsive {
+    overflow-x: auto !important;
+    /* Allow internal scroll only if absolutely needed */
+    max-width: 100% !important;
+    padding: 0 1rem;
+    /* Give internal breathing room */
+}
+
+.massar-premium-table {
+    width: 100% !important;
+    max-width: 100% !important;
+    border-collapse: collapse !important;
+    /* Connected rows */
+    table-layout: auto;
+    margin-bottom: 0 !important;
+}
+
+.massar-premium-table thead th {
+    background: transparent !important;
+    color: #88a0b9 !important;
+    font-weight: 600 !important;
+    font-size: 0.85rem !important;
+    padding: 1.5rem 1rem 1.2rem 1rem !important;
+    border-top: 1px solid #cbd5e0 !important;
+    /* Premium Top Border */
+    border-bottom: 1px solid #cbd5e0 !important;
+    /* Premium Bottom Border */
+    text-align: center !important;
+    position: relative;
+    letter-spacing: 0.5px;
+}
+
+.th-content {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 0.5rem;
+}
+
+/* Hide Default DataTables Sorting Icons cleanly */
+.massar-premium-table thead th::before,
+.massar-premium-table thead th::after {
+    display: none !important;
+}
+
+/* The Diamond Divider Line - Anchor to thead row */
+.massar-premium-table thead {
+    /* Borders moved to th for better connectivity */
+    position: relative;
+}
+
+/* The Diamond centered on the line */
+.th-content::after {
+    content: '';
+    display: block;
+    position: absolute;
+    bottom: -23px;
+    /* Nudged down to sit perfectly on the border */
+    left: 50%;
+    width: 9px;
+    height: 9px;
+    background: #4f46e5;
+    transform: translateX(-50%) rotate(45deg);
+    z-index: 5;
+    border: 2px solid #fff;
+    /* Cuts the line */
+}
+
+.massar-premium-table tbody tr {
+    transition: all 0.2s ease;
+    background: #fff !important;
+}
+
+.massar-premium-table tbody tr:hover {
+    background: #f8faff !important;
+}
+
+.massar-premium-table tbody td {
+    padding: 1.1rem 1rem !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    /* Thin row divider */
+    vertical-align: middle !important;
+    text-align: center !important;
+    font-size: 0.9rem;
+    color: #444;
+}
+
+.massar-premium-table tbody tr:last-child td {
+    border-bottom: none !important;
+}
+
+/* Action Buttons */
+.btn-action-view {
+    color: #7367f0;
+    background: rgba(115, 103, 240, 0.08);
+    border: none;
+    padding: 8px;
+    border-radius: 10px;
+    margin: 0 4px;
+    transition: all 0.2s;
+}
+
+.btn-action-edit {
+    color: #28c76f;
+    background: rgba(40, 199, 111, 0.08);
+    border: none;
+    padding: 8px;
+    border-radius: 10px;
+    margin: 0 4px;
+    transition: all 0.2s;
+}
+
+.btn-action-delete {
+    color: #ea5455;
+    background: rgba(234, 84, 85, 0.08);
+    border: none;
+    padding: 8px;
+    border-radius: 10px;
+    margin: 0 4px;
+    transition: all 0.2s;
+}
+
+.btn-action-view:hover {
+    background: #7367f0;
+    color: #fff;
+    transform: scale(1.1);
+}
+
+.btn-action-edit:hover {
+    background: #28c76f;
+    color: #fff;
+    transform: scale(1.1);
+}
+
+.btn-action-delete:hover {
+    background: #ea5455;
+    color: #fff;
+    transform: scale(1.1);
+}
+
+/* DataTables Controls - Search & Length Menu Refinement */
+.dataTables_wrapper .row:first-child {
+    padding: 1rem 1rem 2rem 1rem !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-direction: row-reverse !important;
+    /* Proper RTL alignment */
+}
+
+/* Search Box Styling - Full Width & Soft Corners */
+.dataTables_filter {
+    flex: 1;
+    width: 100%;
+}
+
+.dataTables_filter label {
+    width: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin: 0;
+    color: transparent !important;
+    font-size: 0.1px;
+}
+
+.dataTables_filter input {
+    width: 100% !important;
+    background-color: #f8faff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 15px !important;
+    /* Softened corners */
+    padding: 0.75rem 3rem 0.75rem 1.25rem !important;
+    font-size: 0.95rem !important;
+    color: #4a5568 !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    margin: 0 !important;
+    height: 52px !important;
+    /* Slightly taller for more premium feel */
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.dataTables_filter input:focus {
+    background-color: #fff !important;
+    border-color: #4f46e5 !important;
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1) !important;
+    outline: none;
+}
+
+/* Search Icon */
+.dataTables_filter label::after {
+    content: '\eb1c';
+    /* Correct Tabler Search Icon */
+    font-family: 'tabler-icons' !important;
+    position: absolute;
+    right: 1.25rem;
+    font-size: 1.2rem;
+    color: #a0aec0;
+    pointer-events: none;
+}
+
+/* Length Menu Styling */
+.dataTables_length {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.dataTables_length label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+    color: transparent !important;
+    /* Hide original 'Show entries' text */
+    margin: 0;
+    font-size: 0.1px;
+    /* Fallback for hiding text */
+    cursor: default;
+    user-select: none;
+    flex-direction: row-reverse;
+    /* [Select] [Text/Icon] in RTL */
+}
+
+/* Add 'عرض السجلات' text */
+.dataTables_length label::before {
+    content: 'عرض السجلات';
+    font-size: 0.9rem;
+    color: #718096;
+    font-weight: 600;
+    order: 2;
+}
+
+/* List Icon */
+.dataTables_length label::after {
+    content: '\eb6b';
+    /* Correct Tabler List Icon */
+    font-family: 'tabler-icons' !important;
+    font-size: 1.25rem;
+    color: #a0aec0;
+    order: 3;
+    margin-right: 2px;
+}
+
+.dataTables_length select {
+    background-color: #f8faff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 12px !important;
+    padding: 0.4rem 0.8rem !important;
+    min-width: 80px;
+    height: 42px !important;
+    cursor: pointer;
+    color: #4a5568 !important;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a0aec0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left 0.7rem center;
+    padding-left: 2rem !important;
+    font-weight: 700;
+    font-size: 0.95rem;
+    order: 1;
+}
+
+/* Custom Pagination */
+.massar-premium-pagination .page-item .page-link {
+    border-radius: 12px !important;
+    margin: 0 4px;
+    border: none !important;
+    background: #f8f9fa;
+    color: #88a0b9;
+    font-weight: 600;
+    box-shadow: none !important;
+}
+
+.massar-premium-pagination .page-item.active .page-link {
+    background: #7367f0 !important;
+    color: #fff !important;
+    box-shadow: 0 4px 12px rgba(115, 103, 240, 0.3) !important;
+}
+
+/* DataTables Info Text Refinement (Light/Bold Contrast) */
+.dataTables_info {
+    color: #64748b !important;
+    /* Darkened for better visibility */
+    font-weight: 500 !important;
+    font-size: 0.85rem !important;
+    padding-top: 1.5rem !important;
+}
+
+.dataTables_info .fw-bold {
+    color: #4a5568 !important;
+    font-weight: 700 !important;
+    margin: 0 2px;
+    /* Reduced spacing */
 }
 
 .layout-navbar.navbar-detached {

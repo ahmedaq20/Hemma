@@ -609,8 +609,8 @@
         scroller: true,
         "language": {
             "emptyTable": "لا توجد بيانات متاحة في الجدول",
-            "info": "إظهار _START_ إلى _END_ من أصل _TOTAL_ مدخل",
-            "infoEmpty": "إظهار 0 إلى 0 من أصل 0 مدخل",
+            "info": "عرض _START_ إلى _END_ من أصل _TOTAL_ مدخل",
+            "infoEmpty": "عرض 0 إلى 0 من أصل 0 مدخل",
             "infoFiltered": "(مفلترة من أصل _MAX_ مدخل)",
             "lengthMenu": "عرض _MENU_ مدخل لكل صفحة",
             "loadingRecords": "جارٍ التحميل...",
