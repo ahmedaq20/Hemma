@@ -1080,7 +1080,7 @@ small.text-muted {
 .bg-label-warning,
 .bg-label-danger,
 .bg-label-secondary {
-    border-radius: var(--ds-radius-md) !important;
+    /* border-radius: var(--ds-radius-md) !important; */
 }
 
 .bg-label-primary,

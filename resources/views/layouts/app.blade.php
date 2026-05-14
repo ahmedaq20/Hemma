@@ -191,7 +191,7 @@
         <div class="app-brand demo">
           <a href="{{ route('dashboard') }}" class="app-brand-link">
             <!-- <span class="app-brand-text demo menu-text fw-bold" style="font-size: 20pt">هـــــــــمَّـــــــــة</span> -->
-            <img src="{{ asset('assets/img/hemma logo.png') }}" alt="Hemma Logo" style="width: 70%; height: 80px;">
+            <img src="{{ asset('assets/img/hemma logo.png') }}" alt="Hemma Logo" style="width: 60%; height: 70px;">
           </a>
         </div>
         <div class="menu-inner-shadow"></div>
