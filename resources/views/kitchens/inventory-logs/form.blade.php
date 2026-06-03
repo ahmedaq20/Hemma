@@ -1,55 +1,88 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="card">
-  <div class="card-header"><h5 class="mb-0">{{ $pageTitle }}</h5></div>
-  <div class="card-body">
-    <form action="{{ $formAction }}" method="POST">
-      @csrf
-      <div class="row g-4">
-        <div class="col-md-4">
-          <label class="form-label">المطبخ</label>
-          <select class="form-select" name="kitchen_id" required>
-            <option value="">-- اختر مطبخ --</option>
-            @foreach ($kitchens as $kitchen)
-              <option value="{{ $kitchen->id }}" @selected(old('kitchen_id') == $kitchen->id)>{{ $kitchen->name }}</option>
-            @endforeach
-          </select>
+<div class="row">
+  <div class="col-12 col-lg-10 col-xl-9 mx-auto">
+    <div class="card" style="border-radius: 6px !important; border: none !important; box-shadow: var(--ds-shadow-card, 0 14px 38px rgba(15,23,42,0.07)); overflow: hidden !important; background: var(--ds-surface, #ffffff);">
+      <div class="card-header p-4 d-flex justify-content-between align-items-center" style="border-bottom: 1px solid var(--ds-border, #e5eaf1) !important;">
+        <div>
+          <h5 class="card-title fw-bolder mb-1" style="font-family: 'Cairo', sans-serif; font-size: 1.15rem; color: var(--ds-text, #0f172a);">
+            <i class="ti ti-archive text-primary me-2"></i>{{ $pageTitle }}
+          </h5>
+          <p class="mb-0 small text-muted" style="font-size: 0.85rem; font-family: 'Cairo', sans-serif;">تسجيل حركات المخزون من إدخال وإخراج للمواد في المطابخ</p>
         </div>
-        <div class="col-md-4">
-          <label class="form-label">المادة</label>
-          <select class="form-select" name="resource_id" required>
-            <option value="">-- اختر مادة --</option>
-            @foreach ($resources as $resource)
-              <option value="{{ $resource->id }}" @selected(old('resource_id') == $resource->id)>
-                {{ $resource->name }} ({{ $resource->unit }})
-              </option>
-            @endforeach
-          </select>
-        </div>
-        <div class="col-md-4">
-          <label class="form-label">النوع</label>
-          <select class="form-select" name="type" required>
-            @foreach ($types as $type)
-              <option value="{{ $type }}" @selected(old('type', 'in') === $type)>{{ $typeLabels[$type] ?? $type }}</option>
-            @endforeach
-          </select>
-        </div>
-        <div class="col-md-4">
-          <label class="form-label">الكمية</label>
-          <input type="number" min="0.01" step="0.01" class="form-control" name="quantity" value="{{ old('quantity') }}" required>
-        </div>
-        <div class="col-12">
-          <label class="form-label">ملاحظة</label>
-          <textarea class="form-control" name="notes" rows="3">{{ old('notes') }}</textarea>
-        </div>
+        <a href="{{ route('kitchens.inventory-logs.index') }}" class="btn btn-sm btn-label-secondary" style="font-family: 'Cairo', sans-serif; font-weight: 600;">
+          <i class="ti ti-arrow-right me-1"></i>العودة لسجل المخزون
+        </a>
       </div>
-      <div class="d-flex gap-2 mt-5">
-        <button class="btn btn-primary" type="submit">حفظ</button>
-        <a href="{{ route('kitchens.inventory-logs.index') }}" class="btn btn-label-secondary">إلغاء</a>
+      <div class="card-body p-4 pt-3">
+        <form action="{{ $formAction }}" method="POST">
+          @csrf
+
+          {{-- ── القسم 1: تفاصيل الحركة ── --}}
+          <div class="col-12 mt-3 mb-1">
+            <div class="d-flex align-items-center gap-2 pb-2 border-bottom" style="border-color: var(--ds-border, #e5eaf1) !important;">
+              <span class="p-1 bg-label-primary rounded-2 text-primary" style="display: flex; align-items: center; justify-content: center; width: 32px; height: 32px;">
+                <i class="ti ti-transfer-in fs-5"></i>
+              </span>
+              <div>
+                <h6 class="fw-bold mb-0" style="font-family: 'Cairo', sans-serif; font-size: 0.95rem; color: var(--ds-text, #0f172a);">تفاصيل حركة المخزون</h6>
+                <p class="mb-0 text-muted small" style="font-family: 'Cairo', sans-serif; font-size: 0.8rem;">حدد المطبخ والمادة ونوع الحركة والكمية المسجلة</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-4 mt-1">
+            <div class="col-md-4">
+              <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; color: var(--ds-text-soft, #334155); font-size: 0.9rem;">المطبخ <span class="text-danger">*</span></label>
+              <select class="form-select" name="kitchen_id" required style="font-family: 'Cairo', sans-serif; border-radius: 8px;">
+                <option value="">-- اختر مطبخ --</option>
+                @foreach ($kitchens as $kitchen)
+                  <option value="{{ $kitchen->id }}" @selected(old('kitchen_id') == $kitchen->id)>{{ $kitchen->name }}</option>
+                @endforeach
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; color: var(--ds-text-soft, #334155); font-size: 0.9rem;">المادة <span class="text-danger">*</span></label>
+              <select class="form-select" name="resource_id" required style="font-family: 'Cairo', sans-serif; border-radius: 8px;">
+                <option value="">-- اختر مادة --</option>
+                @foreach ($resources as $resource)
+                  <option value="{{ $resource->id }}" @selected(old('resource_id') == $resource->id)>
+                    {{ $resource->name }} ({{ $resource->unit }})
+                  </option>
+                @endforeach
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; color: var(--ds-text-soft, #334155); font-size: 0.9rem;">نوع الحركة <span class="text-danger">*</span></label>
+              <select class="form-select" name="type" required style="font-family: 'Cairo', sans-serif; border-radius: 8px;">
+                @foreach ($types as $type)
+                  <option value="{{ $type }}" @selected(old('type', 'in') === $type)>{{ $typeLabels[$type] ?? $type }}</option>
+                @endforeach
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; color: var(--ds-text-soft, #334155); font-size: 0.9rem;">الكمية <span class="text-danger">*</span></label>
+              <input type="number" min="0.01" step="0.01" class="form-control" name="quantity" value="{{ old('quantity') }}" required placeholder="مثال: 25.5" style="font-family: monospace; border-radius: 8px;">
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; color: var(--ds-text-soft, #334155); font-size: 0.9rem;">ملاحظة</label>
+              <textarea class="form-control" name="notes" rows="3" placeholder="أضف أي ملاحظات توضيحية عن هذه الحركة..." style="font-family: 'Cairo', sans-serif; border-radius: 8px;">{{ old('notes') }}</textarea>
+            </div>
+          </div>
+
+          {{-- أزرار الإجراءات ── --}}
+          <div class="col-12 d-flex justify-content-between align-items-center mt-5 pt-3" style="border-top: 1px solid var(--ds-border, #e5eaf1) !important;">
+            <a href="{{ route('kitchens.inventory-logs.index') }}" class="btn btn-label-secondary px-4 py-2 border-0" style="border-radius: 10px; font-weight: 600; font-size: 0.9rem; min-width: 100px; font-family: 'Cairo', sans-serif;">
+              <i class="ti ti-x me-1"></i>إلغاء
+            </a>
+            <button class="btn px-4 py-2 border-0" type="submit" style="border-radius: 10px; font-weight: 700; font-size: 0.9rem; min-width: 120px; font-family: 'Cairo', sans-serif; background: var(--ds-blue-600, #2563eb); color: #ffffff; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);">
+              <i class="ti ti-device-floppy me-1"></i>حفظ الحركة
+            </button>
+          </div>
+        </form>
       </div>
-    </form>
+    </div>
   </div>
 </div>
 @endsection
-

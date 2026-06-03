@@ -22,7 +22,7 @@
                         @csrf
                         @method('DELETE')
                         <a type="submit" class="btn" style="border: none; color: red"
-                           onclick="event.preventDefault(); confirm('Are you sure to delete?') ? this.closest('form').submit() : false;">
+                           data-confirm="هل أنت متأكد من رغبتك في حذف هذا العضو؟ لا يمكن التراجع عن هذه العملية." data-confirm-title="تأكيد الحذف" data-confirm-type="danger" data-confirm-btn="نعم، حذف">
                             <i class="fas fa-trash"></i></a>
                     </form>
                 </div>

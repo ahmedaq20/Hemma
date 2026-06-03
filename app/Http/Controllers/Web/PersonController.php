@@ -149,23 +149,25 @@ class PersonController extends Controller
             ? '<span class="badge bg-label-success">منسب ('.$person->projects_count.')</span>'
             : '<span class="badge bg-label-secondary">غير منسب</span>';
 
-        $actions = '<div class="massar-actions">';
-        $actions .= '<a href="'.e(route('relief.assignment-check', ['id_number' => $person->id_number])).'" class="btn btn-sm btn-icon btn-text-secondary waves-effect waves-light rounded-pill" data-bs-toggle="tooltip" title="فحص التنسيب" aria-label="فحص التنسيب"><i class="ti ti-search"></i></a>';
+        $actions = '<div class="d-flex align-items-center justify-content-center gap-1">';
+        $actions .= '<a href="'.e(route('relief.assignment-check', ['id_number' => $person->id_number])).'" class="btn btn-sm btn-icon btn-label-info rounded-pill waves-effect" data-bs-toggle="tooltip" title="فحص التنسيب" aria-label="فحص التنسيب"><i class="ti ti-search fs-5"></i></a>';
 
         if ($request->user()?->can('manage-relief')) {
             $toggleApproval = $status !== 'approved' ? 1 : 0;
             $approveTitle = $status !== 'approved' ? 'اعتماد المستفيد' : 'إلغاء الاعتماد';
+            $approveBtnClass = $status !== 'approved' ? 'btn-label-success' : 'btn-label-warning';
+            $approveIcon = $status !== 'approved' ? 'ti-circle-check' : 'ti-circle-x';
 
-            $actions .= '<a href="'.e(route('relief.people.edit', $person)).'" class="btn btn-sm btn-icon btn-text-secondary waves-effect waves-light rounded-pill" data-bs-toggle="tooltip" title="تعديل" aria-label="تعديل"><i class="ti ti-edit"></i></a>';
+            $actions .= '<a href="'.e(route('relief.people.edit', $person)).'" class="btn btn-sm btn-icon btn-label-primary rounded-pill waves-effect" data-bs-toggle="tooltip" title="تعديل" aria-label="تعديل"><i class="ti ti-edit fs-5"></i></a>';
             $actions .= '<form action="'.e(route('relief.people.approve', $person)).'" method="POST" class="d-inline">'
                 .csrf_field()
                 .'<input type="hidden" name="approved" value="'.$toggleApproval.'">'
-                .'<button class="btn btn-sm btn-icon btn-text-secondary waves-effect waves-light rounded-pill btn-text-success" type="submit" data-bs-toggle="tooltip" title="'.$approveTitle.'" aria-label="'.$approveTitle.'"><i class="ti ti-circle-check"></i></button>'
+                .'<button class="btn btn-sm btn-icon '.$approveBtnClass.' rounded-pill waves-effect" type="submit" data-bs-toggle="tooltip" title="'.$approveTitle.'" aria-label="'.$approveTitle.'"><i class="ti '.$approveIcon.' fs-5"></i></button>'
                 .'</form>';
             $actions .= '<form action="'.e(route('relief.people.destroy', $person)).'" method="POST" class="d-inline">'
                 .csrf_field()
                 .method_field('DELETE')
-                .'<button class="btn btn-sm btn-icon btn-text-secondary waves-effect waves-light rounded-pill btn-text-danger" type="submit" onclick="return confirm(\'هل أنت متأكد؟\')" data-bs-toggle="tooltip" title="حذف" aria-label="حذف"><i class="ti ti-trash"></i></button>'
+                .'<button class="btn btn-sm btn-icon btn-label-danger rounded-pill waves-effect" type="submit" data-confirm="هل أنت متأكد من رغبتك في حذف هذا المستفيد؟" data-confirm-title="تأكيد الحذف" data-confirm-type="danger" data-confirm-btn="حذف" data-bs-toggle="tooltip" title="حذف" aria-label="حذف"><i class="ti ti-trash fs-5"></i></button>'
                 .'</form>';
         }
 

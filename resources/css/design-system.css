@@ -704,7 +704,8 @@ html:not([dir="rtl"]) .sidebar-premium {
     max-width: 100% !important;
     overflow: hidden;
     /* Strict clip */
-    margin: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
 }
 
 .premium-table-container .table-responsive {

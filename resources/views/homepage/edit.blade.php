@@ -31,20 +31,22 @@
       @csrf
       @method('PUT')
 
-      <div class="card">
-        <div class="card-header d-flex align-items-center justify-content-between">
+      <div class="card" style="border-radius: 6px !important; border: none !important; box-shadow: var(--ds-shadow-card, 0 14px 38px rgba(15,23,42,0.07)); overflow: hidden !important; background: var(--ds-surface, #ffffff);">
+        <div class="card-header d-flex align-items-start justify-content-between p-4" style="border-bottom: 1px solid var(--ds-border, #e5eaf1) !important;">
           <div>
-            <h5 class="card-title mb-0">{{ $sectionLabels[$section->section_key] ?? $section->section_key }}</h5>
-            <small class="text-muted">تعديل محتوى هذا القسم بالعربية والإنجليزية</small>
+            <h5 class="card-title fw-bolder mb-1" style="font-family: 'Cairo', sans-serif; font-size: 1.15rem; color: var(--ds-text, #0f172a);">{{ $sectionLabels[$section->section_key] ?? $section->section_key }}</h5>
+            <p class="mb-0 small" style="font-size: 0.85rem; line-height: 1.5; font-family: 'Cairo', sans-serif; color: var(--ds-text-muted, #64748b);">تعديل محتوى هذا القسم بالعربية والإنجليزية</p>
           </div>
-          <div class="form-check form-switch mb-0">
-            <input class="form-check-input" type="checkbox" role="switch" id="isVisible" name="is_visible" value="1"
-              @checked($section->is_visible)>
-            <label class="form-check-label" for="isVisible">عرض القسم</label>
+          <div class="d-flex align-items-center gap-2 p-2" style="background: var(--ds-surface-muted, #f3f6fa); border-radius: 10px; border: 1px solid var(--ds-border, #e5eaf1);">
+            <div class="form-check form-switch mb-0">
+              <input class="form-check-input" type="checkbox" role="switch" id="isVisible" name="is_visible" value="1"
+                @checked($section->is_visible)>
+              <label class="form-check-label fw-medium" for="isVisible" style="color: var(--ds-text-soft, #334155); font-family: 'Cairo', sans-serif;">عرض القسم</label>
+            </div>
           </div>
         </div>
 
-        <div class="card-body">
+        <div class="card-body p-4">
 
           {{-- ==================== HERO ==================== --}}
           @if($section->section_key === 'hero')
@@ -60,8 +62,8 @@
 
           {{-- ==================== STATS ==================== --}}
           @elseif($section->section_key === 'stats')
-            <div class="alert alert-info d-flex gap-2 align-items-start">
-              <i class="ti ti-info-circle mt-1 flex-shrink-0"></i>
+            <div class="alert d-flex gap-2 align-items-start mb-4" style="background: var(--ds-info-soft, #eef8ff); border: 1px solid rgba(2, 132, 199, 0.15); color: var(--ds-info, #0284c7); border-radius: 12px; font-family: 'Cairo', sans-serif; font-size: 0.85rem; line-height: 1.6;">
+              <i class="ti ti-info-circle mt-1 flex-shrink-0" style="font-size: 1.2rem;"></i>
               <div>
                 الأرقام الإحصائية (عدد الأسر، المشاريع، إلخ) تُستخرج تلقائياً من قاعدة البيانات ولا تحتاج إلى إدخال يدوي.
                 يمكنك فقط تعديل عنوان هذا القسم.
@@ -121,8 +123,8 @@
 
           {{-- ==================== MAP ==================== --}}
           @elseif($section->section_key === 'map')
-            <div class="alert alert-info d-flex gap-2 align-items-start">
-              <i class="ti ti-info-circle mt-1 flex-shrink-0"></i>
+            <div class="alert d-flex gap-2 align-items-start mb-4" style="background: var(--ds-info-soft, #eef8ff); border: 1px solid rgba(2, 132, 199, 0.15); color: var(--ds-info, #0284c7); border-radius: 12px; font-family: 'Cairo', sans-serif; font-size: 0.85rem; line-height: 1.6;">
+              <i class="ti ti-info-circle mt-1 flex-shrink-0" style="font-size: 1.2rem;"></i>
               <div>
                 بيانات الخريطة (الحدود الجغرافية للمناطق) تُستخرج تلقائياً من جدول المناطق.
                 يمكنك تعديل عنوان ونص هذا القسم فقط.
@@ -215,11 +217,11 @@
 
         </div>{{-- /card-body --}}
 
-        <div class="card-footer d-flex justify-content-between align-items-center gap-2">
-          <a href="{{ route('homepage.index') }}" class="btn btn-outline-secondary">
+        <div class="card-footer p-4 d-flex justify-content-between align-items-center gap-2" style="border-top: 1px solid var(--ds-border, #e5eaf1) !important;">
+          <a href="{{ route('homepage.index') }}" class="btn btn-label-secondary px-4 py-2 border-0" style="border-radius: 10px; font-weight: 600; font-size: 0.9rem; min-width: 100px; font-family: 'Cairo', sans-serif;">
             <i class="ti ti-arrow-right me-1"></i> رجوع
           </a>
-          <button type="submit" class="btn btn-primary">
+          <button type="submit" class="btn px-4 py-2 border-0" style="border-radius: 10px; font-weight: 700; font-size: 0.9rem; min-width: 100px; transition: all 0.2s; font-family: 'Cairo', sans-serif; background: var(--ds-blue-600, #2563eb); color: #ffffff;">
             <i class="ti ti-device-floppy me-1"></i> حفظ التغييرات
           </button>
         </div>

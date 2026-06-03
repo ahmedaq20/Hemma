@@ -147,10 +147,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('users', UserController::class)->except(['show'])->middleware('permission:manage-users');
     Route::prefix('access')->name('access.')->group(function () {
         Route::middleware('permission:manage-roles')->group(function () {
-            Route::get('roles', [RoleController::class, 'index'])->name('roles.index');
-            Route::post('roles', [RoleController::class, 'store'])->name('roles.store');
-            Route::put('roles/{role}', [RoleController::class, 'update'])->name('roles.update');
-            Route::delete('roles/{role}', [RoleController::class, 'destroy'])->name('roles.destroy');
+            Route::resource('roles', RoleController::class)->except(['show']);
         });
 
         Route::middleware('permission:manage-permissions')->group(function () {

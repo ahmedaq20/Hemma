@@ -9,20 +9,65 @@
       background-color: rgba(var(--bs-primary-rgb), 0.08);
       border-inline-start: 3px solid var(--bs-primary);
     }
+    /* Luxury overrides */
+    .message-index-page.card {
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
+        border: 1px solid rgba(226, 232, 240, 0.9);
+        overflow: hidden;
+    }
+    .email-filter-folders li {
+        border-radius: 8px;
+        margin: 0 10px;
+        padding: 6px 12px;
+        transition: all 0.2s ease;
+    }
+    .email-filter-folders li.active {
+        background-color: rgba(68, 126, 242, 0.1) !important;
+        border: none !important;
+    }
+    .email-filter-folders li.active a, .email-filter-folders li.active i {
+        color: #447ef2 !important;
+        font-weight: 600;
+    }
+    .email-filter-folders li:hover:not(.active) {
+        background-color: #f8fafc;
+    }
+    .app-email-search-wrapper {
+        background-color: #f8fafc;
+        border-radius: 8px;
+        padding: 4px 10px;
+        border: 1px solid #e2e8f0;
+    }
+    .app-email-search-wrapper input {
+        background-color: transparent !important;
+    }
+    .app-email-search-wrapper input:focus {
+        background-color: transparent !important;
+        box-shadow: none;
+    }
   </style>
 @endpush
 
 @section('content')
-<div class="app-email card message-index-page">
+<!-- Page Header -->
+<div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between mb-4 gap-3">
+  <div>
+    <h4 class="fw-bolder text-dark mb-1" style="font-size: 1.4rem; letter-spacing: -0.5px;">المراسلات</h4>
+    <p class="text-secondary mb-0" style="font-size: 0.95rem;">إدارة كافة الرسائل الواردة والصادرة والتواصل الداخلي للنظام.</p>
+  </div>
+</div>
+
+<div class="app-email card message-index-page luxury-corp-card">
   <div class="row g-0">
     <div class="col app-email-sidebar border-end flex-grow-0" id="app-email-sidebar">
       <div class="btn-compost-wrapper d-grid">
         @if ($canCompose)
-          <a href="{{ route('messages.create') }}" class="btn btn-primary btn-compose">
-            <i class="ti ti-pencil me-2"></i>رسالة جديدة
+          <a href="{{ route('messages.create') }}" class="btn d-flex align-items-center justify-content-center gap-2" style="background-color: #447ef2; color: #ffffff; border: none; border-radius: 8px; font-weight: 600; box-shadow: 0 4px 10px rgba(68, 126, 242, 0.25); height: 2.8rem;">
+            <i class="ti ti-pencil fs-5"></i>رسالة جديدة
           </a>
         @else
-          <button type="button" class="btn btn-label-secondary btn-compose" disabled>
+          <button type="button" class="btn btn-label-secondary" style="border-radius: 8px; font-weight: 600; height: 2.8rem;" disabled>
             لا تملك صلاحية الإرسال
           </button>
         @endif
@@ -62,8 +107,8 @@
             <div class="d-flex align-items-center w-100">
               <i class="ti ti-menu-2 ti-lg cursor-pointer d-block d-lg-none me-4 mb-4" data-email-sidebar-toggle></i>
               <div class="mb-4 w-100">
-                <div class="input-group input-group-merge shadow-none">
-                  <span class="input-group-text border-0 ps-0 py-0" id="email-search"><i class="ti ti-search ti-lg"></i></span>
+                <div class="input-group input-group-merge shadow-none app-email-search-wrapper">
+                  <span class="input-group-text border-0 ps-0 py-0 bg-transparent" id="email-search"><i class="ti ti-search ti-md text-muted"></i></span>
                   <input
                     type="text"
                     class="form-control email-search-input border-0 py-0"
@@ -82,15 +127,15 @@
                 <input class="form-check-input" type="checkbox" id="email-select-all" />
                 <label class="form-check-label" for="email-select-all"></label>
               </div>
-              <span class="btn btn-icon btn-text-secondary rounded-pill me-1"><i class="ti ti-trash ti-md"></i></span>
-              <span class="btn btn-icon btn-text-secondary rounded-pill me-1"><i class="ti ti-mail-opened ti-md"></i></span>
+              <span class="btn btn-icon btn-text-secondary rounded-pill me-1"><i class="ti ti-trash ti-md" style="color: #ea5455;"></i></span>
+              <span class="btn btn-icon btn-text-secondary rounded-pill me-1"><i class="ti ti-mail-opened ti-md" style="color: #447ef2;"></i></span>
             </div>
             <div class="d-flex align-items-center">
               <a href="{{ route('messages.index', ['folder' => $folder]) }}" class="btn btn-icon btn-text-secondary rounded-pill me-1">
                 <i class="ti ti-refresh ti-md scaleX-n1-rtl"></i>
               </a>
               @if ($canCompose)
-                <a href="{{ route('messages.create') }}" class="btn btn-sm btn-primary">رسالة جديدة</a>
+                <a href="{{ route('messages.create') }}" class="btn btn-sm" style="background-color: #447ef2; color: #ffffff; border: none; border-radius: 6px; font-weight: 600; box-shadow: 0 4px 10px rgba(68, 126, 242, 0.25);">رسالة جديدة</a>
               @endif
             </div>
           </div>
@@ -152,7 +197,7 @@
                           <form action="{{ route('messages.destroy', $message) }}" method="POST" class="d-inline">
                             @csrf
                             @method('DELETE')
-                            <button class="btn btn-icon btn-text-secondary rounded-pill" type="submit" data-bs-toggle="tooltip" title="حذف" onclick="return confirm('سيتم حذف الرسالة من قائمتك فقط. هل تريد المتابعة؟')">
+                            <button class="btn btn-icon btn-text-secondary rounded-pill" type="submit" data-bs-toggle="tooltip" title="حذف" data-confirm="سيتم حذف الرسالة من قائمتك فقط. هل تريد المتابعة؟" data-confirm-title="حذف الرسالة" data-confirm-type="danger" data-confirm-btn="نعم، حذف">
                               <i class="ti ti-trash ti-md"></i>
                             </button>
                           </form>
@@ -175,8 +220,8 @@
                     <small>{{ $folder === 'inbox' ? 'ستظهر الرسائل الجديدة هنا فور وصولها.' : 'الرسائل التي أرسلتها ستظهر هنا.' }}</small>
                   </div>
                   @if ($canCompose && $folder === 'inbox')
-                    <a href="{{ route('messages.create') }}" class="btn btn-sm btn-primary">
-                      <i class="ti ti-pencil me-1"></i>ابدأ بإرسال رسالة
+                    <a href="{{ route('messages.create') }}" class="btn d-flex align-items-center justify-content-center gap-2 mt-2" style="background-color: #447ef2; color: #ffffff; border: none; border-radius: 8px; font-weight: 600; box-shadow: 0 4px 10px rgba(68, 126, 242, 0.25); padding: 0.6rem 1.2rem;">
+                      <i class="ti ti-pencil fs-5"></i>ابدأ بإرسال رسالة
                     </a>
                   @endif
                 </div>
@@ -211,7 +256,7 @@
                 <form action="{{ route('messages.destroy', $selectedMessage) }}" method="POST" class="d-inline me-1">
                   @csrf
                   @method('DELETE')
-                  <button class="btn btn-icon btn-text-secondary rounded-pill p-0" type="submit"><i class="ti ti-trash ti-md"></i></button>
+                  <button class="btn btn-icon btn-text-secondary rounded-pill p-0" type="submit" data-confirm="سيتم حذف الرسالة من قائمتك فقط. هل تريد المتابعة؟" data-confirm-title="حذف الرسالة" data-confirm-type="danger" data-confirm-btn="نعم، حذف"><i class="ti ti-trash ti-md"></i></button>
                 </form>
               @endif
               <span class="btn btn-icon btn-text-secondary rounded-pill p-0 me-1"><i class="ti ti-mail-opened ti-md"></i></span>

@@ -3,25 +3,27 @@
 @php($pageTitle = 'تقارير الإغاثة')
 
 @section('content')
+<!-- Page Header -->
+<div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between mb-4 gap-3">
+  <div>
+    <h4 class="fw-bolder text-dark mb-1" style="font-size: 1.4rem; letter-spacing: -0.5px;">تقارير الإغاثة التشغيلية</h4>
+    <p class="text-secondary mb-0" style="font-size: 0.95rem;">قراءة مباشرة لحالة المشاريع، التنسيب، والتسليم مع فلاتر إدارية متقدمة وتصدير فوري.</p>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <a href="{{ route('relief.reports.export-projects', request()->query()) }}" class="btn d-flex align-items-center justify-content-center gap-2" style="background-color: rgba(40, 199, 111, 0.1); color: #28c76f; border: none; border-radius: 8px; font-weight: 600; padding: 0.6rem 1.2rem; transition: all 0.2s ease;">
+      <i class="ti ti-file-spreadsheet fs-5"></i>تصدير CSV
+    </a>
+    <a href="{{ route('relief.reports.print', request()->query()) }}" class="btn d-flex align-items-center justify-content-center gap-2" target="_blank" style="background-color: #447ef2; color: #ffffff; border: none; border-radius: 8px; font-weight: 600; box-shadow: 0 4px 10px rgba(68, 126, 242, 0.25); padding: 0.6rem 1.2rem; transition: all 0.2s ease;">
+      <i class="ti ti-printer fs-5"></i>طباعة
+    </a>
+  </div>
+</div>
+
 <div class="row g-6">
   <div class="col-12">
-    <div class="card">
-      <div class="card-header d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
-        <div>
-          <h5 class="mb-1">تقارير الإغاثة التشغيلية</h5>
-          <p class="mb-0 text-muted">قراءة مباشرة لوضع المشاريع، التنسيب، التسليم، والإغلاقات مع فلاتر إدارية قابلة للتوسع.</p>
-        </div>
-        <div class="d-flex gap-2">
-          <a href="{{ route('relief.reports.export-projects', request()->query()) }}" class="btn btn-label-secondary">
-            <i class="ti ti-file-spreadsheet me-2"></i>تصدير CSV
-          </a>
-          <a href="{{ route('relief.reports.print', request()->query()) }}" class="btn btn-primary" target="_blank">
-            <i class="ti ti-printer me-2"></i>طباعة
-          </a>
-        </div>
-      </div>
+    <div class="card massar-table-card" style="border-radius: 16px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03); border: 1px solid rgba(226, 232, 240, 0.9);">
       <div class="card-body">
-        <form method="GET" action="{{ route('relief.reports.index') }}" class="row g-4">
+        <form method="GET" action="{{ route('relief.reports.index') }}" class="row g-4" id="reports-filter-form">
           <div class="col-md-4 col-xl-2">
             <label class="form-label">الدورة</label>
             <select class="form-select" name="cycle_id">
@@ -66,9 +68,13 @@
             <label class="form-label">إلى</label>
             <input type="date" class="form-control" name="date_to" value="{{ $filters['date_to'] ?? '' }}">
           </div>
-          <div class="col-12 d-flex gap-2">
-            <button type="submit" class="btn btn-primary">تطبيق الفلاتر</button>
-            <a href="{{ route('relief.reports.index') }}" class="btn btn-label-secondary">إعادة تعيين</a>
+          <div class="col-12 d-flex flex-wrap gap-2 mt-3 pt-3" style="border-top: 1px solid rgba(226, 232, 240, 0.8);">
+            <button type="submit" class="btn d-flex align-items-center justify-content-center gap-2" style="background-color: #447ef2; color: #ffffff; border: none; border-radius: 8px; font-weight: 600; box-shadow: 0 4px 10px rgba(68, 126, 242, 0.25); padding: 0.6rem 1.6rem; transition: all 0.2s ease;">
+              <i class="ti ti-filter fs-5"></i>تطبيق الفلاتر
+            </button>
+            <a href="{{ route('relief.reports.index') }}" class="btn d-flex align-items-center justify-content-center gap-2" style="background-color: rgba(141, 155, 170, 0.1); color: #8d9baa; border: none; border-radius: 8px; font-weight: 600; padding: 0.6rem 1.6rem; transition: all 0.2s ease;">
+              <i class="ti ti-refresh fs-5"></i>إعادة تعيين
+            </a>
           </div>
         </form>
       </div>
@@ -76,106 +82,137 @@
   </div>
 
   @foreach ([
-    ['label' => 'المستفيدون', 'value' => $summary['beneficiaries'], 'icon' => 'ti ti-id', 'color' => 'primary'],
-    ['label' => 'المنسبون', 'value' => $summary['assigned_beneficiaries'], 'icon' => 'ti ti-users-plus', 'color' => 'info'],
-    ['label' => 'المسلَّم لهم', 'value' => $summary['delivered_beneficiaries'], 'icon' => 'ti ti-truck-delivery', 'color' => 'success'],
-    ['label' => 'سجلات التسليم', 'value' => $summary['delivery_records'], 'icon' => 'ti ti-history', 'color' => 'warning'],
-    ['label' => 'المشاريع المفتوحة', 'value' => $summary['open_projects'], 'icon' => 'ti ti-lock-open', 'color' => 'success'],
-    ['label' => 'المشاريع المغلقة', 'value' => $summary['closed_projects'], 'icon' => 'ti ti-lock', 'color' => 'danger'],
+    ['label' => 'المستفيدون', 'sub' => 'إجمالي المستفيدين', 'value' => $summary['beneficiaries'], 'icon' => 'ti ti-id', 'color' => 'primary'],
+    ['label' => 'المنسبون', 'sub' => 'مسجلون في المشاريع', 'value' => $summary['assigned_beneficiaries'], 'icon' => 'ti ti-users-plus', 'color' => 'info'],
+    ['label' => 'المسلَّم لهم', 'sub' => 'استلموا المساعدة فعلياً', 'value' => $summary['delivered_beneficiaries'], 'icon' => 'ti ti-truck-delivery', 'color' => 'success'],
+    ['label' => 'سجلات التسليم', 'sub' => 'إجمالي حركات التسليم', 'value' => $summary['delivery_records'], 'icon' => 'ti ti-history', 'color' => 'warning'],
+    ['label' => 'المشاريع المفتوحة', 'sub' => 'مشاريع قيد التنفيذ', 'value' => $summary['open_projects'], 'icon' => 'ti ti-lock-open', 'color' => 'success'],
+    ['label' => 'المشاريع المغلقة', 'sub' => 'مشاريع منتهية', 'value' => $summary['closed_projects'], 'icon' => 'ti ti-lock', 'color' => 'danger'],
   ] as $card)
     <div class="col-md-6 col-xl-4">
-      <div class="card">
-        <div class="card-body">
-          <div class="d-flex justify-content-between align-items-center">
-            <div>
-              <span class="text-muted d-block">{{ $card['label'] }}</span>
-              <h3 class="mb-0">{{ number_format($card['value']) }}</h3>
+      <div class="premium-stat-card border-0 h-100" style="background: #ffffff; border-radius: 12px; padding: 1.25rem; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03); border: 1px solid rgba(226, 232, 240, 0.9);">
+        <div class="d-flex justify-content-between align-items-center">
+          <div class="d-flex align-items-center gap-3">
+            <div class="bg-label-{{ $card['color'] }} rounded-3 d-flex justify-content-center align-items-center" style="width: 48px; height: 48px;">
+              <i class="{{ $card['icon'] }} text-{{ $card['color'] }}" style="font-size: 1.4rem;"></i>
             </div>
-            <span class="avatar avatar-lg">
-              <span class="avatar-initial rounded bg-label-{{ $card['color'] }}">
-                <i class="{{ $card['icon'] }} ti-md"></i>
-              </span>
-            </span>
+            <div>
+              <span class="text-dark fw-bold d-block mb-1" style="font-size: 0.95rem;">{{ $card['label'] }}</span>
+              <span class="text-muted d-block" style="font-size: 0.75rem;">{{ $card['sub'] }}</span>
+            </div>
           </div>
+          <h3 class="fw-bold text-dark mb-0" style="font-size: 1.8rem;">{{ number_format($card['value']) }}</h3>
         </div>
       </div>
     </div>
   @endforeach
 
   <div class="col-12">
-    <div class="card">
-      <div class="card-body">
-        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-4">
+    <div class="premium-stat-card border-0" style="background: #ffffff; border-radius: 16px; padding: 2rem; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03); border: 1px solid rgba(226, 232, 240, 0.9);">
+      <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-4">
+        <div class="d-flex align-items-center gap-3">
+          <div class="bg-label-primary rounded-3 d-flex justify-content-center align-items-center" style="width: 56px; height: 56px;">
+            <i class="ti ti-chart-pie text-primary" style="font-size: 1.8rem;"></i>
+          </div>
           <div>
-            <h5 class="mb-1">مؤشر الإنجاز العام</h5>
-            <p class="mb-0 text-muted">نسبة المستفيدين الذين تم تسليمهم فعليًا من إجمالي المستفيدين المنسبين ضمن الفلاتر الحالية.</p>
-          </div>
-          <div class="text-lg-end">
-            <h2 class="mb-0">{{ $summary['delivery_rate'] }}%</h2>
-            <small class="text-muted">{{ number_format($summary['delivered_beneficiaries']) }} من {{ number_format($summary['assigned_beneficiaries']) }}</small>
+            <h5 class="fw-bolder text-dark mb-1" style="font-size: 1.2rem;">مؤشر الإنجاز العام</h5>
+            <p class="mb-0 text-secondary" style="font-size: 0.95rem;">نسبة المستفيدين الذين تم تسليمهم فعليًا من إجمالي المنسبين.</p>
           </div>
         </div>
-        <div class="progress mt-4" style="height: 10px;">
-          <div class="progress-bar" role="progressbar" style="width: {{ min($summary['delivery_rate'], 100) }}%;" aria-valuenow="{{ $summary['delivery_rate'] }}" aria-valuemin="0" aria-valuemax="100"></div>
+        <div class="text-lg-end">
+          <h2 class="fw-bolder text-primary mb-0" style="font-size: 2rem;">{{ $summary['delivery_rate'] }}%</h2>
+          <small class="fw-medium text-muted" style="font-size: 0.85rem;"><span class="text-dark">{{ number_format($summary['delivered_beneficiaries']) }}</span> تم تسليمهم من أصل <span class="text-dark">{{ number_format($summary['assigned_beneficiaries']) }}</span></small>
         </div>
+      </div>
+      <div class="progress mt-4" style="height: 14px; background-color: rgba(68, 126, 242, 0.1); border-radius: 50px; overflow: hidden;">
+        <div class="progress-bar" role="progressbar" style="width: {{ min($summary['delivery_rate'], 100) }}%; background: linear-gradient(90deg, #447ef2 0%, #16b1ff 100%); border-radius: 50px; box-shadow: 0 2px 6px rgba(68, 126, 242, 0.3);" aria-valuenow="{{ $summary['delivery_rate'] }}" aria-valuemin="0" aria-valuemax="100"></div>
       </div>
     </div>
   </div>
 
   <div class="col-xl-8">
-    <div class="card">
-      <div class="card-header">
-        <h5 class="mb-0">مقارنة المشاريع</h5>
+    <div class="card premium-stat-card border-0 h-100" style="border-radius: 16px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);">
+      <div class="card-header border-bottom p-4 d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center gap-3">
+          <div class="bg-label-primary rounded-3 d-flex justify-content-center align-items-center" style="width: 46px; height: 46px;">
+            <i class="ti ti-chart-bar fs-4 text-primary"></i>
+          </div>
+          <div>
+            <h5 class="fw-bold mb-1 text-dark">مقارنة المشاريع</h5>
+            <small class="text-muted">مقارنة بين إجمالي الحصص وما تم تسليمه فعلياً.</small>
+          </div>
+        </div>
       </div>
-      <div class="card-body">
+      <div class="card-body p-4">
         <div id="projects-performance-chart" style="min-height: 360px;"></div>
       </div>
     </div>
   </div>
 
   <div class="col-xl-4">
-    <div class="card">
-      <div class="card-header">
-        <h5 class="mb-0">نسب الإنجاز حسب المنطقة</h5>
+    <div class="card premium-stat-card border-0 h-100" style="border-radius: 16px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);">
+      <div class="card-header border-bottom p-4 d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center gap-3">
+          <div class="bg-label-warning rounded-3 d-flex justify-content-center align-items-center" style="width: 46px; height: 46px;">
+            <i class="ti ti-chart-pie fs-4 text-warning"></i>
+          </div>
+          <div>
+            <h5 class="fw-bold mb-1 text-dark">نسب الإنجاز</h5>
+            <small class="text-muted">التوزيع الجغرافي لعمليات التسليم.</small>
+          </div>
+        </div>
       </div>
-      <div class="card-body">
+      <div class="card-body p-4">
         <div id="areas-delivery-chart" style="min-height: 360px;"></div>
       </div>
     </div>
   </div>
 
   <div class="col-12">
-    <div class="card">
-      <div class="card-header">
-        <h5 class="mb-0">الحركة الزمنية للتسليم</h5>
+    <div class="card premium-stat-card border-0" style="border-radius: 16px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);">
+      <div class="card-header border-bottom p-4 d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center gap-3">
+          <div class="bg-label-success rounded-3 d-flex justify-content-center align-items-center" style="width: 46px; height: 46px;">
+            <i class="ti ti-chart-line fs-4 text-success"></i>
+          </div>
+          <div>
+            <h5 class="fw-bold mb-1 text-dark">الحركة الزمنية للتسليم</h5>
+            <small class="text-muted">تحليل زمني لتدفق عمليات التسليم والمستفيدين بمرور الوقت.</small>
+          </div>
+        </div>
       </div>
-      <div class="card-body">
+      <div class="card-body p-4">
         <div id="delivery-timeline-chart" style="min-height: 320px;"></div>
       </div>
     </div>
   </div>
 
   <div class="col-12">
-    <div class="card massar-table-card">
-      <div class="card-header">
-        <div>
-          <h5 class="card-title mb-0">أداء المشاريع</h5>
-          <small class="text-muted">تتبع حالة كل مشروع من حيث التنسيب، التسليم، والإغلاق.</small>
+    <div class="premium-table-container h-100 mb-0">
+      <div class="p-4 border-bottom d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div class="d-flex align-items-center gap-2">
+          <div class="bg-label-primary rounded-3 d-flex justify-content-center align-items-center" style="width: 42px; height: 42px;">
+            <i class="ti ti-briefcase fs-4 text-primary"></i>
+          </div>
+          <div>
+            <h5 class="fw-bold mb-0">أداء المشاريع</h5>
+            <small class="text-muted">تتبع حالة كل مشروع من حيث التنسيب، التسليم، والإغلاق.</small>
+          </div>
         </div>
       </div>
       <div class="table-responsive">
-        <table class="table border-top massar-datatable" data-page-length="10" data-exportable="true" data-search-placeholder="ابحث في أداء المشاريع" data-head-label="أداء المشاريع">
+        <table class="table massar-premium-table massar-datatable" data-page-length="10" data-exportable="true" data-search-placeholder="ابحث في أداء المشاريع">
           <thead>
             <tr>
-              <th>المشروع</th>
-              <th>الدورة</th>
-              <th>الحالة</th>
-              <th>المنسبون</th>
-              <th>المسلَّم لهم</th>
-              <th>المتبقي</th>
-              <th>نسبة الإنجاز</th>
-              <th>تفاصيل الإغلاق</th>
-              <th class="no-sort">التقرير</th>
+              <th><span class="th-content">المشروع</span></th>
+              <th><span class="th-content">الدورة</span></th>
+              <th><span class="th-content">الحالة</span></th>
+              <th><span class="th-content">المنسبون</span></th>
+              <th><span class="th-content">المسلَّم لهم</span></th>
+              <th><span class="th-content">المتبقي</span></th>
+              <th><span class="th-content">نسبة الإنجاز</span></th>
+              <th><span class="th-content">تفاصيل الإغلاق</span></th>
+              <th class="no-sort"><span class="th-content">التقرير</span></th>
             </tr>
           </thead>
           <tbody>
@@ -227,21 +264,26 @@
     </div>
   </div>
 
-  <div class="col-xl-6">
-    <div class="card massar-table-card">
-      <div class="card-header">
-        <div>
-          <h5 class="card-title mb-0">التسليم حسب الموظف</h5>
-          <small class="text-muted">يبين من قام بعمليات التسليم الفعلية خلال الفترة المحددة.</small>
+  <div class="col-12">
+    <div class="premium-table-container h-100 mb-0">
+      <div class="p-4 border-bottom d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div class="d-flex align-items-center gap-2">
+          <div class="bg-label-info rounded-3 d-flex justify-content-center align-items-center" style="width: 42px; height: 42px;">
+            <i class="ti ti-user-check fs-4 text-info"></i>
+          </div>
+          <div>
+            <h5 class="fw-bold mb-0">التسليم حسب الموظف</h5>
+            <small class="text-muted">يبين من قام بعمليات التسليم الفعلية خلال الفترة المحددة.</small>
+          </div>
         </div>
       </div>
       <div class="table-responsive">
-        <table class="table border-top massar-datatable" data-page-length="10" data-exportable="true" data-search-placeholder="ابحث في الموظفين" data-head-label="التسليم حسب الموظف">
+        <table class="table massar-premium-table massar-datatable" data-page-length="10" data-exportable="true" data-search-placeholder="ابحث في الموظفين">
           <thead>
             <tr>
-              <th>الموظف</th>
-              <th>عدد المستفيدين</th>
-              <th>عدد عمليات التسليم</th>
+              <th><span class="th-content">الموظف</span></th>
+              <th><span class="th-content">عدد المستفيدين</span></th>
+              <th><span class="th-content">عدد عمليات التسليم</span></th>
             </tr>
           </thead>
           <tbody>
@@ -262,22 +304,27 @@
     </div>
   </div>
 
-  <div class="col-xl-6">
-    <div class="card massar-table-card">
-      <div class="card-header">
-        <div>
-          <h5 class="card-title mb-0">آخر عمليات التسليم</h5>
-          <small class="text-muted">آخر 10 عمليات تسليم ضمن نطاق الفلاتر الحالية.</small>
+  <div class="col-12">
+    <div class="premium-table-container h-100 mb-0">
+      <div class="p-4 border-bottom d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div class="d-flex align-items-center gap-2">
+          <div class="bg-label-success rounded-3 d-flex justify-content-center align-items-center" style="width: 42px; height: 42px;">
+            <i class="ti ti-clock fs-4 text-success"></i>
+          </div>
+          <div>
+            <h5 class="fw-bold mb-0">آخر عمليات التسليم</h5>
+            <small class="text-muted">آخر 10 عمليات تسليم ضمن نطاق الفلاتر الحالية.</small>
+          </div>
         </div>
       </div>
       <div class="table-responsive">
-        <table class="table border-top massar-datatable" data-page-length="10" data-search-placeholder="ابحث في التسليمات" data-head-label="آخر التسليمات">
+        <table class="table massar-premium-table massar-datatable" data-page-length="10" data-search-placeholder="ابحث في التسليمات">
           <thead>
             <tr>
-              <th>المستفيد</th>
-              <th>المشروع</th>
-              <th>المنطقة</th>
-              <th>وقت التسليم</th>
+              <th><span class="th-content">المستفيد</span></th>
+              <th><span class="th-content">المشروع</span></th>
+              <th><span class="th-content">المنطقة</span></th>
+              <th><span class="th-content">وقت التسليم</span></th>
             </tr>
           </thead>
           <tbody>
@@ -299,23 +346,28 @@
     </div>
   </div>
 
-  <div class="col-xl-6">
-    <div class="card massar-table-card">
-      <div class="card-header">
-        <div>
-          <h5 class="card-title mb-0">تفصيل المناطق</h5>
-          <small class="text-muted">يوضح العلاقة بين التنسيب والتسليم حسب المنطقة.</small>
+  <div class="col-12">
+    <div class="premium-table-container h-100 mb-0">
+      <div class="p-4 border-bottom d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div class="d-flex align-items-center gap-2">
+          <div class="bg-label-warning rounded-3 d-flex justify-content-center align-items-center" style="width: 42px; height: 42px;">
+            <i class="ti ti-map-pin fs-4 text-warning"></i>
+          </div>
+          <div>
+            <h5 class="fw-bold mb-0">تفصيل المناطق</h5>
+            <small class="text-muted">يوضح العلاقة بين التنسيب والتسليم حسب المنطقة.</small>
+          </div>
         </div>
       </div>
       <div class="table-responsive">
-        <table class="table border-top massar-datatable" data-page-length="10" data-exportable="true" data-search-placeholder="ابحث في المناطق" data-head-label="تفصيل المناطق">
+        <table class="table massar-premium-table massar-datatable" data-page-length="10" data-exportable="true" data-search-placeholder="ابحث في المناطق">
           <thead>
             <tr>
-              <th>المنطقة</th>
-              <th>المنسبون</th>
-              <th>المسلَّم لهم</th>
-              <th>المتبقي</th>
-              <th>نسبة الإنجاز</th>
+              <th><span class="th-content">المنطقة</span></th>
+              <th><span class="th-content">المنسبون</span></th>
+              <th><span class="th-content">المسلَّم لهم</span></th>
+              <th><span class="th-content">المتبقي</span></th>
+              <th><span class="th-content">نسبة الإنجاز</span></th>
             </tr>
           </thead>
           <tbody>
@@ -339,6 +391,33 @@
   </div>
 </div>
 @endsection
+
+@push('styles')
+<style>
+  /* تحسين الفلاتر وتوحيد هويتها */
+  #reports-filter-form .form-label {
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 0.5rem;
+  }
+  
+  #reports-filter-form .form-control,
+  #reports-filter-form .form-select {
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      padding: 0.5rem 1rem;
+      transition: all 0.2s ease;
+      background-color: #f8fafc;
+  }
+  
+  #reports-filter-form .form-control:focus,
+  #reports-filter-form .form-select:focus {
+      border-color: #447ef2;
+      box-shadow: 0 0 0 0.25rem rgba(68, 126, 242, 0.1);
+      background-color: #ffffff;
+  }
+</style>
+@endpush
 
 @push('scripts')
   <script src="{{ asset('assets/vendor/libs/apex-charts/apexcharts.js') }}"></script>

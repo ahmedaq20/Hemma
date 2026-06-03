@@ -3,36 +3,46 @@
 @php($pageTitle = 'المناطق')
 
 @section('content')
-<div class="card mb-4">
-  <div class="card-header d-flex justify-content-between align-items-center">
-    <div>
-      <h5 class="mb-0">خريطة حدود المناطق</h5>
-      <small class="text-muted">تعرض حدود كل منطقة بناءً على الإحداثيات المخزنة في قاعدة البيانات.</small>
-    </div>
-    <a href="{{ route('relief.areas.create') }}" class="btn btn-primary">إضافة منطقة</a>
+
+<!-- Page Header -->
+<div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between mb-4 gap-3">
+  <div>
+    <h4 class="fw-bolder text-dark mb-1" style="font-size: 1.4rem; letter-spacing: -0.5px;">المناطق التشغيلية</h4>
+    <p class="text-secondary mb-0" style="font-size: 0.95rem;">إدارة النطاقات الجغرافية والمناطق الخاصة بالعمليات.</p>
   </div>
-  <div class="card-body">
-    <div id="areas-map" style="height: 460px; border: 1px solid #d9d9d9; border-radius: 8px;"></div>
+  <div class="d-flex flex-wrap gap-2">
+    <a href="{{ route('relief.areas.create') }}" class="btn d-flex align-items-center justify-content-center gap-2" style="background-color: #447ef2; color: #ffffff; border: none; border-radius: 8px; font-weight: 600; box-shadow: 0 4px 10px rgba(68, 126, 242, 0.25); padding: 0.6rem 1.2rem;">
+      <i class="ti ti-plus fs-5"></i>إضافة منطقة
+    </a>
   </div>
 </div>
 
-<div class="card massar-table-card">
-  <div class="card-header">
-    <div>
-      <h5 class="card-title mb-0">المناطق</h5>
-      <small class="text-muted">إدارة المناطق وربطها بالأحياء والمستخدمين.</small>
-    </div>
+<div class="card mb-4" style="border-radius: 16px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03); border: 1px solid rgba(226, 232, 240, 0.9);">
+  <div class="card-header border-bottom-0 pb-3 pt-4 px-4">
+    <h5 class="mb-0 d-flex align-items-center gap-2 fw-bold text-dark">
+      <div class="avatar avatar-sm d-flex align-items-center justify-content-center rounded-2" style="background-color: rgba(68, 126, 242, 0.1);">
+        <i class="ti ti-map text-primary fs-5"></i>
+      </div>
+      خريطة حدود المناطق
+    </h5>
+    <small class="text-muted mt-2 d-block" style="margin-right: 3rem;">تعرض حدود كل منطقة بناءً على الإحداثيات المخزنة في قاعدة البيانات.</small>
   </div>
+  <div class="card-body px-4 pb-4 pt-0">
+    <div id="areas-map" style="height: 460px; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);"></div>
+  </div>
+</div>
+
+<div class="premium-table-container">
   <div class="table-responsive">
-    <table class="table border-top massar-datatable" data-page-length="10" data-exportable="true" data-search-placeholder="ابحث عن منطقة" data-head-label="قائمة المناطق">
+    <table class="table massar-premium-table massar-datatable" data-page-length="10" data-exportable="true" data-search-placeholder="ابحث عن منطقة">
       <thead>
         <tr>
-          <th>#</th>
-          <th>الاسم</th>
-          <th>الأحياء</th>
-          <th>المستخدمون</th>
-          <th>الحدود على الخريطة</th>
-          <th class="no-sort">الإجراءات</th>
+          <th class="text-start"><span class="th-content">#</span></th>
+          <th><span class="th-content">الاسم</span></th>
+          <th><span class="th-content">الأحياء</span></th>
+          <th><span class="th-content">المستخدمون</span></th>
+          <th><span class="th-content">الحدود على الخريطة</span></th>
+          <th class="no-sort text-center"><span class="th-content justify-content-center">الإجراءات</span></th>
         </tr>
       </thead>
       <tbody>
@@ -44,14 +54,17 @@
             <td>{{ $area->users_count }}</td>
             <td>
               @if (!empty($area->boundary_coordinates) && count($area->boundary_coordinates) >= 3)
-                <span class="badge bg-label-success">محددة</span>
+                <span class="badge bg-label-success" style="border-radius: 6px !important; padding: 0.4em 0.8em;">محددة</span>
               @else
-                <span class="badge bg-label-warning">غير محددة</span>
+                <span class="badge bg-label-warning" style="border-radius: 6px !important; padding: 0.4em 0.8em;">غير محددة</span>
               @endif
             </td>
             <td>
-              <div class="massar-actions">
-                <a href="{{ route('relief.areas.edit', $area) }}" class="btn btn-sm btn-icon btn-text-secondary waves-effect waves-light rounded-pill" data-bs-toggle="tooltip" title="تعديل">
+              <div class="massar-actions d-flex align-items-center justify-content-center">
+                <a href="{{ route('relief.areas.edit', $area) }}" 
+                   class="btn btn-sm btn-icon rounded-2 me-1" 
+                   style="color: #447ef2; background-color: rgba(68, 126, 242, 0.1);" 
+                   data-bs-toggle="tooltip" title="تعديل">
                   <i class="ti ti-edit"></i>
                 </a>
                 <x-delete-form :action="route('relief.areas.destroy', $area)" />
@@ -60,7 +73,15 @@
           </tr>
         @empty
           <tr>
-            <td colspan="6" class="text-center py-4">لا توجد بيانات.</td>
+            <td colspan="6" class="text-center py-6">
+              <div class="d-flex flex-column align-items-center gap-2 text-muted">
+                <i class="ti ti-map-off ti-2xl"></i>
+                <span>لا توجد مناطق تشغيلية مسجلة.</span>
+                <a href="{{ route('relief.areas.create') }}" class="btn d-flex align-items-center justify-content-center gap-2 mt-2" style="background-color: #447ef2; color: #ffffff; border: none; border-radius: 8px; font-weight: 600; box-shadow: 0 4px 10px rgba(68, 126, 242, 0.25); padding: 0.6rem 1.2rem;">
+                  <i class="ti ti-plus fs-5"></i>إضافة منطقة
+                </a>
+              </div>
+            </td>
           </tr>
         @endforelse
       </tbody>
@@ -71,6 +92,29 @@
 
 @push('styles')
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <style>
+    /* محاذاة عمود الرقم التسلسلي تحت الألماسة */
+    .premium-table-container table tbody td:first-child {
+        text-align: right !important;
+        padding-right: 1.2rem !important;
+    }
+    .massar-actions form button {
+        border-radius: 6px !important;
+        background-color: rgba(234, 84, 85, 0.1) !important;
+        color: #ea5455 !important;
+        transition: all 0.2s ease;
+    }
+    .massar-actions form button i {
+        color: #ea5455 !important;
+    }
+    .massar-actions form button:hover {
+        background-color: #ea5455 !important;
+        color: #ffffff !important;
+    }
+    .massar-actions form button:hover i {
+        color: #ffffff !important;
+    }
+  </style>
 @endpush
 
 @push('scripts')

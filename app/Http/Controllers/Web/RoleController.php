@@ -24,6 +24,22 @@ class RoleController extends Controller
         ]);
     }
 
+    public function create(): View
+    {
+        return view('access.roles.form', [
+            'role' => new Role(),
+            'permissions' => Permission::orderBy('name')->get(),
+        ]);
+    }
+
+    public function edit(Role $role): View
+    {
+        return view('access.roles.form', [
+            'role' => $role,
+            'permissions' => Permission::orderBy('name')->get(),
+        ]);
+    }
+
     public function store(Request $request): RedirectResponse
     {
         $data = $request->validate([

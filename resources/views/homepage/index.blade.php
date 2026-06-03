@@ -155,6 +155,9 @@ $sectionMeta = [
       $badgeText   = $visible ? 'مرئي' : 'مخفي';
       $eyeIcon     = $visible ? 'ti-eye-off' : 'ti-eye';
       $toggleTitle = $visible ? 'إخفاء القسم' : 'إظهار القسم';
+
+      $c           = $section->content ?? [];
+      $items       = $c['items'] ?? [];
     ?>
 
     <div class="col-12 col-md-6 col-xl-4">
@@ -210,15 +213,94 @@ $sectionMeta = [
            </div>
            
            <!-- Edit Button -->
-           <a href="{{ route('homepage.edit', $section) }}" class="btn luxury-btn-edit px-4 py-2 d-flex align-items-center gap-2">
-              <i class="ti ti-edit fs-5"></i>
-              <span>تعديل</span>
-           </a>
+           @if(in_array($section->section_key, ['hero', 'stats', 'map']))
+             <button type="button" class="btn luxury-btn-edit px-4 py-2 d-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#editSectionModal-{{ $section->section_key }}">
+                <i class="ti ti-edit fs-5"></i>
+                <span>تعديل</span>
+             </button>
+           @else
+             <a href="{{ route('homepage.edit', $section) }}" class="btn luxury-btn-edit px-4 py-2 d-flex align-items-center gap-2">
+                <i class="ti ti-edit fs-5"></i>
+                <span>تعديل</span>
+             </a>
+           @endif
         </div>
 
       </div>
     </div>
+
+    @if(in_array($section->section_key, ['hero', 'stats', 'map']))
+    <!-- Edit Modal for {{ $meta['label'] }} -->
+    <div class="modal fade" id="editSectionModal-{{ $section->section_key }}" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+        <div class="modal-content" style="border-radius: 6px !important; border: none !important; box-shadow: var(--ds-shadow-card, 0 14px 38px rgba(15,23,42,0.07)); overflow: hidden !important; background: var(--ds-surface, #ffffff);">
+          <div class="modal-header p-4 d-flex align-items-start justify-content-between" style="border-bottom: 1px solid var(--ds-border, #e5eaf1) !important;">
+            <div>
+              <h5 class="modal-title fw-bolder mb-1" style="font-family: 'Cairo', sans-serif; font-size: 1.15rem; color: var(--ds-text, #0f172a);">تعديل قسم: {{ $meta['label'] }}</h5>
+              <p class="mb-0 small" style="font-size: 0.85rem; line-height: 1.5; font-family: 'Cairo', sans-serif; color: var(--ds-text-muted, #64748b);">قم بتعديل محتوى هذا القسم باللغتين العربية والإنجليزية</p>
+            </div>
+            <button type="button" class="btn-close m-0" data-bs-dismiss="modal" aria-label="Close" style="position: static !important; transform: none !important; flex-shrink: 0; margin-top: 4px !important;"></button>
+          </div>
+          <form action="{{ route('homepage.update', $section) }}" method="POST" class="m-0">
+            @csrf
+            @method('PUT')
+            <div class="modal-body p-4" style="max-height: 65vh; overflow-y: auto;">
+              
+              <!-- Visibility settings inside Modal -->
+              <div class="d-flex align-items-center justify-content-between p-3 mb-4" style="background: var(--ds-surface-muted, #f3f6fa); border-radius: 12px; border: 1px solid var(--ds-border, #e5eaf1);">
+                <span class="fw-semibold" style="font-size: 0.9rem; color: var(--ds-text-soft, #334155); font-family: 'Cairo', sans-serif;">عرض القسم في الصفحة الرئيسية</span>
+                <div class="form-check form-switch mb-0">
+                  <input class="form-check-input" type="checkbox" role="switch" id="isVisible-{{ $section->section_key }}" name="is_visible" value="1" @checked($section->is_visible)>
+                  <label class="form-check-label fw-medium" for="isVisible-{{ $section->section_key }}" style="color: var(--ds-text-soft, #334155); font-family: 'Cairo', sans-serif;">تفعيل العرض</label>
+                </div>
+              </div>
+
+              {{-- ==================== HERO ==================== --}}
+              @if($section->section_key === 'hero')
+                <x-homepage-field-pair label="العنوان الرئيسي" key="title" :c="$c" />
+                <x-homepage-field-pair label="النص التوضيحي" key="subtitle" :c="$c" type="textarea" />
+                <x-homepage-field-pair label="نص زر الدعوة للعمل" key="cta_text" :c="$c" />
+
+              {{-- ==================== STATS ==================== --}}
+              @elseif($section->section_key === 'stats')
+                <div class="alert d-flex gap-2 align-items-start mb-4" style="background: var(--ds-info-soft, #eef8ff); border: 1px solid rgba(2, 132, 199, 0.15); color: var(--ds-info, #0284c7); border-radius: 12px; font-family: 'Cairo', sans-serif; font-size: 0.85rem; line-height: 1.6;">
+                  <i class="ti ti-info-circle mt-1 flex-shrink-0" style="font-size: 1.2rem;"></i>
+                  <div>
+                    الأرقام الإحصائية (عدد الأسر، المشاريع، إلخ) تُستخرج تلقائياً من قاعدة البيانات ولا تحتاج إلى إدخال يدوي.
+                    يمكنك فقط تعديل عنوان هذا القسم.
+                  </div>
+                </div>
+                <x-homepage-field-pair label="عنوان القسم" key="title" :c="$c" />
+
+              {{-- ==================== MAP ==================== --}}
+              @elseif($section->section_key === 'map')
+                <div class="alert d-flex gap-2 align-items-start mb-4" style="background: var(--ds-info-soft, #eef8ff); border: 1px solid rgba(2, 132, 199, 0.15); color: var(--ds-info, #0284c7); border-radius: 12px; font-family: 'Cairo', sans-serif; font-size: 0.85rem; line-height: 1.6;">
+                  <i class="ti ti-info-circle mt-1 flex-shrink-0" style="font-size: 1.2rem;"></i>
+                  <div>
+                    بيانات الخريطة (الحدود الجغرافية للمناطق) تُستخرج تلقائياً من جدول المناطق.
+                    يمكنك تعديل عنوان ونص هذا القسم فقط.
+                  </div>
+                </div>
+                <x-homepage-field-pair label="عنوان القسم" key="title" :c="$c" />
+                <x-homepage-field-pair label="النص التوضيحي" key="subtitle" :c="$c" type="textarea" />
+              @endif
+
+            </div>
+            <div class="modal-footer p-4 d-flex justify-content-between align-items-center gap-2" style="border-top: 1px solid var(--ds-border, #e5eaf1) !important;">
+              <button type="button" class="btn btn-label-secondary px-4 py-2 border-0" data-bs-dismiss="modal" style="border-radius: 10px; font-weight: 600; font-size: 0.9rem; min-width: 100px; font-family: 'Cairo', sans-serif;">
+                <i class="ti ti-x me-1"></i> إلغاء
+              </button>
+              <button type="submit" class="btn px-4 py-2 border-0" style="border-radius: 10px; font-weight: 700; font-size: 0.9rem; min-width: 100px; transition: all 0.2s; font-family: 'Cairo', sans-serif; background: var(--ds-blue-600, #2563eb); color: #ffffff;">
+                <i class="ti ti-device-floppy me-1"></i> حفظ التغييرات
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    @endif
   @endforeach
 </div>
 
 @endsection
+

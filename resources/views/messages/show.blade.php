@@ -48,7 +48,7 @@
                 <form action="{{ route('messages.destroy', $message) }}" method="POST" class="d-inline">
                   @csrf
                   @method('DELETE')
-                  <button type="submit" class="btn btn-icon btn-text-secondary rounded-pill p-0" data-bs-toggle="tooltip" title="حذف" onclick="return confirm('سيتم حذف الرسالة من قائمتك فقط. هل تريد المتابعة؟')">
+                  <button type="submit" class="btn btn-icon btn-text-secondary rounded-pill p-0" data-bs-toggle="tooltip" title="حذف" data-confirm="سيتم حذف الرسالة من قائمتك فقط. هل تريد المتابعة؟" data-confirm-title="حذف الرسالة" data-confirm-type="danger" data-confirm-btn="نعم، حذف">
                     <i class="ti ti-trash ti-md"></i>
                   </button>
                 </form>

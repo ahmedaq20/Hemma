@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
   <meta name="csrf-token" content="{{ csrf_token() }}" />
-  <title>{{ $title ?? 'Massar Dashboard' }}</title>
-  <link rel="icon" type="image/x-icon" href="{{ asset('assets/img/favicon/favicon.ico') }}" />
+  <title>{{ $title ?? 'Hemma | همَّة' }}</title>
+  <link rel="icon" type="image/png" href="{{ asset('assets/img/icon_tap.jpeg') }}" />
   <link rel="stylesheet" href="{{ asset('assets/vendor/fonts/fontawesome.css') }}" />
   <link rel="stylesheet" href="{{ asset('assets/vendor/fonts/tabler-icons.css') }}" />
   <link rel="stylesheet" href="{{ asset('assets/vendor/css/rtl/core.css') }}" />
@@ -486,7 +486,7 @@
                   <li>
                     <form method="POST" action="{{ route('logout') }}">
                       @csrf
-                      <button type="submit" class="dropdown-item d-flex align-items-center">
+                      <button type="submit" class="dropdown-item d-flex align-items-center" data-confirm="هل أنت متأكد من رغبتك في تسجيل الخروج؟" data-confirm-title="تسجيل الخروج" data-confirm-type="warning" data-confirm-btn="تسجيل الخروج">
                         <i class="ti ti-logout me-2 ti-sm"></i>
                         <span>تسجيل الخروج</span>
                       </button>
@@ -499,9 +499,9 @@
               <div class="nav-item">
                 <form method="POST" action="{{ route('logout') }}" id="logout-form-quick">
                   @csrf
-                  <a class="nav-link text-muted px-2" href="javascript:void(0);" onclick="document.getElementById('logout-form-quick').submit();">
+                  <button type="submit" class="nav-link text-muted px-2 border-0 bg-transparent" data-confirm="هل أنت متأكد من رغبتك في تسجيل الخروج؟" data-confirm-title="تسجيل الخروج" data-confirm-type="warning" data-confirm-btn="تسجيل الخروج">
                     <i class="ti ti-logout-2 ti-md"></i>
-                  </a>
+                  </button>
                 </form>
               </div>
             </div>
@@ -823,6 +823,7 @@
     });
   </script>
   @include('components.api-helper')
+  @include('components.confirm-modal')
   @stack('scripts')
 </body>
 </html>

@@ -531,11 +531,10 @@
                                     @csrf
 
                                         <div class="d-grid px-2 pt-2 pb-1">
-                                            <a class="btn btn-sm btn-danger d-flex" href="{{ route('logout') }}" onclick="event.preventDefault();
-                                                this.closest('form').submit();" target="_blank">
-                                                <small class="align-middle"> تسجيل خروج</small>
+                                            <button type="submit" class="btn btn-sm btn-danger d-flex justify-content-center align-items-center w-100" data-confirm="هل أنت متأكد من رغبتك في تسجيل الخروج؟" data-confirm-title="تسجيل الخروج" data-confirm-type="warning" data-confirm-btn="تسجيل الخروج">
+                                                <small class="align-middle">تسجيل خروج</small>
                                                 <i class="ti ti-logout ms-2 ti-14px"></i>
-                                            </a>
+                                            </button>
                                         </div>
                                 </form>
                             </li>
@@ -637,9 +636,7 @@
 
 @yield('js')
 
-<script>
-
-</script>
+@include('components.confirm-modal')
 
 </body>
 </html>

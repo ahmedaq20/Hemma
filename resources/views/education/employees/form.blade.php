@@ -1,93 +1,122 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="card">
-  <div class="card-header">
-    <h5 class="mb-0">{{ $pageTitle }}</h5>
-  </div>
-  <div class="card-body">
-    <form action="{{ $formAction }}" method="POST">
-      @csrf
-      @if ($method !== 'POST')
-        @method($method)
-      @endif
-
-      <input type="hidden" name="is_sgaza_matched" id="employee-is-sgaza-matched" value="{{ old('is_sgaza_matched', $employee->is_sgaza_matched ? 1 : 0) }}">
-
-      <div class="row g-4">
-        <div class="col-md-4">
-          <label class="form-label">رقم الهوية</label>
-          <input type="text" class="form-control" name="id_number" id="employee-id-number" maxlength="9" inputmode="numeric" value="{{ old('id_number', $employee->id_number) }}" required />
-          <small class="text-muted">يتم الجلب تلقائيًا عند اكتمال 9 أرقام.</small>
-          <div id="employee-lookup-message" class="mt-2"></div>
+<div class="row">
+  <div class="col-12 col-lg-11 col-xl-10 mx-auto">
+    <div class="card" style="border-radius: 6px !important; border: none !important; box-shadow: var(--ds-shadow-card, 0 14px 38px rgba(15,23,42,0.07)); overflow: hidden !important; background: var(--ds-surface, #ffffff);">
+      <div class="card-header p-4 d-flex justify-content-between align-items-center" style="border-bottom: 1px solid var(--ds-border, #e5eaf1) !important;">
+        <div>
+          <h5 class="card-title fw-bolder mb-1" style="font-family: 'Cairo', sans-serif; font-size: 1.15rem; color: var(--ds-text, #0f172a);">
+            <i class="ti ti-briefcase text-primary me-2"></i>{{ $pageTitle }}
+          </h5>
+          <p class="mb-0 small text-muted" style="font-size: 0.85rem; font-family: 'Cairo', sans-serif;">تسجيل بيانات الموظف الوظيفية والأكاديمية مع سحب تلقائي لبيانات sgaza</p>
         </div>
-        <div class="col-md-8">
-          <label class="form-label">الاسم الرباعي</label>
-          <input type="text" class="form-control" id="employee-full-name" value="{{ trim(implode(' ', array_filter([old('first_name', $employee->first_name), old('second_name', $employee->second_name), old('third_name', $employee->third_name), old('last_name', $employee->last_name)]))) }}" readonly />
-          <input type="hidden" name="name" id="employee-name" value="{{ old('name', $employee->name) }}">
-        </div>
-
-        <div class="col-md-3">
-          <label class="form-label">الاسم الأول</label>
-          <input type="text" class="form-control employee-name-part" name="first_name" id="employee-first-name" value="{{ old('first_name', $employee->first_name) }}" required />
-        </div>
-        <div class="col-md-3">
-          <label class="form-label">الاسم الثاني</label>
-          <input type="text" class="form-control employee-name-part" name="second_name" id="employee-second-name" value="{{ old('second_name', $employee->second_name) }}" />
-        </div>
-        <div class="col-md-3">
-          <label class="form-label">الاسم الثالث</label>
-          <input type="text" class="form-control employee-name-part" name="third_name" id="employee-third-name" value="{{ old('third_name', $employee->third_name) }}" />
-        </div>
-        <div class="col-md-3">
-          <label class="form-label">اسم العائلة</label>
-          <input type="text" class="form-control employee-name-part" name="last_name" id="employee-last-name" value="{{ old('last_name', $employee->last_name) }}" required />
-        </div>
-
-        <div class="col-md-4">
-          <label class="form-label">المسمى الوظيفي</label>
-          <input type="text" class="form-control" name="job_title" value="{{ old('job_title', $employee->job_title) }}" required />
-        </div>
-        <div class="col-md-4">
-          <label class="form-label">الدرجة العلمية</label>
-          <select class="form-select" name="scientific_degree" required>
-            <option value="">-- اختر الدرجة --</option>
-            @foreach ($degrees as $degree)
-              <option value="{{ $degree }}" @selected(old('scientific_degree', $employee->scientific_degree) === $degree)>
-                {{ $degreeLabels[$degree] ?? $degree }}
-              </option>
-            @endforeach
-          </select>
-        </div>
-        <div class="col-md-4">
-          <label class="form-label">المدرسة</label>
-          <select class="form-select" name="school_id" required>
-            <option value="">-- اختر مدرسة --</option>
-            @foreach ($schools as $school)
-              <option value="{{ $school->id }}" @selected(old('school_id', $employee->school_id) == $school->id)>{{ $school->name }}</option>
-            @endforeach
-          </select>
-        </div>
-
-        <div class="col-md-6">
-          <label class="form-label">المدرسة القديمة</label>
-          <input type="text" class="form-control" name="previous_school" value="{{ old('previous_school', $employee->previous_school) }}">
-        </div>
-        <div class="col-md-6">
-          <label class="form-label">عنوان السكن القديم (من sgaza)</label>
-          <input type="text" class="form-control" name="old_housing_address" id="employee-old-housing-address" value="{{ old('old_housing_address', $employee->old_housing_address) }}" readonly>
-        </div>
-        <div class="col-12">
-          <label class="form-label">عنوان السكن الجديد</label>
-          <input type="text" class="form-control" name="new_housing_address" value="{{ old('new_housing_address', $employee->new_housing_address) }}">
-        </div>
+        <a href="{{ route('education.employees.index') }}" class="btn btn-sm btn-label-secondary" style="font-family: 'Cairo', sans-serif; font-weight: 600;">
+          <i class="ti ti-arrow-right me-1"></i>العودة للموظفين
+        </a>
       </div>
+      <div class="card-body p-4 pt-3">
+        <form action="{{ $formAction }}" method="POST">
+          @csrf
+          @if ($method !== 'POST') @method($method) @endif
+          <input type="hidden" name="is_sgaza_matched" id="employee-is-sgaza-matched" value="{{ old('is_sgaza_matched', $employee->is_sgaza_matched ? 1 : 0) }}">
 
-      <div class="d-flex gap-2 mt-5">
-        <button class="btn btn-primary" type="submit">حفظ</button>
-        <a href="{{ route('education.employees.index') }}" class="btn btn-label-secondary">إلغاء</a>
+          {{-- ── القسم 1: بيانات التعريف ── --}}
+          <div class="col-12 mt-3 mb-1">
+            <div class="d-flex align-items-center gap-2 pb-2 border-bottom" style="border-color: var(--ds-border, #e5eaf1) !important;">
+              <span class="p-1 bg-label-primary rounded-2 text-primary" style="display: flex; align-items: center; justify-content: center; width: 32px; height: 32px;"><i class="ti ti-id-badge-2 fs-5"></i></span>
+              <div>
+                <h6 class="fw-bold mb-0" style="font-family: 'Cairo', sans-serif; font-size: 0.95rem; color: var(--ds-text, #0f172a);">بيانات التعريف والهوية</h6>
+                <p class="mb-0 text-muted small" style="font-family: 'Cairo', sans-serif; font-size: 0.8rem;">أدخل رقم الهوية ليتم سحب الاسم الرباعي تلقائياً من قاعدة sgaza</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-4 mt-1">
+            <div class="col-md-4">
+              <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; color: var(--ds-text-soft, #334155); font-size: 0.9rem;">رقم الهوية <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" name="id_number" id="employee-id-number" maxlength="9" inputmode="numeric" value="{{ old('id_number', $employee->id_number) }}" required placeholder="9 أرقام" style="font-family: monospace; border-radius: 8px;">
+              <small class="text-muted" style="font-family: 'Cairo', sans-serif; font-size: 0.8rem;">يتم الجلب تلقائيًا عند اكتمال 9 أرقام.</small>
+              <div id="employee-lookup-message" class="mt-2"></div>
+            </div>
+            <div class="col-md-8">
+              <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; color: var(--ds-text-soft, #334155); font-size: 0.9rem;">الاسم الرباعي</label>
+              <input type="text" class="form-control" id="employee-full-name" value="{{ trim(implode(' ', array_filter([old('first_name', $employee->first_name), old('second_name', $employee->second_name), old('third_name', $employee->third_name), old('last_name', $employee->last_name)]))) }}" readonly style="font-family: 'Cairo', sans-serif; border-radius: 8px; background-color: var(--ds-surface-muted, #f8fafc);" />
+              <input type="hidden" name="name" id="employee-name" value="{{ old('name', $employee->name) }}">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; color: var(--ds-text-soft, #334155); font-size: 0.9rem;">الاسم الأول <span class="text-danger">*</span></label>
+              <input type="text" class="form-control employee-name-part" name="first_name" id="employee-first-name" value="{{ old('first_name', $employee->first_name) }}" required style="font-family: 'Cairo', sans-serif; border-radius: 8px;">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; color: var(--ds-text-soft, #334155); font-size: 0.9rem;">الاسم الثاني</label>
+              <input type="text" class="form-control employee-name-part" name="second_name" id="employee-second-name" value="{{ old('second_name', $employee->second_name) }}" style="font-family: 'Cairo', sans-serif; border-radius: 8px;">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; color: var(--ds-text-soft, #334155); font-size: 0.9rem;">الاسم الثالث</label>
+              <input type="text" class="form-control employee-name-part" name="third_name" id="employee-third-name" value="{{ old('third_name', $employee->third_name) }}" style="font-family: 'Cairo', sans-serif; border-radius: 8px;">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; color: var(--ds-text-soft, #334155); font-size: 0.9rem;">اسم العائلة <span class="text-danger">*</span></label>
+              <input type="text" class="form-control employee-name-part" name="last_name" id="employee-last-name" value="{{ old('last_name', $employee->last_name) }}" required style="font-family: 'Cairo', sans-serif; border-radius: 8px;">
+            </div>
+          </div>
+
+          {{-- ── القسم 2: البيانات الوظيفية ── --}}
+          <div class="col-12 mt-5 pt-3 mb-2">
+            <div class="d-flex align-items-center gap-2 pb-2 border-bottom" style="border-color: var(--ds-border, #e5eaf1) !important;">
+              <span class="p-1 bg-label-info rounded-2 text-info" style="display: flex; align-items: center; justify-content: center; width: 32px; height: 32px;"><i class="ti ti-certificate fs-5"></i></span>
+              <div>
+                <h6 class="fw-bold mb-0" style="font-family: 'Cairo', sans-serif; font-size: 0.95rem; color: var(--ds-text, #0f172a);">البيانات الوظيفية والأكاديمية</h6>
+                <p class="mb-0 text-muted small" style="font-family: 'Cairo', sans-serif; font-size: 0.8rem;">حدد المسمى الوظيفي والدرجة العلمية والمدرسة التابع لها</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-4 mt-1">
+            <div class="col-md-4">
+              <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; color: var(--ds-text-soft, #334155); font-size: 0.9rem;">المسمى الوظيفي <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" name="job_title" value="{{ old('job_title', $employee->job_title) }}" required placeholder="مثال: معلم رياضيات" style="font-family: 'Cairo', sans-serif; border-radius: 8px;">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; color: var(--ds-text-soft, #334155); font-size: 0.9rem;">الدرجة العلمية <span class="text-danger">*</span></label>
+              <select class="form-select" name="scientific_degree" required style="font-family: 'Cairo', sans-serif; border-radius: 8px;">
+                <option value="">-- اختر الدرجة --</option>
+                @foreach ($degrees as $degree)
+                  <option value="{{ $degree }}" @selected(old('scientific_degree', $employee->scientific_degree) === $degree)>{{ $degreeLabels[$degree] ?? $degree }}</option>
+                @endforeach
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; color: var(--ds-text-soft, #334155); font-size: 0.9rem;">المدرسة <span class="text-danger">*</span></label>
+              <select class="form-select" name="school_id" required style="font-family: 'Cairo', sans-serif; border-radius: 8px;">
+                <option value="">-- اختر مدرسة --</option>
+                @foreach ($schools as $school)
+                  <option value="{{ $school->id }}" @selected(old('school_id', $employee->school_id) == $school->id)>{{ $school->name }}</option>
+                @endforeach
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; color: var(--ds-text-soft, #334155); font-size: 0.9rem;">المدرسة القديمة</label>
+              <input type="text" class="form-control" name="previous_school" value="{{ old('previous_school', $employee->previous_school) }}" placeholder="اسم المدرسة السابقة إن وجد" style="font-family: 'Cairo', sans-serif; border-radius: 8px;">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; color: var(--ds-text-soft, #334155); font-size: 0.9rem;">عنوان السكن القديم (من sgaza)</label>
+              <input type="text" class="form-control" name="old_housing_address" id="employee-old-housing-address" value="{{ old('old_housing_address', $employee->old_housing_address) }}" readonly style="font-family: 'Cairo', sans-serif; border-radius: 8px; background-color: var(--ds-surface-muted, #f8fafc);">
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; color: var(--ds-text-soft, #334155); font-size: 0.9rem;">عنوان السكن الجديد</label>
+              <input type="text" class="form-control" name="new_housing_address" value="{{ old('new_housing_address', $employee->new_housing_address) }}" placeholder="عنوان السكن الحالي" style="font-family: 'Cairo', sans-serif; border-radius: 8px;">
+            </div>
+          </div>
+
+          <div class="col-12 d-flex justify-content-between align-items-center mt-5 pt-3" style="border-top: 1px solid var(--ds-border, #e5eaf1) !important;">
+            <a href="{{ route('education.employees.index') }}" class="btn btn-label-secondary px-4 py-2 border-0" style="border-radius: 10px; font-weight: 600; font-size: 0.9rem; min-width: 100px; font-family: 'Cairo', sans-serif;"><i class="ti ti-x me-1"></i>إلغاء</a>
+            <button class="btn px-4 py-2 border-0" type="submit" style="border-radius: 10px; font-weight: 700; font-size: 0.9rem; min-width: 120px; font-family: 'Cairo', sans-serif; background: var(--ds-blue-600, #2563eb); color: #fff; box-shadow: 0 4px 12px rgba(37,99,235,0.2);"><i class="ti ti-device-floppy me-1"></i>حفظ الموظف</button>
+          </div>
+        </form>
       </div>
-    </form>
+    </div>
   </div>
 </div>
 @endsection
@@ -109,27 +138,16 @@
         document.getElementById('employee-last-name')
       ];
       let lastFetched = '';
-
       const digitsOnly = value => (value || '').replace(/\D+/g, '');
       const renderMessage = (type, text) => {
-        messageBox.innerHTML = text ? `<div class="alert alert-${type} py-2 px-3 mb-0">${text}</div>` : '';
+        messageBox.innerHTML = text ? `<div class="alert bg-label-${type === 'success' ? 'success' : 'warning'} border-0 d-flex align-items-center gap-2 py-2 px-3 mb-0" style="border-radius:8px;font-family:'Cairo',sans-serif;font-size:0.85rem;"><i class="ti ti-${type === 'success' ? 'circle-check' : 'alert-triangle'} fs-5"></i>${text}</div>` : '';
       };
       const fullName = () => namePartFields.map(i => i?.value || '').filter(Boolean).join(' ');
-      const syncFullName = () => {
-        const value = fullName();
-        fullNameInput.value = value;
-        nameInput.value = value;
-      };
-      const setNameLock = locked => {
-        namePartFields.forEach(input => {
-          if (input) input.readOnly = locked;
-        });
-      };
+      const syncFullName = () => { const v = fullName(); fullNameInput.value = v; nameInput.value = v; };
+      const setNameLock = locked => { namePartFields.forEach(input => { if (input) input.readOnly = locked; }); };
 
       async function lookupSgaza(idNumber) {
-        const response = await fetch(`${sgazaLookupUrl}?id_number=${encodeURIComponent(idNumber)}`, {
-          headers: { Accept: 'application/json' }
-        });
+        const response = await fetch(`${sgazaLookupUrl}?id_number=${encodeURIComponent(idNumber)}`, { headers: { Accept: 'application/json' } });
         const body = await response.json().catch(() => ({}));
         if (!response.ok) throw new Error(body.message || 'لم يتم العثور على بيانات.');
         return body.data;
@@ -138,18 +156,9 @@
       idInput.addEventListener('input', async () => {
         const normalized = digitsOnly(idInput.value);
         idInput.value = normalized;
-
-        if (normalized.length < 9) {
-          matchedInput.value = '0';
-          lastFetched = '';
-          setNameLock(false);
-          renderMessage('', '');
-          return;
-        }
-
+        if (normalized.length < 9) { matchedInput.value = '0'; lastFetched = ''; setNameLock(false); renderMessage('', ''); return; }
         if (normalized.length !== 9 || normalized === lastFetched) return;
         lastFetched = normalized;
-
         try {
           const data = await lookupSgaza(normalized);
           document.getElementById('employee-first-name').value = data.first_name || '';
@@ -157,24 +166,17 @@
           document.getElementById('employee-third-name').value = data.third_name || '';
           document.getElementById('employee-last-name').value = data.last_name || '';
           oldAddressInput.value = data.housing_address || '';
-          matchedInput.value = '1';
-          setNameLock(true);
-          syncFullName();
+          matchedInput.value = '1'; setNameLock(true); syncFullName();
           renderMessage('success', 'تم جلب الاسم الرباعي وعنوان السكن القديم من sgaza.');
         } catch (error) {
-          matchedInput.value = '0';
-          setNameLock(false);
+          matchedInput.value = '0'; setNameLock(false);
           renderMessage('warning', error.message || 'لم يتم العثور على بيانات.');
         }
       });
 
       namePartFields.forEach(input => input?.addEventListener('input', syncFullName));
-
-      if (Number(matchedInput.value) === 1) {
-        setNameLock(true);
-      }
+      if (Number(matchedInput.value) === 1) { setNameLock(true); }
       syncFullName();
     })();
   </script>
 @endpush
-

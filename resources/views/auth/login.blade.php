@@ -1,152 +1,243 @@
 @extends('layouts.auth')
 
 @section('content')
-<div class="authentication-wrapper authentication-cover">
+<div class="auth-page">
 
   {{-- ══════════════════════════════════════
-       Panel الجانبي — اللوحة التوضيحية
+       خلفية متحركة + جزيئات عائمة
   ══════════════════════════════════════ --}}
-  <div class="d-none d-lg-flex col-lg-7 p-0">
-    <div class="auth-cover-bg d-flex flex-column justify-content-center align-items-center"
-         style="background: linear-gradient(145deg, #0f3d2a 0%, #1a6b4a 55%, #2e8b57 100%);
-                position:relative; overflow:hidden; min-height:100vh; width:100%;">
+  <div class="auth-bg-animated"></div>
+  <div class="auth-particles">
+    <div class="auth-particle"></div>
+    <div class="auth-particle"></div>
+    <div class="auth-particle"></div>
+    <div class="auth-particle"></div>
+    <div class="auth-particle"></div>
+  </div>
 
-      {{-- دوائر زخرفية --}}
-      <div style="position:absolute;top:-100px;left:-80px;width:380px;height:380px;border-radius:50%;
-                  background:rgba(255,255,255,.04);pointer-events:none;"></div>
-      <div style="position:absolute;bottom:-80px;right:-60px;width:300px;height:300px;border-radius:50%;
-                  background:rgba(255,255,255,.06);pointer-events:none;"></div>
-      <div style="position:absolute;top:35%;right:5%;width:160px;height:160px;border-radius:50%;
-                  background:rgba(255,255,255,.03);pointer-events:none;"></div>
+  {{-- ══════════════════════════════════════
+       الحاوية الرئيسية
+  ══════════════════════════════════════ --}}
+  <div class="auth-container">
 
-      {{-- الشعار والعنوان الرئيسي --}}
-      <div class="text-center mb-6" style="z-index:1;padding:0 2rem;">
-        <div style="width:90px;height:90px;border-radius:22px;
-                    background:rgba(255,255,255,.15);backdrop-filter:blur(10px);
-                    display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;">
-          <i class="ti ti-heart-handshake" style="font-size:2.8rem;color:#fff;"></i>
+    {{-- ─── Panel العرض التوضيحي ─────────── --}}
+    <div class="auth-showcase">
+      {{-- حلقات زخرفية --}}
+      <div class="auth-deco-ring"></div>
+      <div class="auth-deco-ring"></div>
+      <div class="auth-deco-ring"></div>
+
+      <div class="auth-showcase-content">
+        {{-- الشعار --}}
+        <div class="auth-logo-wrapper">
+          <img src="{{ asset('assets/img/hemma logo.png') }}" alt="شعار همَّة" />
         </div>
-        <h1 style="color:#fff;font-weight:800;font-size:2.8rem;margin-bottom:.5rem;">مسار</h1>
-        <p style="color:rgba(255,255,255,.75);font-size:1rem;max-width:340px;line-height:1.8;margin:0 auto;">
+
+        <h1 class="auth-showcase-title">همَّة</h1>
+        <p class="auth-showcase-subtitle">
           منصة متكاملة لإدارة المساعدات الإنسانية<br>وتوزيعها في قطاع غزة
         </p>
-      </div>
 
-      {{-- بطاقات إحصاء --}}
-      <div class="d-flex gap-3 flex-wrap justify-content-center" style="z-index:1;padding:0 2rem;">
-        <div style="background:rgba(255,255,255,.12);backdrop-filter:blur(8px);
-                    border:1px solid rgba(255,255,255,.15);border-radius:16px;
-                    padding:1.1rem 1.5rem;text-align:center;min-width:100px;">
-          <div style="font-size:1.5rem;font-weight:800;color:#fff;">+١٢٠٠٠</div>
-          <div style="font-size:.75rem;color:rgba(255,255,255,.7);margin-top:3px;">أسرة مستفيدة</div>
+        {{-- بطاقات إحصاء --}}
+        <div class="auth-stats">
+          <div class="auth-stat-card">
+            <div class="auth-stat-number" data-target="12000" data-prefix="+">+٠</div>
+            <div class="auth-stat-label">أسرة مستفيدة</div>
+          </div>
+          <div class="auth-stat-card">
+            <div class="auth-stat-number" data-target="47">٠</div>
+            <div class="auth-stat-label">مشروعاً نشطاً</div>
+          </div>
+          <div class="auth-stat-card">
+            <div class="auth-stat-number" data-target="5">٠</div>
+            <div class="auth-stat-label">محافظات مغطّاة</div>
+          </div>
         </div>
-        <div style="background:rgba(255,255,255,.12);backdrop-filter:blur(8px);
-                    border:1px solid rgba(255,255,255,.15);border-radius:16px;
-                    padding:1.1rem 1.5rem;text-align:center;min-width:100px;">
-          <div style="font-size:1.5rem;font-weight:800;color:#fff;">٤٧</div>
-          <div style="font-size:.75rem;color:rgba(255,255,255,.7);margin-top:3px;">مشروعاً نشطاً</div>
-        </div>
-        <div style="background:rgba(255,255,255,.12);backdrop-filter:blur(8px);
-                    border:1px solid rgba(255,255,255,.15);border-radius:16px;
-                    padding:1.1rem 1.5rem;text-align:center;min-width:100px;">
-          <div style="font-size:1.5rem;font-weight:800;color:#fff;">٥</div>
-          <div style="font-size:.75rem;color:rgba(255,255,255,.7);margin-top:3px;">محافظات مغطّاة</div>
-        </div>
-      </div>
 
+        <div class="auth-glow-line"></div>
+      </div>
     </div>
-  </div>
-  {{-- /Panel التوضيحي --}}
+    {{-- /Panel التوضيحي --}}
 
-  {{-- ══════════════════════════════════════
-       نموذج تسجيل الدخول
-  ══════════════════════════════════════ --}}
-  <div class="d-flex col-12 col-lg-5 align-items-center authentication-bg p-sm-12 p-6">
-    <div class="w-px-400 mx-auto">
+    {{-- ─── نموذج تسجيل الدخول ──────────── --}}
+    <div class="auth-form-panel">
+      <div class="auth-form-card">
 
-      {{-- الشعار للموبايل فقط --}}
-      <a href="{{ route('welcome') }}"
-         class="app-brand d-lg-none d-flex align-items-center gap-2 text-decoration-none mb-6">
-        <span class="d-flex align-items-center justify-content-center rounded-2"
-              style="width:34px;height:34px;background:linear-gradient(135deg,#1a6b4a,#2e8b57);">
-          <i class="ti ti-heart-handshake text-white" style="font-size:1rem;"></i>
-        </span>
-        <span class="fw-bold fs-5 text-heading">مسار</span>
-      </a>
+        {{-- شعار الموبايل --}}
+        <a href="{{ route('welcome') }}" class="auth-mobile-brand">
+          <span class="auth-mobile-brand-icon">
+            <img src="{{ asset('assets/img/logo.png') }}" alt="همَّة" />
+          </span>
+          <span class="auth-mobile-brand-text">همَّة</span>
+        </a>
 
-      <h4 class="mb-1">أهلاً بك مجدداً! 👋</h4>
-      <p class="mb-6 text-muted">سجّل دخولك للوصول إلى لوحة الإدارة</p>
+        {{-- العنوان --}}
+        <div class="auth-form-header">
+          <h4 class="auth-form-title">أهلاً بك مجدداً! 👋</h4>
+          <p class="auth-form-desc">سجّل دخولك للوصول إلى لوحة الإدارة</p>
+        </div>
 
-      {{-- رسالة خطأ --}}
-      @if ($errors->any())
-        <div class="alert alert-danger alert-dismissible mb-5" role="alert">
-          <div class="d-flex align-items-center gap-2">
+        {{-- رسالة خطأ --}}
+        @if ($errors->any())
+          <div class="auth-alert" role="alert">
             <i class="ti ti-alert-triangle"></i>
             <span>{{ $errors->first() }}</span>
+            <button type="button" class="auth-alert-close" onclick="this.parentElement.remove()">
+              <i class="ti ti-x"></i>
+            </button>
           </div>
-          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-      @endif
+        @endif
 
-      <form action="{{ route('login.store') }}" method="POST">
-        @csrf
+        <form id="loginForm" action="{{ route('login.store') }}" method="POST">
+          @csrf
 
-        {{-- اسم المستخدم --}}
-        <div class="mb-5">
-          <label for="username" class="form-label">اسم المستخدم</label>
-          <div class="input-group input-group-merge">
-            <span class="input-group-text"><i class="ti ti-user"></i></span>
-            <input
-              type="text"
-              class="form-control @error('username') is-invalid @enderror"
-              id="username"
-              name="username"
-              value="{{ old('username') }}"
-              placeholder="أدخل اسم المستخدم"
-              autocomplete="username"
-              autofocus
-              required />
+          {{-- اسم المستخدم --}}
+          <div class="auth-field">
+            <label class="auth-field-label" for="username">اسم المستخدم</label>
+            <div class="auth-input-group @error('username') is-invalid @enderror">
+              <span class="auth-input-icon">
+                <i class="ti ti-user"></i>
+              </span>
+              <input
+                type="text"
+                class="auth-input"
+                id="username"
+                name="username"
+                value="{{ old('username') }}"
+                placeholder="أدخل اسم المستخدم"
+                autocomplete="username"
+                autofocus
+                required />
+            </div>
           </div>
-        </div>
 
-        {{-- كلمة المرور مع زر الإظهار --}}
-        <div class="mb-5 form-password-toggle">
-          <label class="form-label" for="password">كلمة المرور</label>
-          <div class="input-group input-group-merge">
-            <span class="input-group-text"><i class="ti ti-lock"></i></span>
-            <input
-              type="password"
-              id="password"
-              class="form-control"
-              name="password"
-              placeholder="············"
-              autocomplete="current-password"
-              required />
-            <span class="input-group-text cursor-pointer" title="إظهار/إخفاء كلمة المرور">
-              <i class="ti ti-eye-off"></i>
+          {{-- كلمة المرور --}}
+          <div class="auth-field">
+            <label class="auth-field-label" for="password">كلمة المرور</label>
+            <div class="auth-input-group">
+              <span class="auth-input-icon">
+                <i class="ti ti-lock"></i>
+              </span>
+              <input
+                type="password"
+                id="password"
+                class="auth-input"
+                name="password"
+                placeholder="············"
+                autocomplete="current-password"
+                required />
+              <button type="button" class="auth-toggle-password" tabindex="-1" title="إظهار/إخفاء كلمة المرور">
+                <i class="ti ti-eye-off"></i>
+              </button>
+            </div>
+          </div>
+
+          {{-- تذكرني --}}
+          <label class="auth-remember">
+            <input class="auth-remember-input" type="checkbox" name="remember" value="1" />
+            <span class="auth-remember-label">تذكرني</span>
+          </label>
+
+          {{-- زر الدخول --}}
+          <button class="auth-submit-btn" type="submit" id="loginSubmitBtn">
+            <span class="auth-btn-text">
+              <i class="ti ti-login-2"></i>
+              <span>تسجيل الدخول</span>
             </span>
-          </div>
+            <div class="auth-btn-spinner"></div>
+          </button>
+        </form>
+
+        {{-- Footer --}}
+        <div class="auth-form-footer">
+          <p>جميع الحقوق محفوظة &copy; {{ date('Y') }} — همَّة</p>
+          <p class="auth-version">الإصدار 2.0</p>
         </div>
 
-        {{-- تذكرني --}}
-        <div class="mb-6">
-          <div class="form-check ms-2">
-            <input class="form-check-input" type="checkbox" id="remember" name="remember" value="1" />
-            <label class="form-check-label" for="remember">تذكرني</label>
-          </div>
-        </div>
-
-        <button class="btn btn-primary d-grid w-100 waves-effect waves-light" type="submit">
-          <span class="d-flex align-items-center justify-content-center gap-2">
-            <i class="ti ti-login-2"></i>
-            تسجيل الدخول
-          </span>
-        </button>
-      </form>
-
+      </div>
     </div>
-  </div>
-  {{-- /نموذج تسجيل الدخول --}}
+    {{-- /نموذج تسجيل الدخول --}}
 
+  </div>
 </div>
 @endsection
+
+@push('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  // ── Password Toggle ──────────────────────────────
+  const toggleBtn = document.querySelector('.auth-toggle-password');
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', function () {
+      const input = this.closest('.auth-input-group').querySelector('.auth-input');
+      const icon  = this.querySelector('i');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.replace('ti-eye-off', 'ti-eye');
+      } else {
+        input.type = 'password';
+        icon.classList.replace('ti-eye', 'ti-eye-off');
+      }
+    });
+  }
+
+  // ── Submit Loading State ─────────────────────────
+  const form = document.getElementById('loginForm');
+  const btn  = document.getElementById('loginSubmitBtn');
+  if (form && btn) {
+    form.addEventListener('submit', function () {
+      btn.classList.add('is-loading');
+    });
+  }
+
+  // ── Counter Animation ────────────────────────────
+  const counters = document.querySelectorAll('.auth-stat-number[data-target]');
+  const arabicDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+
+  function toArabicNum(num) {
+    return num.toString().replace(/\d/g, d => arabicDigits[d]);
+  }
+
+  function animateCounter(el) {
+    const target = parseInt(el.dataset.target);
+    const prefix = el.dataset.prefix || '';
+    const duration = 2000;
+    const startTime = performance.now();
+
+    function update(currentTime) {
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      // easeOutQuart
+      const eased = 1 - Math.pow(1 - progress, 4);
+      const current = Math.floor(eased * target);
+      el.textContent = (prefix ? '+' : '') + toArabicNum(current);
+      if (progress < 1) {
+        requestAnimationFrame(update);
+      } else {
+        el.textContent = (prefix ? '+' : '') + toArabicNum(target);
+      }
+    }
+
+    requestAnimationFrame(update);
+  }
+
+  // Use IntersectionObserver for lazy counter start
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    counters.forEach(el => observer.observe(el));
+  } else {
+    counters.forEach(el => animateCounter(el));
+  }
+
+});
+</script>
+@endpush

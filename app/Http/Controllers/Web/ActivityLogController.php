@@ -96,8 +96,8 @@ class ActivityLogController extends Controller
             'model_id' => e($log->model_id ?? '-'),
             'ip' => e($log->ip ?? '-'),
             'details' => <<<HTML
-                <button type="button" class="btn btn-sm btn-outline-primary" data-log-details-btn data-log-id="{$log->id}" data-old-values="{$oldValues}" data-new-values="{$newValues}" data-user-agent="{$userAgent}">
-                  تفاصيل
+                <button type="button" class="btn btn-sm rounded-2 d-flex align-items-center justify-content-center gap-1 px-3 mx-auto" style="background-color: rgba(68, 126, 242, 0.1); color: #447ef2; border: none; font-weight: 600;" data-log-details-btn data-log-id="{$log->id}" data-old-values="{$oldValues}" data-new-values="{$newValues}" data-user-agent="{$userAgent}">
+                  <i class="ti ti-eye fs-6"></i> <span>تفاصيل</span>
                 </button>
             HTML,
         ];

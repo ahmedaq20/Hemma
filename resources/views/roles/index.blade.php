@@ -130,8 +130,8 @@
              <form action="{{ route('roles.destroy', $role->id) }}" method="POST" class="m-0">
                  @csrf
                  @method('DELETE')
-                 <button type="submit" class="btn btn-sm btn-icon rounded-circle bg-label-danger text-danger"
-                         onclick="event.preventDefault(); confirm('هل أنت متأكد من الحذف؟') ? this.closest('form').submit() : false;" title="حذف الدور">
+                  <button type="submit" class="btn btn-sm btn-icon rounded-circle bg-label-danger text-danger"
+                          data-confirm="هل أنت متأكد من رغبتك في حذف هذا الدور؟ لا يمكن التراجع عن هذه العملية." data-confirm-title="تأكيد الحذف" data-confirm-type="danger" data-confirm-btn="نعم، حذف" title="حذف الدور">
                      <i class="ti ti-trash fs-5"></i>
                  </button>
              </form>

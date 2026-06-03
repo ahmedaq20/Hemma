@@ -2,27 +2,70 @@
 
 @php($pageTitle = 'المستفيدون')
 
+@push('styles')
+<style>
+  .luxury-filter-card {
+      background: #ffffff;
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
+  }
+  .luxury-filter-card .form-control, 
+  .luxury-filter-card .form-select {
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      background-color: #f8fafc;
+      transition: all 0.2s ease-in-out;
+  }
+  .luxury-filter-card .form-control {
+      padding: 0.6rem 1rem;
+  }
+  .luxury-filter-card .form-control:focus, 
+  .luxury-filter-card .form-select:focus {
+      background-color: #ffffff;
+      border-color: #447ef2;
+      box-shadow: 0 0 0 0.2rem rgba(68, 126, 242, 0.15);
+  }
+  .luxury-filter-card .form-label {
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+  }
+  /* محاذاة عمود الرقم التسلسلي تحت الألماسة */
+  .premium-table-container table tbody td:first-child {
+      text-align: right !important;
+      padding-right: 1.2rem !important;
+  }
+  
+  /* محاذاة عمود الإجراءات في المنتصف */
+  .premium-table-container table tbody td:last-child {
+      text-align: center !important;
+  }
+</style>
+@endpush
+
 @section('content')
-<div class="card massar-table-card">
-
-  {{-- رأس البطاقة --}}
-  <div class="card-header border-bottom d-flex justify-content-between align-items-center">
-    <div>
-      <h5 class="card-title mb-0">المستفيدون</h5>
-      <small class="text-muted">إدارة سجلات المستفيدين وحالتهم وتنسيبهم</small>
-    </div>
-    <div class="d-flex gap-2">
-      @can('manage-relief')
-        <a href="{{ route('relief.people.import.create') }}" class="btn btn-label-primary">
-          <i class="ti ti-file-import me-1"></i>استيراد Excel
-        </a>
-        <a href="{{ route('relief.people.create') }}" class="btn btn-primary">
-          <i class="ti ti-plus me-1"></i>إضافة مستفيد
-        </a>
-      @endcan
-    </div>
+<!-- Page Header -->
+<div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between mb-4 gap-3">
+  <div>
+    <h4 class="fw-bolder text-dark mb-1" style="font-size: 1.4rem; letter-spacing: -0.5px;">المستفيدون</h4>
+    <p class="text-secondary mb-0" style="font-size: 0.95rem;">إدارة سجلات المستفيدين وحالتهم وتنسيبهم</p>
   </div>
+  <div class="d-flex flex-wrap gap-2">
+    @can('manage-relief')
+      <a href="{{ route('relief.people.import.create') }}" class="btn d-flex align-items-center justify-content-center gap-2" style="background-color: rgba(68, 126, 242, 0.1); color: #447ef2; border: none; border-radius: 8px; font-weight: 600; padding: 0.6rem 1.2rem;">
+        <i class="ti ti-file-import fs-5"></i>استيراد Excel
+      </a>
+      <a href="{{ route('relief.people.create') }}" class="btn d-flex align-items-center justify-content-center gap-2" style="background-color: #447ef2; color: #ffffff; border: none; border-radius: 8px; font-weight: 600; box-shadow: 0 4px 10px rgba(68, 126, 242, 0.25); padding: 0.6rem 1.2rem;">
+        <i class="ti ti-plus fs-5"></i>إضافة مستفيد
+      </a>
+    @endcan
+  </div>
+</div>
 
+<!-- Alerts -->
+<div class="import-alerts-container">
   @if (session('import_summary'))
     @php($summary = session('import_summary'))
     <div class="card-body border-bottom">
@@ -81,71 +124,80 @@
       </div>
     </div>
   @endif
+</div>
 
   {{-- صف الفلاتر — نمط Vuexy app-user-list --}}
-  <div class="card-body border-bottom py-4">
-    <form method="GET" action="{{ request()->url() }}" class="row g-3 align-items-end">
-      <div class="col-md-3">
-        <label class="form-label form-label-sm">المنطقة</label>
-        <select name="area_id" class="form-select form-select-sm" onchange="this.form.submit()">
-          <option value="">كل المناطق</option>
-          @foreach ($areas ?? [] as $area)
-            <option value="{{ $area->id }}" @selected(request('area_id') == $area->id)>
-              {{ $area->name }}
-            </option>
-          @endforeach
-        </select>
-      </div>
-      <div class="col-md-3">
-        <label class="form-label form-label-sm">الحالة</label>
-        <select name="status" class="form-select form-select-sm" onchange="this.form.submit()">
-          <option value="">كل الحالات</option>
-          <option value="assigned"   @selected(request('status') === 'assigned')>منسّب</option>
-          <option value="unassigned" @selected(request('status') === 'unassigned')>غير منسّب</option>
-        </select>
-      </div>
-      <div class="col-md-3">
-        <label class="form-label form-label-sm">الحي</label>
-        <select name="zone_id" class="form-select form-select-sm" onchange="this.form.submit()">
-          <option value="">كل الأحياء</option>
-          @foreach ($zones ?? [] as $zone)
-            <option value="{{ $zone->id }}" @selected(request('zone_id') == $zone->id)>
-              {{ $zone->name }}
-            </option>
-          @endforeach
-        </select>
-      </div>
-      @if (request()->hasAny(['area_id', 'status', 'zone_id']))
-        <div class="col-md-3">
-          <a href="{{ route('relief.people.index') }}" class="btn btn-sm btn-label-secondary w-100">
-            <i class="ti ti-x me-1"></i>إزالة الفلاتر
-          </a>
+  <div class="luxury-filter-card mb-4">
+    <div class="card-header border-bottom-0 pb-0 pt-4 px-4 d-flex justify-content-between align-items-center">
+      <h5 class="mb-0 d-flex align-items-center gap-2 fw-bold text-dark">
+        <div class="avatar avatar-sm d-flex align-items-center justify-content-center rounded-2" style="background-color: rgba(68, 126, 242, 0.1);">
+          <i class="ti ti-filter text-primary fs-5"></i>
         </div>
+        تصفية المستفيدين
+      </h5>
+      @if (request()->hasAny(['area_id', 'status', 'zone_id']))
+        <a href="{{ route('relief.people.index') }}" class="btn btn-sm d-flex align-items-center justify-content-center gap-2" style="background-color: #f1f5f9; color: #475569; border-radius: 6px; font-weight: 600;">
+          <i class="ti ti-x fs-6"></i>إزالة الفلاتر
+        </a>
       @endif
-    </form>
+    </div>
+    <div class="card-body p-4 pt-3">
+      <form method="GET" action="{{ request()->url() }}" class="row g-3 align-items-end">
+        <div class="col-md-4">
+          <label class="form-label">المنطقة</label>
+          <select name="area_id" class="form-select" onchange="this.form.submit()">
+            <option value="">كل المناطق</option>
+            @foreach ($areas ?? [] as $area)
+              <option value="{{ $area->id }}" @selected(request('area_id') == $area->id)>
+                {{ $area->name }}
+              </option>
+            @endforeach
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">الحالة</label>
+          <select name="status" class="form-select" onchange="this.form.submit()">
+            <option value="">كل الحالات</option>
+            <option value="assigned"   @selected(request('status') === 'assigned')>منسّب</option>
+            <option value="unassigned" @selected(request('status') === 'unassigned')>غير منسّب</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">الحي</label>
+          <select name="zone_id" class="form-select" onchange="this.form.submit()">
+            <option value="">كل الأحياء</option>
+            @foreach ($zones ?? [] as $zone)
+              <option value="{{ $zone->id }}" @selected(request('zone_id') == $zone->id)>
+                {{ $zone->name }}
+              </option>
+            @endforeach
+          </select>
+        </div>
+      </form>
+    </div>
   </div>
 
   {{-- الجدول --}}
-  <div class="table-responsive">
-    <table class="table border-top massar-datatable"
-           data-page-length="10"
-           data-search-placeholder="ابحث برقم الهوية أو الاسم"
-           data-head-label="قائمة المستفيدين"
-           data-ajax-url="{{ route('relief.people.data', request()->query()) }}">
-      <thead>
-        <tr>
-          <th data-column="id">#</th>
-          <th data-column="id_number">رقم الهوية</th>
-          <th data-column="full_name">الاسم الرباعي</th>
-          <th data-column="status">الحالة</th>
-          <th data-column="assignment">التنسيب للمشاريع</th>
-          <th data-column="area">المنطقة</th>
-          <th data-column="zone">الحي</th>
-          <th data-column="actions" class="no-sort">الإجراءات</th>
-        </tr>
-      </thead>
-      <tbody></tbody>
-    </table>
+  <div class="premium-table-container mt-2">
+    <div class="table-responsive">
+      <table class="table massar-premium-table massar-datatable"
+             data-page-length="10"
+             data-search-placeholder="ابحث برقم الهوية أو الاسم"
+             data-ajax-url="{{ route('relief.people.data', request()->query()) }}">
+        <thead>
+          <tr>
+            <th data-column="id" class="text-start"><span class="th-content">#</span></th>
+            <th data-column="id_number"><span class="th-content">رقم الهوية</span></th>
+            <th data-column="full_name"><span class="th-content">الاسم الرباعي</span></th>
+            <th data-column="status"><span class="th-content">الحالة</span></th>
+            <th data-column="assignment"><span class="th-content">التنسيب للمشاريع</span></th>
+            <th data-column="area"><span class="th-content">المنطقة</span></th>
+            <th data-column="zone"><span class="th-content">الحي</span></th>
+            <th data-column="actions" class="no-sort"><span class="th-content">الإجراءات</span></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
   </div>
-</div>
 @endsection

@@ -291,8 +291,17 @@
                         });
                     },
                     hide: function (e) {
-                        confirm('هل أنت متأكد من حذف الطالب ؟') && $(this).slideUp(e);
-
+                        window.confirmAction({
+                            title: 'حذف طالب من القائمة',
+                            text: 'هل أنت متأكد من رغبتك في إزالة هذا الطالب من قائمة الإدخال؟',
+                            type: 'danger',
+                            confirmText: 'نعم، إزالة',
+                            cancelText: 'إلغاء'
+                        }).then((confirmed) => {
+                            if (confirmed) {
+                                $(this).slideUp(e);
+                            }
+                        });
                     }
                 });
             }
