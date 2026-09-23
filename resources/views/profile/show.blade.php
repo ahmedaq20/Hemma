@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@php($pageTitle = 'الملف الشخصي')
+@php($pageTitle = __('profile.title'))
 
 @push('styles')
   <link rel="stylesheet" href="{{ asset('assets/vendor/css/pages/page-profile.css') }}" />
@@ -34,13 +34,13 @@
                   </li>
                   <li class="list-inline-item d-flex gap-2 align-items-center">
                     <i class="ti ti-map-pin"></i>
-                    <span>{{ $user->area?->name ?? 'بدون منطقة' }}</span>
+                    <span>{{ $user->area?->name ?? __('users.no_roles') }}</span>
                   </li>
                 </ul>
               </div>
               <a href="{{ route('dashboard') }}" class="btn btn-label-secondary">
-                <i class="ti ti-arrow-right me-1"></i>
-                العودة للوحة
+                <i class="ti ti-arrow-{{ app()->getLocale() === 'ar' ? 'right' : 'left' }} me-1"></i>
+                {{ __('common.back') }}
               </a>
             </div>
           </div>
@@ -53,29 +53,29 @@
     <div class="col-lg-6">
       <div class="card h-100">
         <div class="card-header">
-          <h5 class="mb-1">بيانات الحساب</h5>
-          <small class="text-muted">تحديث الاسم واسم المستخدم والبريد الإلكتروني الخاصين بك.</small>
+          <h5 class="mb-1">{{ __('profile.profile_info') }}</h5>
+          <small class="text-muted">{{ __('profile.subtitle') }}</small>
         </div>
         <div class="card-body">
           <form method="POST" action="{{ route('profile.update') }}" class="row g-4">
             @csrf
             @method('PUT')
             <div class="col-12">
-              <label class="form-label">الاسم</label>
+              <label class="form-label">{{ __('users.name') }}</label>
               <div class="input-group">
                 <span class="input-group-text"><i class="ti ti-user"></i></span>
                 <input type="text" name="name" class="form-control" value="{{ old('name', $user->name) }}" required>
               </div>
             </div>
             <div class="col-12">
-              <label class="form-label">اسم المستخدم</label>
+              <label class="form-label">{{ __('users.username') }}</label>
               <div class="input-group">
                 <span class="input-group-text"><i class="ti ti-user-code"></i></span>
                 <input type="text" name="username" class="form-control" dir="ltr" value="{{ old('username', $user->username) }}" required>
               </div>
             </div>
             <div class="col-12">
-              <label class="form-label">البريد الإلكتروني</label>
+              <label class="form-label">{{ __('users.email') }}</label>
               <div class="input-group">
                 <span class="input-group-text"><i class="ti ti-mail"></i></span>
                 <input type="email" name="email" class="form-control" value="{{ old('email', $user->email) }}" required>
@@ -84,7 +84,7 @@
             <div class="col-12 d-flex justify-content-end">
               <button type="submit" class="btn btn-primary">
                 <i class="ti ti-device-floppy me-1"></i>
-                حفظ البيانات
+                {{ __('common.save') }}
               </button>
             </div>
           </form>
@@ -95,29 +95,29 @@
     <div class="col-lg-6">
       <div class="card h-100">
         <div class="card-header">
-          <h5 class="mb-1">تغيير كلمة المرور</h5>
-          <small class="text-muted">استخدم كلمة مرور قوية وغير مستخدمة سابقًا.</small>
+          <h5 class="mb-1">{{ __('profile.update_password') }}</h5>
+          <small class="text-muted">{{ __('profile.subtitle') }}</small>
         </div>
         <div class="card-body">
           <form method="POST" action="{{ route('profile.password') }}" class="row g-4">
             @csrf
             @method('PUT')
             <div class="col-12">
-              <label class="form-label">كلمة المرور الحالية</label>
+              <label class="form-label">{{ __('profile.current_password') }}</label>
               <div class="input-group">
                 <span class="input-group-text"><i class="ti ti-lock"></i></span>
                 <input type="password" name="current_password" class="form-control" autocomplete="current-password" required>
               </div>
             </div>
             <div class="col-md-6">
-              <label class="form-label">كلمة المرور الجديدة</label>
+              <label class="form-label">{{ __('profile.new_password') }}</label>
               <div class="input-group">
                 <span class="input-group-text"><i class="ti ti-key"></i></span>
                 <input type="password" name="password" class="form-control" autocomplete="new-password" required>
               </div>
             </div>
             <div class="col-md-6">
-              <label class="form-label">تأكيد كلمة المرور</label>
+              <label class="form-label">{{ __('profile.confirm_new_password') }}</label>
               <div class="input-group">
                 <span class="input-group-text"><i class="ti ti-key"></i></span>
                 <input type="password" name="password_confirmation" class="form-control" autocomplete="new-password" required>
@@ -126,7 +126,7 @@
             <div class="col-12 d-flex justify-content-end">
               <button type="submit" class="btn btn-primary">
                 <i class="ti ti-shield-lock me-1"></i>
-                تحديث كلمة المرور
+                {{ __('profile.update_password') }}
               </button>
             </div>
           </form>

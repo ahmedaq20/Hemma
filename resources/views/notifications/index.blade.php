@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@php($pageTitle = 'الإشعارات')
+@php($pageTitle = __('sidebar.notifications'))
 
 @section('content')
   <div class="row g-6">
@@ -12,7 +12,7 @@
           </div>
           <div>
             <h4 class="mb-1">{{ $notifications->total() }}</h4>
-            <p class="mb-0 text-muted">إجمالي الإشعارات</p>
+            <p class="mb-0 text-muted">{{ app()->getLocale() === 'ar' ? 'إجمالي الإشعارات' : 'Total Notifications' }}</p>
           </div>
         </div>
       </div>
@@ -25,7 +25,7 @@
           </div>
           <div>
             <h4 class="mb-1">{{ $unreadCount }}</h4>
-            <p class="mb-0 text-muted">غير مقروءة</p>
+            <p class="mb-0 text-muted">{{ app()->getLocale() === 'ar' ? 'غير مقروءة' : 'Unread' }}</p>
           </div>
         </div>
       </div>
@@ -34,14 +34,14 @@
       <div class="card h-100">
         <div class="card-body d-flex align-items-center justify-content-between gap-4">
           <div>
-            <h5 class="mb-1">إدارة التنبيهات</h5>
-            <p class="mb-0 text-muted">اجعل كل التنبيهات الحالية مقروءة.</p>
+            <h5 class="mb-1">{{ app()->getLocale() === 'ar' ? 'إدارة التنبيهات' : 'Notifications Action' }}</h5>
+            <p class="mb-0 text-muted">{{ app()->getLocale() === 'ar' ? 'اجعل كل التنبيهات الحالية مقروءة.' : 'Mark all notifications as read.' }}</p>
           </div>
           <form action="{{ route('notifications.read') }}" method="POST">
             @csrf
             <button type="submit" class="btn btn-primary">
               <i class="ti ti-checks me-1"></i>
-              قراءة الكل
+              {{ app()->getLocale() === 'ar' ? 'قراءة الكل' : 'Mark all read' }}
             </button>
           </form>
         </div>
@@ -52,12 +52,12 @@
   <div class="card mt-6">
     <div class="card-header d-flex align-items-center justify-content-between gap-3">
       <div>
-        <h5 class="mb-1">سجل الإشعارات</h5>
-        <p class="mb-0 text-muted">آخر الرسائل والتنبيهات النظامية الخاصة بحسابك.</p>
+        <h5 class="mb-1">{{ app()->getLocale() === 'ar' ? 'سجل الإشعارات' : 'Notifications Feed' }}</h5>
+        <p class="mb-0 text-muted">{{ app()->getLocale() === 'ar' ? 'آخر الرسائل والتنبيهات النظامية الخاصة بحسابك.' : 'Recent system alerts, transactions, and communication updates.' }}</p>
       </div>
       <a href="{{ route('dashboard') }}" class="btn btn-label-secondary">
-        <i class="ti ti-arrow-right me-1"></i>
-        العودة
+        <i class="ti {{ app()->getLocale() === 'ar' ? 'ti-arrow-right' : 'ti-arrow-left' }} me-1"></i>
+        {{ __('common.back') }}
       </a>
     </div>
     <div class="card-body p-0">
@@ -73,7 +73,7 @@
               <div class="flex-grow-1">
                 <div class="d-flex align-items-center justify-content-between gap-3 mb-1">
                   <h6 class="mb-0">{{ $notification['title'] }}</h6>
-                  <small class="text-muted text-nowrap">{{ $notification['created_at'] }}</small>
+                  <small class="text-muted text-nowrap" dir="ltr">{{ $notification['created_at'] }}</small>
                 </div>
                 <p class="mb-1 text-body">
                   @if ($notification['sender'])
@@ -82,7 +82,7 @@
                   {{ $notification['body'] }}
                 </p>
                 <span class="badge {{ $notification['read_at'] ? 'bg-label-secondary' : 'bg-label-warning' }}">
-                  {{ $notification['read_at'] ? 'مقروء' : 'غير مقروء' }}
+                  {{ $notification['read_at'] ? (app()->getLocale() === 'ar' ? 'مقروء' : 'Read') : (app()->getLocale() === 'ar' ? 'غير مقروء' : 'Unread') }}
                 </span>
               </div>
             </div>
@@ -90,7 +90,7 @@
         @empty
           <div class="text-center text-muted py-8">
             <i class="ti ti-bell-off ti-36px d-block mb-2"></i>
-            لا توجد إشعارات بعد.
+            {{ app()->getLocale() === 'ar' ? 'لا توجد إشعارات بعد.' : 'No notifications yet.' }}
           </div>
         @endforelse
       </div>

@@ -322,11 +322,21 @@ html:not([dir="rtl"]) .sidebar-premium {
 .sidebar-premium .menu-sub::after {
     content: '';
     position: absolute;
-    right: 1.625rem;
     top: 0;
     bottom: 0;
     width: 1px;
     background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.08) 15%, rgba(255, 255, 255, 0.08) 85%, transparent 100%);
+}
+
+html[dir="rtl"] .sidebar-premium .menu-sub::after {
+    right: 1.625rem;
+    left: auto;
+}
+
+html:not([dir="rtl"]) .sidebar-premium .menu-sub::after,
+html[dir="ltr"] .sidebar-premium .menu-sub::after {
+    left: 1.625rem;
+    right: auto;
 }
 
 .sidebar-premium .menu-sub .menu-link {
@@ -336,12 +346,17 @@ html:not([dir="rtl"]) .sidebar-premium {
     padding-inline: 1rem !important;
     padding-inline-start: 1rem !important;
     margin-inline-start: 2.5rem !important;
-    /* Keep clearance for dot/line */
     margin-inline-end: 0 !important;
-    /* Remove end margin */
-    border-radius: 8px 0 0 8px;
-    /* Round only the start side for better look? Or keep 8px? */
     position: relative;
+}
+
+html[dir="rtl"] .sidebar-premium .menu-sub .menu-link {
+    border-radius: 8px 0 0 8px;
+}
+
+html:not([dir="rtl"]) .sidebar-premium .menu-sub .menu-link,
+html[dir="ltr"] .sidebar-premium .menu-sub .menu-link {
+    border-radius: 0 8px 8px 0;
 }
 
 .sidebar-premium .app-brand {
@@ -372,8 +387,6 @@ html:not([dir="rtl"]) .sidebar-premium {
 .sidebar-premium .menu-sub .menu-link::before {
     content: '' !important;
     position: absolute;
-    right: -0.875rem !important;
-    /* Position it back to the right, outside the link's margin */
     top: 50%;
     transform: translateY(-50%);
     width: 6px;
@@ -382,6 +395,17 @@ html:not([dir="rtl"]) .sidebar-premium {
     background: rgba(255, 255, 255, 0.25) !important;
     z-index: 5;
     transition: all var(--ds-duration-base) var(--ds-ease-standard);
+}
+
+html[dir="rtl"] .sidebar-premium .menu-sub .menu-link::before {
+    right: -0.875rem !important;
+    left: auto !important;
+}
+
+html:not([dir="rtl"]) .sidebar-premium .menu-sub .menu-link::before,
+html[dir="ltr"] .sidebar-premium .menu-sub .menu-link::before {
+    left: -0.875rem !important;
+    right: auto !important;
 }
 
 .sidebar-premium .menu-sub .menu-item.active>.menu-link::before {

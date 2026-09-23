@@ -1,14 +1,16 @@
 @extends('layouts.app')
 
-@php($pageTitle = 'النقل بين الصفوف')
+@php($pageTitle = __('sidebar.student_transfers'))
 
 @section('content')
 
 <!-- Page Header -->
 <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between mb-4 gap-3">
   <div>
-    <h4 class="fw-bolder text-dark mb-1" style="font-size: 1.4rem; letter-spacing: -0.5px;">النقل بين الصفوف</h4>
-    <p class="text-secondary mb-0" style="font-size: 0.95rem;">إدارة نقل الطلاب بين المدارس والصفوف المختلفة بسلاسة.</p>
+    <h4 class="fw-bolder text-dark mb-1" style="font-size: 1.4rem; letter-spacing: -0.5px;">{{ __('sidebar.student_transfers') }}</h4>
+    <p class="text-secondary mb-0" style="font-size: 0.95rem;">
+      {{ app()->getLocale() === 'ar' ? 'إدارة نقل الطلاب بين المدارس والصفوف المختلفة بسلاسة.' : 'Manage seamless student transfers between schools, classrooms, and sections.' }}
+    </p>
   </div>
 </div>
 
@@ -17,35 +19,35 @@
   <div class="card-body p-4">
     <div class="d-flex align-items-center gap-2 mb-3">
       <i class="ti ti-filter text-primary fs-4"></i>
-      <h6 class="fw-bold text-dark mb-0">تحديد مصدر النقل (البحث عن طلاب)</h6>
+      <h6 class="fw-bold text-dark mb-0">{{ app()->getLocale() === 'ar' ? 'تحديد مصدر النقل (البحث عن طلاب)' : 'Transfer Source & Search' }}</h6>
     </div>
     <form method="GET" action="{{ route('education.transfers.index') }}">
       <div class="row g-3 align-items-end">
         <div class="col-md-4">
-          <label class="form-label fw-bold text-dark mb-2">المدرسة الحالية</label>
+          <label class="form-label fw-bold text-dark mb-2">{{ app()->getLocale() === 'ar' ? 'المدرسة الحالية' : 'Current School' }}</label>
           <select class="form-select" name="school_id" style="border-radius: 8px; border: 1px solid #cbd5e1; background-color: #f8fafc; padding: 0.6rem 1rem;">
-            <option value="">-- جميع المدارس --</option>
+            <option value="">{{ app()->getLocale() === 'ar' ? '-- جميع المدارس --' : '-- All Schools --' }}</option>
             @foreach ($schools as $school)
               <option value="{{ $school->id }}" @selected($selectedSchoolId === $school->id)>{{ $school->name }}</option>
             @endforeach
           </select>
         </div>
         <div class="col-md-4">
-          <label class="form-label fw-bold text-dark mb-2">الصف الحالي</label>
+          <label class="form-label fw-bold text-dark mb-2">{{ app()->getLocale() === 'ar' ? 'الصف الحالي' : 'Current Classroom' }}</label>
           <select class="form-select" name="room_id" style="border-radius: 8px; border: 1px solid #cbd5e1; background-color: #f8fafc; padding: 0.6rem 1rem;">
-            <option value="">-- جميع الصفوف --</option>
+            <option value="">{{ app()->getLocale() === 'ar' ? '-- جميع الصفوف --' : '-- All Classrooms --' }}</option>
             @foreach ($rooms as $room)
               <option value="{{ $room->id }}" @selected($selectedRoomId === $room->id)>{{ $room->name }}</option>
             @endforeach
           </select>
         </div>
         <div class="col-md-3">
-          <label class="form-label fw-bold text-dark mb-2">بحث سريع</label>
-          <input class="form-control" type="text" name="search" value="{{ request('search') }}" placeholder="رقم الهوية أو الاسم..." style="border-radius: 8px; border: 1px solid #cbd5e1; background-color: #f8fafc; padding: 0.6rem 1rem;">
+          <label class="form-label fw-bold text-dark mb-2">{{ __('common.search') }}</label>
+          <input class="form-control" type="text" name="search" value="{{ request('search') }}" placeholder="{{ app()->getLocale() === 'ar' ? 'رقم الهوية أو الاسم...' : 'National ID or name...' }}" style="border-radius: 8px; border: 1px solid #cbd5e1; background-color: #f8fafc; padding: 0.6rem 1rem;">
         </div>
         <div class="col-md-1 d-grid">
           <button class="btn d-flex align-items-center justify-content-center gap-2" type="submit" style="background-color: #447ef2; color: #ffffff; border: none; border-radius: 8px; font-weight: 600; padding: 0.6rem 1rem; transition: all 0.2s ease;">
-            <i class="ti ti-search fs-5"></i>فلترة
+            <i class="ti ti-search fs-5"></i>{{ __('common.search') }}
           </button>
         </div>
       </div>
@@ -60,13 +62,13 @@
         <i class="ti ti-arrows-right-left fs-4 text-primary"></i>
       </div>
       <div>
-        <h5 class="fw-bold text-dark mb-1" style="font-size: 1.1rem;">إعدادات النقل واختيار الطلاب</h5>
-        <small class="text-muted">حدد الوجهة المطلوبة، ثم اختر الطلاب من الجدول واضغط على تنفيذ.</small>
+        <h5 class="fw-bold text-dark mb-1" style="font-size: 1.1rem;">{{ app()->getLocale() === 'ar' ? 'إعدادات النقل واختيار الطلاب' : 'Transfer Destination & Selection' }}</h5>
+        <small class="text-muted">{{ app()->getLocale() === 'ar' ? 'حدد الوجهة المطلوبة، ثم اختر الطلاب من الجدول واضغط على تنفيذ.' : 'Select destination parameters, pick students below and click Execute.' }}</small>
       </div>
     </div>
     <div>
       <button form="transfer-form" class="btn d-flex align-items-center justify-content-center gap-2" type="submit" style="background-color: #28c76f; color: #ffffff; border: none; border-radius: 8px; font-weight: 600; box-shadow: 0 4px 10px rgba(40, 199, 111, 0.25); padding: 0.6rem 1.6rem; transition: all 0.2s ease;">
-        <i class="ti ti-check fs-5"></i> تنفيذ النقل
+        <i class="ti ti-check fs-5"></i> {{ app()->getLocale() === 'ar' ? 'تنفيذ النقل' : 'Execute Transfer' }}
       </button>
     </div>
   </div>
@@ -77,18 +79,18 @@
       <div class="p-4 border-bottom" style="background-color: #f8fafc;">
         <div class="row g-3">
           <div class="col-md-4">
-            <label class="form-label fw-bold text-dark mb-2">المدرسة الهدف</label>
+            <label class="form-label fw-bold text-dark mb-2">{{ app()->getLocale() === 'ar' ? 'المدرسة الهدف' : 'Destination School' }}</label>
             <select class="form-select" name="to_school_id" id="to-school" required style="border-radius: 8px; border: 1px solid #cbd5e1; background-color: #ffffff; padding: 0.6rem 1rem;">
-              <option value="">-- اختر مدرسة --</option>
+              <option value="">{{ app()->getLocale() === 'ar' ? '-- اختر مدرسة --' : '-- Select School --' }}</option>
               @foreach ($schools as $school)
                 <option value="{{ $school->id }}">{{ $school->name }}</option>
               @endforeach
             </select>
           </div>
           <div class="col-md-4">
-            <label class="form-label fw-bold text-dark mb-2">الصف الهدف</label>
+            <label class="form-label fw-bold text-dark mb-2">{{ app()->getLocale() === 'ar' ? 'الصف الهدف' : 'Destination Classroom' }}</label>
             <select class="form-select" name="to_room_id" id="to-room" required style="border-radius: 8px; border: 1px solid #cbd5e1; background-color: #ffffff; padding: 0.6rem 1rem;">
-              <option value="">-- اختر صف --</option>
+              <option value="">{{ app()->getLocale() === 'ar' ? '-- اختر صف --' : '-- Select Classroom --' }}</option>
               @foreach ($rooms as $room)
                 <option value="{{ $room->id }}" data-school-id="{{ $room->school_id }}" data-room-type="{{ $room->type }}" data-room-track="{{ $room->track }}">
                   {{ $room->name }}
@@ -97,33 +99,33 @@
             </select>
           </div>
           <div class="col-md-4">
-            <label class="form-label fw-bold text-dark mb-2">الشعبة الهدف (اختياري)</label>
+            <label class="form-label fw-bold text-dark mb-2">{{ app()->getLocale() === 'ar' ? 'الشعبة الهدف (اختياري)' : 'Destination Section (Optional)' }}</label>
             <select class="form-select" name="to_room_section_id" id="to-section" style="border-radius: 8px; border: 1px solid #cbd5e1; background-color: #ffffff; padding: 0.6rem 1rem;">
-              <option value="">-- بدون شعبة --</option>
+              <option value="">{{ app()->getLocale() === 'ar' ? '-- بدون شعبة --' : '-- No Section --' }}</option>
               @foreach ($sections as $section)
                 <option value="{{ $section->id }}" data-room-id="{{ $section->room_id }}">{{ $section->name }}</option>
               @endforeach
             </select>
           </div>
           <div class="col-12">
-            <label class="form-label fw-bold text-dark mb-2">سبب النقل (اختياري)</label>
-            <textarea class="form-control" name="reason" rows="2" style="border-radius: 8px; border: 1px solid #cbd5e1; background-color: #ffffff; padding: 0.6rem 1rem;" placeholder="أدخل سبب النقل إن وجد..."></textarea>
+            <label class="form-label fw-bold text-dark mb-2">{{ app()->getLocale() === 'ar' ? 'سبب النقل (اختياري)' : 'Transfer Reason (Optional)' }}</label>
+            <textarea class="form-control" name="reason" rows="2" style="border-radius: 8px; border: 1px solid #cbd5e1; background-color: #ffffff; padding: 0.6rem 1rem;" placeholder="{{ app()->getLocale() === 'ar' ? 'أدخل سبب النقل إن وجد...' : 'State transfer rationale...' }}"></textarea>
           </div>
         </div>
       </div>
 
       <div class="table-responsive">
-        <table class="table massar-premium-table massar-datatable" data-page-length="25" data-search-placeholder="ابحث عن طالب للنقل">
+        <table class="table massar-premium-table massar-datatable" data-page-length="25" data-search-placeholder="{{ app()->getLocale() === 'ar' ? 'ابحث عن طالب للنقل' : 'Search students to transfer' }}">
           <thead>
             <tr>
               <th class="no-sort text-center" style="width: 50px;">
                 <input class="form-check-input" type="checkbox" id="select-all-students" style="width: 1.2rem; height: 1.2rem; cursor: pointer;">
               </th>
-              <th><span class="th-content">رقم الهوية</span></th>
-              <th><span class="th-content">الاسم</span></th>
-              <th><span class="th-content">المدرسة الحالية</span></th>
-              <th><span class="th-content">الصف الحالي</span></th>
-              <th><span class="th-content">الشعبة الحالية</span></th>
+              <th><span class="th-content">{{ __('education.id_number') }}</span></th>
+              <th><span class="th-content">{{ __('education.name_ar') }}</span></th>
+              <th><span class="th-content">{{ app()->getLocale() === 'ar' ? 'المدرسة الحالية' : 'Current School' }}</span></th>
+              <th><span class="th-content">{{ app()->getLocale() === 'ar' ? 'الصف الحالي' : 'Current Classroom' }}</span></th>
+              <th><span class="th-content">{{ app()->getLocale() === 'ar' ? 'الشعبة الحالية' : 'Current Section' }}</span></th>
             </tr>
           </thead>
           <tbody>
@@ -152,19 +154,19 @@
       <i class="ti ti-history fs-4 text-primary"></i>
     </div>
     <div>
-      <h5 class="fw-bold text-dark mb-1" style="font-size: 1.1rem;">آخر عمليات النقل</h5>
-      <small class="text-muted">سجل الحركات وعمليات النقل السابقة التي تمت في النظام.</small>
+      <h5 class="fw-bold text-dark mb-1" style="font-size: 1.1rem;">{{ app()->getLocale() === 'ar' ? 'آخر عمليات النقل' : 'Recent Transfers History' }}</h5>
+      <small class="text-muted">{{ app()->getLocale() === 'ar' ? 'سجل الحركات وعمليات النقل السابقة التي تمت في النظام.' : 'Audit history log of past student transfers.' }}</small>
     </div>
   </div>
   <div class="table-responsive">
-    <table class="table massar-premium-table massar-datatable" data-page-length="10" data-search-placeholder="ابحث في سجل النقل">
+    <table class="table massar-premium-table massar-datatable" data-page-length="10" data-search-placeholder="{{ app()->getLocale() === 'ar' ? 'ابحث في سجل النقل' : 'Search transfer history' }}">
       <thead>
         <tr>
           <th><span class="th-content">#</span></th>
-          <th><span class="th-content">الطالب</span></th>
-          <th><span class="th-content">من</span></th>
-          <th><span class="th-content">إلى</span></th>
-          <th><span class="th-content">التاريخ</span></th>
+          <th><span class="th-content">{{ __('education.students') }}</span></th>
+          <th><span class="th-content">{{ app()->getLocale() === 'ar' ? 'من' : 'From' }}</span></th>
+          <th><span class="th-content">{{ app()->getLocale() === 'ar' ? 'إلى' : 'To' }}</span></th>
+          <th><span class="th-content">{{ __('common.date') }}</span></th>
         </tr>
       </thead>
       <tbody>
@@ -243,4 +245,3 @@
     })();
   </script>
 @endpush
-

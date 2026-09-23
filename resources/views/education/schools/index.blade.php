@@ -1,47 +1,38 @@
 @extends('layouts.app')
 
-@php($pageTitle = 'المدارس')
+@php($pageTitle = __('education.schools'))
 
 @section('content')
 
 <!-- Page Header -->
 <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between mb-4 gap-3">
   <div>
-    <h4 class="fw-bolder text-dark mb-1" style="font-size: 1.4rem; letter-spacing: -0.5px;">المدارس</h4>
-    <p class="text-secondary mb-0" style="font-size: 0.95rem;">إدارة المدارس وإعدادات الطاقة الاستيعابية للصفوف.</p>
+    <h4 class="fw-bolder text-dark mb-1" style="font-size: 1.4rem; letter-spacing: -0.5px;">{{ __('education.schools') }}</h4>
+    <p class="text-secondary mb-0" style="font-size: 0.95rem;">{{ app()->getLocale() === 'ar' ? 'إدارة المدارس وإعدادات الطاقة الاستيعابية للصفوف.' : 'Manage schools, managers, and room capacity settings.' }}</p>
   </div>
   @can('manage-schools')
     <a href="{{ route('education.schools.create') }}" class="btn d-flex align-items-center justify-content-center gap-2" style="background-color: #447ef2; color: #ffffff; border: none; border-radius: 8px; font-weight: 600; box-shadow: 0 4px 10px rgba(68, 126, 242, 0.25); padding: 0.6rem 1.6rem; transition: all 0.2s ease;">
-      <i class="ti ti-plus fs-5"></i>إضافة مدرسة
+      <i class="ti ti-plus fs-5"></i>{{ app()->getLocale() === 'ar' ? 'إضافة مدرسة' : 'Add School' }}
     </a>
   @endcan
 </div>
 
 <div class="premium-table-container">
-  <!-- <div class="p-4 border-bottom d-flex align-items-center gap-3">
-    <div class="bg-label-primary rounded-3 d-flex justify-content-center align-items-center flex-shrink-0" style="width: 48px; height: 48px;">
-      <i class="ti ti-school fs-4 text-primary"></i>
-    </div>
-    <div>
-      <h5 class="fw-bold text-dark mb-1" style="font-size: 1.1rem;">قائمة المدارس</h5>
-      <small class="text-muted">المدارس المسجلة في النظام.</small>
-    </div>
-  </div> -->
   <div class="table-responsive">
-    <table class="table massar-premium-table border-top massar-datatable" data-page-length="10" data-exportable="true" data-search-placeholder="ابحث عن مدرسة">
+    <table class="table massar-premium-table border-top massar-datatable" data-page-length="10" data-exportable="true" data-search-placeholder="{{ __('common.search') }}...">
       <thead>
         <tr>
           <th><span class="th-content">#</span></th>
-          <th><span class="th-content">الشعار</span></th>
-          <th><span class="th-content">اسم المدرسة</span></th>
-          <th><span class="th-content">الحالة</span></th>
-          <th><span class="th-content">العنوان</span></th>
-          <th><span class="th-content">المدير</span></th>
-          <th><span class="th-content">سعة الصف</span></th>
-          <th><span class="th-content">الصفوف</span></th>
-          <th><span class="th-content">الطلاب</span></th>
-          <th><span class="th-content">الموظفون</span></th>
-          <th class="no-sort text-center"><span class="th-content justify-content-center">الإجراءات</span></th>
+          <th><span class="th-content">{{ app()->getLocale() === 'ar' ? 'الشعار' : 'Logo' }}</span></th>
+          <th><span class="th-content">{{ __('common.name') }}</span></th>
+          <th><span class="th-content">{{ __('common.status') }}</span></th>
+          <th><span class="th-content">{{ app()->getLocale() === 'ar' ? 'العنوان' : 'Address' }}</span></th>
+          <th><span class="th-content">{{ app()->getLocale() === 'ar' ? 'المدير' : 'Manager' }}</span></th>
+          <th><span class="th-content">{{ app()->getLocale() === 'ar' ? 'سعة الصف' : 'Capacity' }}</span></th>
+          <th><span class="th-content">{{ __('education.classrooms') }}</span></th>
+          <th><span class="th-content">{{ __('education.students') }}</span></th>
+          <th><span class="th-content">{{ __('education.employees') }}</span></th>
+          <th class="no-sort text-center"><span class="th-content justify-content-center">{{ __('common.actions') }}</span></th>
         </tr>
       </thead>
       <tbody>
@@ -60,7 +51,7 @@
             <td><span class="fw-semibold text-dark">{{ $school->name }}</span></td>
             <td>
               <span class="badge {{ $school->status === 'active' ? 'bg-label-success' : 'bg-label-secondary' }} px-3" style="border-radius: 6px;">
-                {{ config('massar.school_status_labels.'.$school->status, $school->status) }}
+                {{ $school->status === 'active' ? __('common.active') : __('common.inactive') }}
               </span>
             </td>
             <td><span class="text-muted">{{ $school->address ?: '-' }}</span></td>
@@ -72,7 +63,7 @@
             <td>
               @can('manage-schools')
                 <div class="massar-actions d-flex align-items-center justify-content-center gap-1">
-                  <a href="{{ route('education.schools.edit', $school) }}" class="action-btn-edit" data-bs-toggle="tooltip" title="تعديل">
+                  <a href="{{ route('education.schools.edit', $school) }}" class="action-btn-edit" data-bs-toggle="tooltip" title="{{ __('common.edit') }}">
                     <i class="ti ti-edit"></i>
                   </a>
                   <x-delete-form :action="route('education.schools.destroy', $school)" />
@@ -98,34 +89,14 @@
     width: 34px;
     height: 34px;
     border-radius: 8px;
-    background-color: rgba(68, 126, 242, 0.08);
+    background-color: rgba(68, 126, 242, 0.1);
     color: #447ef2;
     transition: all 0.2s ease;
   }
   .action-btn-edit:hover {
     background-color: #447ef2;
     color: #ffffff;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 10px rgba(68, 126, 242, 0.2);
-  }
-  .massar-actions button[type="submit"] {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 8px !important;
-    background-color: rgba(234, 84, 85, 0.08) !important;
-    color: #ea5455 !important;
-    transition: all 0.2s ease;
-    border: none;
-    padding: 0;
-  }
-  .massar-actions button[type="submit"]:hover {
-    background-color: #ea5455 !important;
-    color: #ffffff !important;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 10px rgba(234, 84, 85, 0.2);
+    box-shadow: 0 4px 10px rgba(68, 126, 242, 0.3);
   }
 </style>
 @endpush

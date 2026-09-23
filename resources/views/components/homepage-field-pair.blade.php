@@ -12,7 +12,7 @@
     </h6>
   </div>
   <div class="col-md-6">
-    <label class="form-label">بالعربية</label>
+    <label class="form-label">{{ app()->getLocale() === 'ar' ? 'بالعربية' : 'Arabic' }}</label>
     @if($type === 'textarea')
       <textarea class="form-control" name="{{ $key }}_ar" rows="3">{{ $c[$key . '_ar'] ?? '' }}</textarea>
     @else
@@ -20,7 +20,7 @@
     @endif
   </div>
   <div class="col-md-6">
-    <label class="form-label">بالإنجليزية</label>
+    <label class="form-label">{{ app()->getLocale() === 'ar' ? 'بالإنجليزية' : 'English' }}</label>
     @if($type === 'textarea')
       <textarea class="form-control" name="{{ $key }}_en" rows="3" dir="ltr">{{ $c[$key . '_en'] ?? '' }}</textarea>
     @else

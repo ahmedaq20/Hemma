@@ -3,16 +3,16 @@
 @section('content')
 
 <?php
-$pageTitle = 'إدارة محتوى الصفحة الرئيسية';
+$pageTitle = __('homepage.title');
 
 $sectionMeta = [
-    'hero'     => ['icon' => 'ti-layout-navbar',  'label' => 'البانر الرئيسي',    'desc' => 'العنوان والشعار والنص الترحيبي'],
-    'about'    => ['icon' => 'ti-info-circle',    'label' => 'من نحن',             'desc' => 'نص التعريف بالمنظمة ورؤيتها'],
-    'stats'    => ['icon' => 'ti-chart-bar',      'label' => 'الإحصائيات',         'desc' => 'عنوان قسم الأرقام (البيانات من قاعدة البيانات)'],
-    'programs' => ['icon' => 'ti-category',       'label' => 'برامجنا',            'desc' => 'عنوان ومحتوى بطاقات البرامج'],
-    'map'      => ['icon' => 'ti-map',            'label' => 'الخريطة الجغرافية', 'desc' => 'عنوان قسم الخريطة التفاعلية'],
-    'news'     => ['icon' => 'ti-news',           'label' => 'آخر الأخبار',        'desc' => 'عنوان وعناصر الأخبار والتحديثات'],
-    'contact'  => ['icon' => 'ti-mail',           'label' => 'تواصل معنا',         'desc' => 'بيانات التواصل والعنوان'],
+    'hero'     => ['icon' => 'ti-layout-navbar',  'label' => __('homepage.sections.hero.label'),    'desc' => __('homepage.sections.hero.desc')],
+    'about'    => ['icon' => 'ti-info-circle',    'label' => __('homepage.sections.about.label'),   'desc' => __('homepage.sections.about.desc')],
+    'stats'    => ['icon' => 'ti-chart-bar',      'label' => __('homepage.sections.stats.label'),   'desc' => __('homepage.sections.stats.desc')],
+    'programs' => ['icon' => 'ti-category',       'label' => __('homepage.sections.programs.label'),'desc' => __('homepage.sections.programs.desc')],
+    'map'      => ['icon' => 'ti-map',            'label' => __('homepage.sections.map.label'),     'desc' => __('homepage.sections.map.desc')],
+    'news'     => ['icon' => 'ti-news',           'label' => __('homepage.sections.news.label'),    'desc' => __('homepage.sections.news.desc')],
+    'contact'  => ['icon' => 'ti-mail',           'label' => __('homepage.sections.contact.label'), 'desc' => __('homepage.sections.contact.desc')],
 ];
 ?>
 
@@ -20,13 +20,13 @@ $sectionMeta = [
   <div class="col-12">
     <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
       <div class="flex-grow-1">
-        <h4 class="fw-bolder text-dark mb-1" style="font-size: 1.4rem; letter-spacing: -0.5px;">إدارة محتوى الصفحة الرئيسية</h4>
-        <p class="text-secondary mb-0" style="font-size: 0.95rem;">تحكم في عرض وتعديل أقسام الصفحة الرئيسية العامة.</p>
+        <h4 class="fw-bolder text-dark mb-1" style="font-size: 1.4rem; letter-spacing: -0.5px;">{{ __('homepage.title') }}</h4>
+        <p class="text-secondary mb-0" style="font-size: 0.95rem;">{{ __('homepage.subtitle') }}</p>
       </div>
       <div class="d-flex align-items-center gap-2">
         <a href="{{ route('welcome') }}" target="_blank" class="btn px-4 py-2 d-flex align-items-center gap-2" style="background-color: #447ef2; color: #ffffff !important; border: none !important; border-radius: 6px; font-weight: 600; box-shadow: 0 4px 10px rgba(68, 126, 242, 0.25); letter-spacing: 0.3px;">
           <i class="ti ti-external-link fs-5"></i>
-          <span>معاينة الصفحة</span>
+          <span>{{ __('homepage.preview_page') }}</span>
         </a>
       </div>
     </div>
@@ -51,11 +51,12 @@ $sectionMeta = [
       z-index: 1;
   }
   
-  /* Status Accent Line */
   .luxury-corp-card::before {
       content: '';
       position: absolute;
-      top: 0; bottom: 0; right: 0; width: 4px;
+      top: 0; bottom: 0;
+      inset-inline-end: 0;
+      width: 4px;
       background: var(--card-accent, #e2e8f0);
       transition: width 0.3s ease, background-color 0.3s ease;
       z-index: 2;
@@ -79,7 +80,6 @@ $sectionMeta = [
       align-items: center;
       justify-content: center;
       background: var(--icon-bg, #f8fafc);
-      /* Premium inner border and shadow */
       border: 1px solid rgba(255, 255, 255, 0.9);
       box-shadow: inset 0 2px 10px rgba(255,255,255,0.6), 0 4px 12px rgba(0,0,0,0.03);
       transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -147,14 +147,13 @@ $sectionMeta = [
     <?php
       $meta        = $sectionMeta[$section->section_key] ?? ['icon' => 'ti-layout', 'label' => $section->section_key, 'desc' => ''];
       $visible     = $section->is_visible;
-      // Refined corporate colors
       $iconBg      = $visible ? '#ecfdf5' : '#f8fafc';
       $iconColor   = $visible ? '#059669' : '#64748b';
       $accentColor = $visible ? '#10b981' : '#cbd5e1';
       $badgeClass  = $visible ? 'text-success bg-success' : 'text-secondary bg-secondary';
-      $badgeText   = $visible ? 'مرئي' : 'مخفي';
+      $badgeText   = $visible ? __('homepage.visible') : __('homepage.hidden');
       $eyeIcon     = $visible ? 'ti-eye-off' : 'ti-eye';
-      $toggleTitle = $visible ? 'إخفاء القسم' : 'إظهار القسم';
+      $toggleTitle = $visible ? __('homepage.hide_section') : __('homepage.show_section');
 
       $c           = $section->content ?? [];
       $items       = $c['items'] ?? [];
@@ -201,14 +200,14 @@ $sectionMeta = [
                   <i class="ti ti-user fs-6"></i>
                 </div>
                 <div class="d-flex flex-column justify-content-center">
-                   <span class="text-dark fw-semibold" style="font-size: 0.75rem;">آخر تعديل: {{ $section->updatedBy->name }}</span>
+                   <span class="text-dark fw-semibold" style="font-size: 0.75rem;">{{ __('homepage.last_updated_by') }}: {{ $section->updatedBy->name }}</span>
                    <span class="text-muted" style="font-size: 0.7rem;">{{ $section->updated_at->diffForHumans() }}</span>
                 </div>
              @else
                 <div class="d-flex align-items-center justify-content-center rounded-circle bg-label-secondary text-secondary" style="width: 32px; height: 32px;">
                   <i class="ti ti-clock fs-6"></i>
                 </div>
-                <span class="text-muted fw-medium" style="font-size: 0.8rem;">لم يتم التعديل بعد</span>
+                <span class="text-muted fw-medium" style="font-size: 0.8rem;">{{ __('homepage.not_updated_yet') }}</span>
              @endif
            </div>
            
@@ -216,12 +215,12 @@ $sectionMeta = [
            @if(in_array($section->section_key, ['hero', 'stats', 'map']))
              <button type="button" class="btn luxury-btn-edit px-4 py-2 d-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#editSectionModal-{{ $section->section_key }}">
                 <i class="ti ti-edit fs-5"></i>
-                <span>تعديل</span>
+                <span>{{ __('common.edit') }}</span>
              </button>
            @else
              <a href="{{ route('homepage.edit', $section) }}" class="btn luxury-btn-edit px-4 py-2 d-flex align-items-center gap-2">
                 <i class="ti ti-edit fs-5"></i>
-                <span>تعديل</span>
+                <span>{{ __('common.edit') }}</span>
              </a>
            @endif
         </div>
@@ -236,8 +235,8 @@ $sectionMeta = [
         <div class="modal-content" style="border-radius: 6px !important; border: none !important; box-shadow: var(--ds-shadow-card, 0 14px 38px rgba(15,23,42,0.07)); overflow: hidden !important; background: var(--ds-surface, #ffffff);">
           <div class="modal-header p-4 d-flex align-items-start justify-content-between" style="border-bottom: 1px solid var(--ds-border, #e5eaf1) !important;">
             <div>
-              <h5 class="modal-title fw-bolder mb-1" style="font-family: 'Cairo', sans-serif; font-size: 1.15rem; color: var(--ds-text, #0f172a);">تعديل قسم: {{ $meta['label'] }}</h5>
-              <p class="mb-0 small" style="font-size: 0.85rem; line-height: 1.5; font-family: 'Cairo', sans-serif; color: var(--ds-text-muted, #64748b);">قم بتعديل محتوى هذا القسم باللغتين العربية والإنجليزية</p>
+              <h5 class="modal-title fw-bolder mb-1" style="font-size: 1.15rem; color: var(--ds-text, #0f172a);">{{ __('homepage.edit_section') }}: {{ $meta['label'] }}</h5>
+              <p class="mb-0 small" style="font-size: 0.85rem; line-height: 1.5; color: var(--ds-text-muted, #64748b);">{{ __('homepage.edit_section_desc') }}</p>
             </div>
             <button type="button" class="btn-close m-0" data-bs-dismiss="modal" aria-label="Close" style="position: static !important; transform: none !important; flex-shrink: 0; margin-top: 4px !important;"></button>
           </div>
@@ -248,50 +247,48 @@ $sectionMeta = [
               
               <!-- Visibility settings inside Modal -->
               <div class="d-flex align-items-center justify-content-between p-3 mb-4" style="background: var(--ds-surface-muted, #f3f6fa); border-radius: 12px; border: 1px solid var(--ds-border, #e5eaf1);">
-                <span class="fw-semibold" style="font-size: 0.9rem; color: var(--ds-text-soft, #334155); font-family: 'Cairo', sans-serif;">عرض القسم في الصفحة الرئيسية</span>
+                <span class="fw-semibold" style="font-size: 0.9rem; color: var(--ds-text-soft, #334155);">{{ __('homepage.show_in_homepage') }}</span>
                 <div class="form-check form-switch mb-0">
                   <input class="form-check-input" type="checkbox" role="switch" id="isVisible-{{ $section->section_key }}" name="is_visible" value="1" @checked($section->is_visible)>
-                  <label class="form-check-label fw-medium" for="isVisible-{{ $section->section_key }}" style="color: var(--ds-text-soft, #334155); font-family: 'Cairo', sans-serif;">تفعيل العرض</label>
+                  <label class="form-check-label fw-medium" for="isVisible-{{ $section->section_key }}" style="color: var(--ds-text-soft, #334155);">{{ __('homepage.enable_display') }}</label>
                 </div>
               </div>
 
               {{-- ==================== HERO ==================== --}}
               @if($section->section_key === 'hero')
-                <x-homepage-field-pair label="العنوان الرئيسي" key="title" :c="$c" />
-                <x-homepage-field-pair label="النص التوضيحي" key="subtitle" :c="$c" type="textarea" />
-                <x-homepage-field-pair label="نص زر الدعوة للعمل" key="cta_text" :c="$c" />
+                <x-homepage-field-pair :label="__('homepage.main_title')" key="title" :c="$c" />
+                <x-homepage-field-pair :label="__('homepage.subtitle_label')" key="subtitle" :c="$c" type="textarea" />
+                <x-homepage-field-pair :label="__('homepage.cta_button_text')" key="cta_text" :c="$c" />
 
               {{-- ==================== STATS ==================== --}}
               @elseif($section->section_key === 'stats')
-                <div class="alert d-flex gap-2 align-items-start mb-4" style="background: var(--ds-info-soft, #eef8ff); border: 1px solid rgba(2, 132, 199, 0.15); color: var(--ds-info, #0284c7); border-radius: 12px; font-family: 'Cairo', sans-serif; font-size: 0.85rem; line-height: 1.6;">
+                <div class="alert d-flex gap-2 align-items-start mb-4" style="background: var(--ds-info-soft, #eef8ff); border: 1px solid rgba(2, 132, 199, 0.15); color: var(--ds-info, #0284c7); border-radius: 12px; font-size: 0.85rem; line-height: 1.6;">
                   <i class="ti ti-info-circle mt-1 flex-shrink-0" style="font-size: 1.2rem;"></i>
                   <div>
-                    الأرقام الإحصائية (عدد الأسر، المشاريع، إلخ) تُستخرج تلقائياً من قاعدة البيانات ولا تحتاج إلى إدخال يدوي.
-                    يمكنك فقط تعديل عنوان هذا القسم.
+                    {{ __('homepage.stats_notice') }}
                   </div>
                 </div>
-                <x-homepage-field-pair label="عنوان القسم" key="title" :c="$c" />
+                <x-homepage-field-pair :label="__('homepage.section_title')" key="title" :c="$c" />
 
               {{-- ==================== MAP ==================== --}}
               @elseif($section->section_key === 'map')
-                <div class="alert d-flex gap-2 align-items-start mb-4" style="background: var(--ds-info-soft, #eef8ff); border: 1px solid rgba(2, 132, 199, 0.15); color: var(--ds-info, #0284c7); border-radius: 12px; font-family: 'Cairo', sans-serif; font-size: 0.85rem; line-height: 1.6;">
+                <div class="alert d-flex gap-2 align-items-start mb-4" style="background: var(--ds-info-soft, #eef8ff); border: 1px solid rgba(2, 132, 199, 0.15); color: var(--ds-info, #0284c7); border-radius: 12px; font-size: 0.85rem; line-height: 1.6;">
                   <i class="ti ti-info-circle mt-1 flex-shrink-0" style="font-size: 1.2rem;"></i>
                   <div>
-                    بيانات الخريطة (الحدود الجغرافية للمناطق) تُستخرج تلقائياً من جدول المناطق.
-                    يمكنك تعديل عنوان ونص هذا القسم فقط.
+                    {{ __('homepage.map_notice') }}
                   </div>
                 </div>
-                <x-homepage-field-pair label="عنوان القسم" key="title" :c="$c" />
-                <x-homepage-field-pair label="النص التوضيحي" key="subtitle" :c="$c" type="textarea" />
+                <x-homepage-field-pair :label="__('homepage.section_title')" key="title" :c="$c" />
+                <x-homepage-field-pair :label="__('homepage.subtitle_label')" key="subtitle" :c="$c" type="textarea" />
               @endif
 
             </div>
             <div class="modal-footer p-4 d-flex justify-content-between align-items-center gap-2" style="border-top: 1px solid var(--ds-border, #e5eaf1) !important;">
-              <button type="button" class="btn btn-label-secondary px-4 py-2 border-0" data-bs-dismiss="modal" style="border-radius: 10px; font-weight: 600; font-size: 0.9rem; min-width: 100px; font-family: 'Cairo', sans-serif;">
-                <i class="ti ti-x me-1"></i> إلغاء
+              <button type="button" class="btn btn-label-secondary px-4 py-2 border-0" data-bs-dismiss="modal" style="border-radius: 10px; font-weight: 600; font-size: 0.9rem; min-width: 100px;">
+                <i class="ti ti-x me-1"></i> {{ __('common.cancel') }}
               </button>
-              <button type="submit" class="btn px-4 py-2 border-0" style="border-radius: 10px; font-weight: 700; font-size: 0.9rem; min-width: 100px; transition: all 0.2s; font-family: 'Cairo', sans-serif; background: var(--ds-blue-600, #2563eb); color: #ffffff;">
-                <i class="ti ti-device-floppy me-1"></i> حفظ التغييرات
+              <button type="submit" class="btn px-4 py-2 border-0" style="border-radius: 10px; font-weight: 700; font-size: 0.9rem; min-width: 100px; transition: all 0.2s; background: var(--ds-blue-600, #2563eb); color: #ffffff;">
+                <i class="ti ti-device-floppy me-1"></i> {{ __('common.save_changes') }}
               </button>
             </div>
           </form>
@@ -303,4 +300,3 @@ $sectionMeta = [
 </div>
 
 @endsection
-

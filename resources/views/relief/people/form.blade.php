@@ -19,6 +19,8 @@
     'origin_reg_name' => $member->origin_reg_name,
     'is_sgaza_matched' => $member->is_sgaza_matched,
   ])->values()->all());
+
+  $pageTitle = $person->exists ? __('relief.edit_person') : __('relief.add_person');
 @endphp
 
 @section('content')
@@ -30,13 +32,15 @@
       {{-- ── Header ── --}}
       <div class="card-header p-4 d-flex justify-content-between align-items-center" style="border-bottom: 1px solid var(--ds-border, #e5eaf1) !important;">
         <div>
-          <h5 class="card-title fw-bolder mb-1" style="font-family: 'Cairo', sans-serif; font-size: 1.15rem; color: var(--ds-text, #0f172a);">
+          <h5 class="card-title fw-bolder mb-1" style="font-size: 1.15rem; color: var(--ds-text, #0f172a);">
             <i class="ti ti-user-plus text-primary me-2"></i>{{ $pageTitle }}
           </h5>
-          <p class="mb-0 small text-muted" style="font-size: 0.85rem; font-family: 'Cairo', sans-serif;">تسجيل وإدارة بيانات المستفيد الأساسية وأفراد عائلته وتفاصيل سكنه وحالته الصحية</p>
+          <p class="mb-0 small text-muted" style="font-size: 0.85rem;">
+            {{ $person->exists ? (app()->getLocale() === 'ar' ? 'تعديل بيانات المستفيد الأساسية وأفراد عائلته وتفاصيل سكنه وحالته الصحية' : 'Edit beneficiary profile, family dependents, housing and health status') : (app()->getLocale() === 'ar' ? 'تسجيل وإدارة بيانات المستفيد الأساسية وأفراد عائلته وتفاصيل سكنه وحالته الصحية' : 'Register and manage beneficiary details, family dependents, address and health records') }}
+          </p>
         </div>
-        <a href="{{ route('relief.people.index') }}" class="btn btn-sm btn-label-secondary" style="font-family: 'Cairo', sans-serif; font-weight: 600;">
-          <i class="ti ti-arrow-right me-1"></i>العودة للمستفيدين
+        <a href="{{ route('relief.people.index') }}" class="btn btn-sm btn-label-secondary" style="font-weight: 600;">
+          <i class="ti {{ app()->getLocale() === 'ar' ? 'ti-arrow-right' : 'ti-arrow-left' }} me-1"></i>{{ __('common.back') }}
         </a>
       </div>
 
@@ -54,36 +58,44 @@
                 <i class="ti ti-id-badge fs-5"></i>
               </span>
               <div>
-                <h6 class="fw-bold mb-0" style="font-family: 'Cairo', sans-serif; font-size: 0.95rem; color: var(--ds-text, #0f172a);">بيانات المستفيد الأساسية</h6>
-                <p class="mb-0 text-muted small" style="font-family: 'Cairo', sans-serif; font-size: 0.8rem;">أدخل رقم الهوية أولاً ليتم التحقق وجلب البيانات تلقائياً</p>
+                <h6 class="fw-bold mb-0" style="font-size: 0.95rem; color: var(--ds-text, #0f172a);">{{ __('relief.basic_info') }}</h6>
+                <p class="mb-0 text-muted small" style="font-size: 0.8rem;">
+                  {{ app()->getLocale() === 'ar' ? 'أدخل رقم الهوية أولاً ليتم التحقق وجلب البيانات تلقائياً' : 'Enter national ID number to automatically query and populate data' }}
+                </p>
               </div>
             </div>
           </div>
 
           {{-- رقم الهوية والبحث الفوري --}}
           <div class="col-md-4">
-            <label class="form-label fw-semibold" for="beneficiary-id-number" style="font-family: 'Cairo', sans-serif; color: var(--ds-text-soft, #334155); font-size: 0.9rem;">رقم الهوية <span class="text-danger">*</span></label>
+            <label class="form-label fw-semibold" for="beneficiary-id-number" style="color: var(--ds-text-soft, #334155); font-size: 0.9rem;">
+              {{ __('relief.id_number') }} <span class="text-danger">*</span>
+            </label>
             <input class="form-control" 
                    name="id_number" 
                    id="beneficiary-id-number" 
                    inputmode="numeric" 
                    maxlength="9" 
                    value="{{ old('id_number', $person->id_number) }}" 
-                   placeholder="مثال: 900000000"
+                   placeholder="e.g. 900000000"
                    required
                    style="font-family: monospace; font-size: 1rem; border-radius: 8px;">
-            <small class="text-muted mt-1 d-block" style="font-family: 'Cairo', sans-serif; font-size: 0.8rem;">يتم الاستعلام التلقائي عند كتابة 9 أرقام.</small>
+            <small class="text-muted mt-1 d-block" style="font-size: 0.8rem;">
+              {{ app()->getLocale() === 'ar' ? 'يتم الاستعلام التلقائي عند كتابة 9 أرقام.' : 'Auto query triggers once 9 digits are entered.' }}
+            </small>
             <div id="beneficiary-lookup-message" class="mt-2"></div>
           </div>
 
           {{-- الاسم الرباعي المجمع المعروض --}}
           <div class="col-md-8">
-            <label class="form-label fw-semibold" for="beneficiary-full-name" style="font-family: 'Cairo', sans-serif; color: var(--ds-text-soft, #334155); font-size: 0.9rem;">الاسم الرباعي الكامل</label>
+            <label class="form-label fw-semibold" for="beneficiary-full-name" style="color: var(--ds-text-soft, #334155); font-size: 0.9rem;">
+              {{ __('relief.full_name') }}
+            </label>
             <input class="form-control" 
                    id="beneficiary-full-name" 
                    value="{{ trim(implode(' ', array_filter([old('first_name', $person->first_name), old('second_name', $person->second_name), old('third_name', $person->third_name), old('last_name', $person->last_name)]))) }}" 
                    readonly
-                   style="font-family: 'Cairo', sans-serif; font-weight: 700; border-radius: 8px; background-color: var(--ds-surface-muted, #f8fafc); color: var(--ds-text, #0f172a);">
+                   style="font-weight: 700; border-radius: 8px; background-color: var(--ds-surface-muted, #f8fafc); color: var(--ds-text, #0f172a);">
           </div>
 
           {{-- حقول مخفية للحفظ والربط --}}
@@ -93,34 +105,34 @@
 
           {{-- الاسم مقسماً لأربعة أجزاء --}}
           <div class="col-md-3">
-            <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; color: var(--ds-text-soft, #334155); font-size: 0.9rem;">الاسم الأول <span class="text-danger">*</span></label>
-            <input class="form-control beneficiary-name" name="first_name" id="beneficiary-first-name" value="{{ old('first_name', $person->first_name) }}" required style="font-family: 'Cairo', sans-serif; border-radius: 8px;">
+            <label class="form-label fw-semibold" style="color: var(--ds-text-soft, #334155); font-size: 0.9rem;">{{ __('relief.first_name') }} <span class="text-danger">*</span></label>
+            <input class="form-control beneficiary-name" name="first_name" id="beneficiary-first-name" value="{{ old('first_name', $person->first_name) }}" required style="border-radius: 8px;">
           </div>
           <div class="col-md-3">
-            <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; color: var(--ds-text-soft, #334155); font-size: 0.9rem;">اسم الأب</label>
-            <input class="form-control beneficiary-name" name="second_name" id="beneficiary-second-name" value="{{ old('second_name', $person->second_name) }}" style="font-family: 'Cairo', sans-serif; border-radius: 8px;">
+            <label class="form-label fw-semibold" style="color: var(--ds-text-soft, #334155); font-size: 0.9rem;">{{ __('relief.second_name') }}</label>
+            <input class="form-control beneficiary-name" name="second_name" id="beneficiary-second-name" value="{{ old('second_name', $person->second_name) }}" style="border-radius: 8px;">
           </div>
           <div class="col-md-3">
-            <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; color: var(--ds-text-soft, #334155); font-size: 0.9rem;">اسم الجد</label>
-            <input class="form-control beneficiary-name" name="third_name" id="beneficiary-third-name" value="{{ old('third_name', $person->third_name) }}" style="font-family: 'Cairo', sans-serif; border-radius: 8px;">
+            <label class="form-label fw-semibold" style="color: var(--ds-text-soft, #334155); font-size: 0.9rem;">{{ __('relief.third_name') }}</label>
+            <input class="form-control beneficiary-name" name="third_name" id="beneficiary-third-name" value="{{ old('third_name', $person->third_name) }}" style="border-radius: 8px;">
           </div>
           <div class="col-md-3">
-            <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; color: var(--ds-text-soft, #334155); font-size: 0.9rem;">اسم العائلة <span class="text-danger">*</span></label>
-            <input class="form-control beneficiary-name" name="last_name" id="beneficiary-last-name" value="{{ old('last_name', $person->last_name) }}" required style="font-family: 'Cairo', sans-serif; border-radius: 8px;">
+            <label class="form-label fw-semibold" style="color: var(--ds-text-soft, #334155); font-size: 0.9rem;">{{ __('relief.last_name') }} <span class="text-danger">*</span></label>
+            <input class="form-control beneficiary-name" name="last_name" id="beneficiary-last-name" value="{{ old('last_name', $person->last_name) }}" required style="border-radius: 8px;">
           </div>
 
           {{-- تفاصيل البطاقة الأساسية --}}
           <div class="col-md-4">
-            <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; color: var(--ds-text-soft, #334155); font-size: 0.9rem;">اسم الأم</label>
-            <input class="form-control" name="mother_name" id="beneficiary-mother-name" value="{{ old('mother_name', $person->mother_name) }}" style="font-family: 'Cairo', sans-serif; border-radius: 8px;">
+            <label class="form-label fw-semibold" style="color: var(--ds-text-soft, #334155); font-size: 0.9rem;">{{ app()->getLocale() === 'ar' ? 'اسم الأم' : 'Mother Name' }}</label>
+            <input class="form-control" name="mother_name" id="beneficiary-mother-name" value="{{ old('mother_name', $person->mother_name) }}" style="border-radius: 8px;">
           </div>
           <div class="col-md-4">
-            <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; color: var(--ds-text-soft, #334155); font-size: 0.9rem;">رقم الهاتف للتواصل</label>
-            <input class="form-control" name="phone" inputmode="tel" value="{{ old('phone', $person->phone) }}" placeholder="مثال: 0590000000" style="font-family: monospace; border-radius: 8px;">
+            <label class="form-label fw-semibold" style="color: var(--ds-text-soft, #334155); font-size: 0.9rem;">{{ __('relief.phone') }}</label>
+            <input class="form-control" name="phone" inputmode="tel" value="{{ old('phone', $person->phone) }}" placeholder="e.g. 0590000000" style="font-family: monospace; border-radius: 8px;">
           </div>
           <div class="col-md-4">
-            <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; color: var(--ds-text-soft, #334155); font-size: 0.9rem;">الجنس</label>
-            <input class="form-control" name="gender" id="beneficiary-gender" value="{{ old('gender', $person->gender) }}" readonly style="font-family: 'Cairo', sans-serif; border-radius: 8px; background-color: var(--ds-surface-muted, #f8fafc);">
+            <label class="form-label fw-semibold" style="color: var(--ds-text-soft, #334155); font-size: 0.9rem;">{{ __('relief.gender') }}</label>
+            <input class="form-control" name="gender" id="beneficiary-gender" value="{{ old('gender', $person->gender) }}" readonly style="border-radius: 8px; background-color: var(--ds-surface-muted, #f8fafc);">
           </div>
 
           {{-- ── القسم 2: السكن والعنوان الحالي ── --}}
@@ -130,44 +142,50 @@
                 <i class="ti ti-map-pin fs-5"></i>
               </span>
               <div>
-                <h6 class="fw-bold mb-0" style="font-family: 'Cairo', sans-serif; font-size: 0.95rem; color: var(--ds-text, #0f172a);">العنوان الحالي ومكان النزوح</h6>
-                <p class="mb-0 text-muted small" style="font-family: 'Cairo', sans-serif; font-size: 0.8rem;">حدد المنطقة والحي وتفاصيل عنوان السكن ومكان النزوح الحالي</p>
+                <h6 class="fw-bold mb-0" style="font-size: 0.95rem; color: var(--ds-text, #0f172a);">
+                  {{ app()->getLocale() === 'ar' ? 'العنوان الحالي ومكان النزوح' : 'Current Location & Address' }}
+                </h6>
+                <p class="mb-0 text-muted small" style="font-size: 0.8rem;">
+                  {{ app()->getLocale() === 'ar' ? 'حدد المنطقة والحي وتفاصيل عنوان السكن ومكان النزوح الحالي' : 'Select area, zone and specify displacement location' }}
+                </p>
               </div>
             </div>
           </div>
 
           <div class="col-md-4">
-            <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; color: var(--ds-text-soft, #334155); font-size: 0.9rem;">المنطقة الحالية <span class="text-danger">*</span></label>
-            <select class="form-select" name="area_id" required style="font-family: 'Cairo', sans-serif; border-radius: 8px;">
+            <label class="form-label fw-semibold" style="color: var(--ds-text-soft, #334155); font-size: 0.9rem;">{{ __('relief.areas') }} <span class="text-danger">*</span></label>
+            <select class="form-select" name="area_id" required style="border-radius: 8px;">
               @foreach ($areas as $area)
                 <option value="{{ $area->id }}" @selected(old('area_id', $person->area_id) == $area->id)>{{ $area->name }}</option>
               @endforeach
             </select>
           </div>
           <div class="col-md-4">
-            <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; color: var(--ds-text-soft, #334155); font-size: 0.9rem;">الحي الحالي <span class="text-danger">*</span></label>
-            <select class="form-select" name="zone_id" required style="font-family: 'Cairo', sans-serif; border-radius: 8px;">
+            <label class="form-label fw-semibold" style="color: var(--ds-text-soft, #334155); font-size: 0.9rem;">{{ __('relief.zones') }} <span class="text-danger">*</span></label>
+            <select class="form-select" name="zone_id" required style="border-radius: 8px;">
               @foreach ($zones as $zone)
                 <option value="{{ $zone->id }}" @selected(old('zone_id', $person->zone_id) == $zone->id)>{{ $zone->name }}</option>
               @endforeach
             </select>
           </div>
           <div class="col-md-4">
-            <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; color: var(--ds-text-soft, #334155); font-size: 0.9rem;">حالة الاعتماد في الإغاثة</label>
-            <select class="form-select" name="status" style="font-family: 'Cairo', sans-serif; border-radius: 8px;">
+            <label class="form-label fw-semibold" style="color: var(--ds-text-soft, #334155); font-size: 0.9rem;">{{ __('common.status') }}</label>
+            <select class="form-select" name="status" style="border-radius: 8px;">
               @foreach ($personStatusLabels as $status => $label)
-                <option value="{{ $status }}" @selected(old('status', $person->status?->value ?? $person->status ?? 'not-approved') === $status)>{{ $label }}</option>
+                <option value="{{ $status }}" @selected(old('status', $person->status?->value ?? $person->status ?? 'not-approved') === $status)>
+                  {{ __('relief.statuses.' . $status, [], null) !== 'relief.statuses.' . $status ? __('relief.statuses.' . $status) : $label }}
+                </option>
               @endforeach
             </select>
           </div>
 
           <div class="col-md-8">
-            <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; color: var(--ds-text-soft, #334155); font-size: 0.9rem;">عنوان السكن الأصلي</label>
-            <input class="form-control" name="housing_address" id="beneficiary-housing-address" value="{{ old('housing_address', $person->housing_address) }}" readonly style="font-family: 'Cairo', sans-serif; border-radius: 8px; background-color: var(--ds-surface-muted, #f8fafc);">
+            <label class="form-label fw-semibold" style="color: var(--ds-text-soft, #334155); font-size: 0.9rem;">{{ __('relief.housing_address') }}</label>
+            <input class="form-control" name="housing_address" id="beneficiary-housing-address" value="{{ old('housing_address', $person->housing_address) }}" readonly style="border-radius: 8px; background-color: var(--ds-surface-muted, #f8fafc);">
           </div>
           <div class="col-md-4">
-            <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; color: var(--ds-text-soft, #334155); font-size: 0.9rem;">مكان النزوح الحالي</label>
-            <input class="form-control" name="displacement_place" value="{{ old('displacement_place', $person->displacement_place) }}" placeholder="مثال: مخيم رقم 5" style="font-family: 'Cairo', sans-serif; border-radius: 8px;">
+            <label class="form-label fw-semibold" style="color: var(--ds-text-soft, #334155); font-size: 0.9rem;">{{ app()->getLocale() === 'ar' ? 'مكان النزوح الحالي' : 'Displacement Place' }}</label>
+            <input class="form-control" name="displacement_place" value="{{ old('displacement_place', $person->displacement_place) }}" placeholder="{{ app()->getLocale() === 'ar' ? 'مثال: مخيم رقم 5' : 'e.g. Camp 5' }}" style="border-radius: 8px;">
           </div>
 
           {{-- ── القسم 3: الحالة الصحية والاجتماعية ── --}}
@@ -177,40 +195,48 @@
                 <i class="ti ti-activity fs-5"></i>
               </span>
               <div>
-                <h6 class="fw-bold mb-0" style="font-family: 'Cairo', sans-serif; font-size: 0.95rem; color: var(--ds-text, #0f172a);">الوضع الاجتماعي والصحي</h6>
-                <p class="mb-0 text-muted small" style="font-family: 'Cairo', sans-serif; font-size: 0.8rem;">سجل الحالة الاجتماعية، وتاريخ الميلاد، والوضع الصحي وأضرار الحرب</p>
+                <h6 class="fw-bold mb-0" style="font-size: 0.95rem; color: var(--ds-text, #0f172a);">{{ __('relief.health_info') }}</h6>
+                <p class="mb-0 text-muted small" style="font-size: 0.8rem;">
+                  {{ app()->getLocale() === 'ar' ? 'سجل الحالة الاجتماعية، وتاريخ الميلاد، والوضع الصحي وأضرار الحرب' : 'Record marital status, date of birth, health condition, and housing damage' }}
+                </p>
               </div>
             </div>
           </div>
 
           <div class="col-md-3">
-            <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; color: var(--ds-text-soft, #334155); font-size: 0.9rem;">الحالة الاجتماعية</label>
-            <select class="form-select" name="marital_status" style="font-family: 'Cairo', sans-serif; border-radius: 8px;">
-              <option value="">اختر الحالة الاجتماعية</option>
+            <label class="form-label fw-semibold" style="color: var(--ds-text-soft, #334155); font-size: 0.9rem;">{{ __('relief.marital_status') }}</label>
+            <select class="form-select" name="marital_status" style="border-radius: 8px;">
+              <option value="">{{ app()->getLocale() === 'ar' ? 'اختر الحالة الاجتماعية' : 'Select Marital Status' }}</option>
               @foreach ($maritalStatuses as $status)
-                <option value="{{ $status }}" @selected(old('marital_status', $person->marital_status) === $status)>{{ $maritalStatusLabels[$status] ?? $status }}</option>
+                <option value="{{ $status }}" @selected(old('marital_status', $person->marital_status) === $status)>
+                  {{ __('relief.marital_statuses.' . $status, [], null) !== 'relief.marital_statuses.' . $status ? __('relief.marital_statuses.' . $status) : ($maritalStatusLabels[$status] ?? $status) }}
+                </option>
               @endforeach
             </select>
           </div>
           <div class="col-md-3">
-            <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; color: var(--ds-text-soft, #334155); font-size: 0.9rem;">تاريخ الميلاد</label>
+            <label class="form-label fw-semibold" style="color: var(--ds-text-soft, #334155); font-size: 0.9rem;">{{ __('relief.dob') }}</label>
             <input class="form-control" type="date" name="date_of_birth" id="beneficiary-date-of-birth" value="{{ old('date_of_birth', optional($person->date_of_birth)->format('Y-m-d')) }}" style="font-family: monospace; border-radius: 8px;">
           </div>
           <div class="col-md-3">
-            <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; color: var(--ds-text-soft, #334155); font-size: 0.9rem;">الوضع الصحي</label>
-            <select class="form-select" name="health_status" style="font-family: 'Cairo', sans-serif; border-radius: 8px;">
-              <option value="">اختر الوضع الصحي</option>
+            <label class="form-label fw-semibold" style="color: var(--ds-text-soft, #334155); font-size: 0.9rem;">{{ __('relief.health_status') }}</label>
+            <select class="form-select" name="health_status" style="border-radius: 8px;">
+              <option value="">{{ app()->getLocale() === 'ar' ? 'اختر الوضع الصحي' : 'Select Health Condition' }}</option>
               @foreach ($healthStatuses as $status)
-                <option value="{{ $status }}" @selected(old('health_status', $person->health?->health_status) === $status)>{{ $healthStatusLabels[$status] ?? $status }}</option>
+                <option value="{{ $status }}" @selected(old('health_status', $person->health?->health_status) === $status)>
+                  {{ __('relief.health_statuses.' . $status, [], null) !== 'relief.health_statuses.' . $status ? __('relief.health_statuses.' . $status) : ($healthStatusLabels[$status] ?? $status) }}
+                </option>
               @endforeach
             </select>
           </div>
           <div class="col-md-3">
-            <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; color: var(--ds-text-soft, #334155); font-size: 0.9rem;">نوع الضرر (جراء الحرب)</label>
-            <select class="form-select" name="damage_type" style="font-family: 'Cairo', sans-serif; border-radius: 8px;">
-              <option value="">اختر نوع الضرر</option>
+            <label class="form-label fw-semibold" style="color: var(--ds-text-soft, #334155); font-size: 0.9rem;">{{ __('relief.damage_type') }}</label>
+            <select class="form-select" name="damage_type" style="border-radius: 8px;">
+              <option value="">{{ app()->getLocale() === 'ar' ? 'اختر نوع الضرر' : 'Select Damage Type' }}</option>
               @foreach ($damageTypes as $type)
-                <option value="{{ $type }}" @selected(old('damage_type', $person->health?->damage_type) === $type)>{{ $damageTypeLabels[$type] ?? $type }}</option>
+                <option value="{{ $type }}" @selected(old('damage_type', $person->health?->damage_type) === $type)>
+                  {{ __('relief.damage_types.' . $type, [], null) !== 'relief.damage_types.' . $type ? __('relief.damage_types.' . $type) : ($damageTypeLabels[$type] ?? $type) }}
+                </option>
               @endforeach
             </select>
           </div>
@@ -223,12 +249,14 @@
                   <i class="ti ti-users-group fs-5"></i>
                 </span>
                 <div>
-                  <h6 class="fw-bold mb-0" style="font-family: 'Cairo', sans-serif; font-size: 0.95rem; color: var(--ds-text, #0f172a);">أفراد العائلة والتابعين</h6>
-                  <p class="mb-0 text-muted small" style="font-family: 'Cairo', sans-serif; font-size: 0.8rem;">يمكنك تسجيل الزوجات والأبناء التابعين للمستفيد وسحب بياناتهم تلقائياً</p>
+                  <h6 class="fw-bold mb-0" style="font-size: 0.95rem; color: var(--ds-text, #0f172a);">{{ __('relief.family_members') }}</h6>
+                  <p class="mb-0 text-muted small" style="font-size: 0.8rem;">
+                    {{ app()->getLocale() === 'ar' ? 'يمكنك تسجيل الزوجات والأبناء التابعين للمستفيد وسحب بياناتهم تلقائياً' : 'Register family dependents and query their data automatically' }}
+                  </p>
                 </div>
               </div>
-              <button class="btn btn-sm btn-outline-primary d-flex align-items-center gap-1 px-3 py-1.5" type="button" id="add-family-member-btn" style="border-radius: 8px; font-family: 'Cairo', sans-serif; font-weight: 600;">
-                <i class="ti ti-plus fs-6"></i> إضافة فرد عائلة جديد
+              <button class="btn btn-sm btn-outline-primary d-flex align-items-center gap-1 px-3 py-1.5" type="button" id="add-family-member-btn" style="border-radius: 8px; font-weight: 600;">
+                <i class="ti ti-plus fs-6"></i> {{ __('relief.add_member') }}
               </button>
             </div>
           </div>
@@ -237,11 +265,11 @@
 
           {{-- أزرار حفظ وإلغاء الفورم --}}
           <div class="col-12 d-flex justify-content-between align-items-center mt-5 pt-3" style="border-top: 1px solid var(--ds-border, #e5eaf1) !important;">
-            <a href="{{ route('relief.people.index') }}" class="btn btn-label-secondary px-4 py-2 border-0" style="border-radius: 10px; font-weight: 600; font-size: 0.9rem; min-width: 100px; font-family: 'Cairo', sans-serif;">
-              <i class="ti ti-x me-1"></i>إلغاء العملية
+            <a href="{{ route('relief.people.index') }}" class="btn btn-label-secondary px-4 py-2 border-0" style="border-radius: 10px; font-weight: 600; font-size: 0.9rem; min-width: 100px;">
+              <i class="ti ti-x me-1"></i>{{ __('common.cancel') }}
             </a>
-            <button class="btn px-4 py-2 border-0" type="submit" style="border-radius: 10px; font-weight: 700; font-size: 0.9rem; min-width: 120px; transition: all 0.2s; font-family: 'Cairo', sans-serif; background: var(--ds-blue-600, #2563eb); color: #ffffff; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);">
-              <i class="ti ti-device-floppy me-1"></i>حفظ المستفيد والتابعيت
+            <button class="btn px-4 py-2 border-0" type="submit" style="border-radius: 10px; font-weight: 700; font-size: 0.9rem; min-width: 120px; transition: all 0.2s; background: var(--ds-blue-600, #2563eb); color: #ffffff; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);">
+              <i class="ti ti-device-floppy me-1"></i>{{ __('common.save_changes') }}
             </button>
           </div>
         </form>
@@ -259,12 +287,12 @@
       
       {{-- ترويسة بطاقة الفرد --}}
       <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom" style="border-color: #e5eaf1;">
-        <h6 class="mb-0 fw-bold d-flex align-items-center gap-2" style="font-family: 'Cairo', sans-serif; color: var(--ds-text, #0f172a); font-size: 0.9rem;">
-          <span class="badge bg-primary rounded-pill px-2.5 py-1">تابع جديد</span>
-          أدخل رقم هوية الفرد المكون من 9 أرقام لجلب بياناته تلقائياً
+        <h6 class="mb-0 fw-bold d-flex align-items-center gap-2" style="color: var(--ds-text, #0f172a); font-size: 0.9rem;">
+          <span class="badge bg-primary rounded-pill px-2.5 py-1">{{ app()->getLocale() === 'ar' ? 'تابع جديد' : 'New Dependent' }}</span>
+          {{ app()->getLocale() === 'ar' ? 'أدخل رقم هوية الفرد المكون من 9 أرقام لجلب بياناته تلقائياً' : 'Enter 9-digit national ID to query dependent info' }}
         </h6>
-        <button type="button" class="btn btn-sm btn-outline-danger d-flex align-items-center gap-1 remove-member-btn" style="font-family: 'Cairo', sans-serif; border-radius: 6px;">
-          <i class="ti ti-trash fs-6"></i>حذف هذا الفرد
+        <button type="button" class="btn btn-sm btn-outline-danger d-flex align-items-center gap-1 remove-member-btn" style="border-radius: 6px;">
+          <i class="ti ti-trash fs-6"></i>{{ __('relief.remove_member') }}
         </button>
       </div>
 
@@ -272,93 +300,101 @@
         
         {{-- رقم الهوية والاستعلام التلقائي --}}
         <div class="col-md-4">
-          <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; font-size: 0.85rem; color: var(--ds-text-soft, #334155);">رقم هوية التابع <span class="text-danger">*</span></label>
-          <input class="form-control member-id-number" data-field="id_number" inputmode="numeric" maxlength="9" placeholder="9 أرقام" style="font-family: monospace; border-radius: 8px;">
-          <small class="text-muted mt-1 d-block" style="font-family: 'Cairo', sans-serif; font-size: 0.75rem;">يتم الاستعلام التلقائي عند اكتمال 9 أرقام.</small>
+          <label class="form-label fw-semibold" style="font-size: 0.85rem; color: var(--ds-text-soft, #334155);">{{ __('relief.id_number') }} <span class="text-danger">*</span></label>
+          <input class="form-control member-id-number" data-field="id_number" inputmode="numeric" maxlength="9" placeholder="9 digits" style="font-family: monospace; border-radius: 8px;">
+          <small class="text-muted mt-1 d-block" style="font-size: 0.75rem;">{{ app()->getLocale() === 'ar' ? 'يتم الاستعلام التلقائي عند اكتمال 9 أرقام.' : 'Auto queries upon 9 digits.' }}</small>
           <div class="lookup-message mt-2"></div>
         </div>
         
         {{-- الاسم الكامل للتابع --}}
         <div class="col-md-8">
-          <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; font-size: 0.85rem; color: var(--ds-text-soft, #334155);">الاسم الرباعي الكامل</label>
-          <input class="form-control member-full-name" readonly style="font-family: 'Cairo', sans-serif; font-weight: 700; border-radius: 8px; background-color: #f1f5f9;">
+          <label class="form-label fw-semibold" style="font-size: 0.85rem; color: var(--ds-text-soft, #334155);">{{ __('relief.full_name') }}</label>
+          <input class="form-control member-full-name" readonly style="font-weight: 700; border-radius: 8px; background-color: #f1f5f9;">
         </div>
 
         <input type="hidden" class="member-sgaza-matched" data-field="is_sgaza_matched" value="0">
 
         {{-- الاسم المفصل للتابع --}}
         <div class="col-md-3">
-          <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; font-size: 0.85rem; color: var(--ds-text-soft, #334155);">الاسم الأول</label>
-          <input class="form-control member-name" data-field="first_name" style="font-family: 'Cairo', sans-serif; border-radius: 8px;">
+          <label class="form-label fw-semibold" style="font-size: 0.85rem; color: var(--ds-text-soft, #334155);">{{ __('relief.first_name') }}</label>
+          <input class="form-control member-name" data-field="first_name" style="border-radius: 8px;">
         </div>
         <div class="col-md-3">
-          <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; font-size: 0.85rem; color: var(--ds-text-soft, #334155);">اسم الأب</label>
-          <input class="form-control member-name" data-field="second_name" style="font-family: 'Cairo', sans-serif; border-radius: 8px;">
+          <label class="form-label fw-semibold" style="font-size: 0.85rem; color: var(--ds-text-soft, #334155);">{{ __('relief.second_name') }}</label>
+          <input class="form-control member-name" data-field="second_name" style="border-radius: 8px;">
         </div>
         <div class="col-md-3">
-          <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; font-size: 0.85rem; color: var(--ds-text-soft, #334155);">اسم الجد</label>
-          <input class="form-control member-name" data-field="third_name" style="font-family: 'Cairo', sans-serif; border-radius: 8px;">
+          <label class="form-label fw-semibold" style="font-size: 0.85rem; color: var(--ds-text-soft, #334155);">{{ __('relief.third_name') }}</label>
+          <input class="form-control member-name" data-field="third_name" style="border-radius: 8px;">
         </div>
         <div class="col-md-3">
-          <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; font-size: 0.85rem; color: var(--ds-text-soft, #334155);">اسم العائلة</label>
-          <input class="form-control member-name" data-field="last_name" style="font-family: 'Cairo', sans-serif; border-radius: 8px;">
+          <label class="form-label fw-semibold" style="font-size: 0.85rem; color: var(--ds-text-soft, #334155);">{{ __('relief.last_name') }}</label>
+          <input class="form-control member-name" data-field="last_name" style="border-radius: 8px;">
         </div>
 
         {{-- تفاصيل إضافية للتابع --}}
         <div class="col-md-4">
-          <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; font-size: 0.85rem; color: var(--ds-text-soft, #334155);">اسم الأم</label>
-          <input class="form-control" data-field="mother_name" style="font-family: 'Cairo', sans-serif; border-radius: 8px;">
+          <label class="form-label fw-semibold" style="font-size: 0.85rem; color: var(--ds-text-soft, #334155);">{{ app()->getLocale() === 'ar' ? 'اسم الأم' : 'Mother Name' }}</label>
+          <input class="form-control" data-field="mother_name" style="border-radius: 8px;">
         </div>
         <div class="col-md-4">
-          <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; font-size: 0.85rem; color: var(--ds-text-soft, #334155);">صلة القرابة <span class="text-danger">*</span></label>
-          <select class="form-select" data-field="relationship" style="font-family: 'Cairo', sans-serif; border-radius: 8px;">
-            <option value="">اختر صلة القرابة</option>
+          <label class="form-label fw-semibold" style="font-size: 0.85rem; color: var(--ds-text-soft, #334155);">{{ __('relief.relationship') }} <span class="text-danger">*</span></label>
+          <select class="form-select" data-field="relationship" style="border-radius: 8px;">
+            <option value="">{{ app()->getLocale() === 'ar' ? 'اختر صلة القرابة' : 'Select Relationship' }}</option>
             @foreach ($familyRelationships as $relationship)
-              <option value="{{ $relationship }}">{{ $familyRelationshipLabels[$relationship] ?? $relationship }}</option>
+              <option value="{{ $relationship }}">
+                {{ __('relief.relationships.' . $relationship, [], null) !== 'relief.relationships.' . $relationship ? __('relief.relationships.' . $relationship) : ($familyRelationshipLabels[$relationship] ?? $relationship) }}
+              </option>
             @endforeach
           </select>
         </div>
         <div class="col-md-4">
-          <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; font-size: 0.85rem; color: var(--ds-text-soft, #334155);">الجنس</label>
-          <input class="form-control" data-field="gender" readonly style="font-family: 'Cairo', sans-serif; border-radius: 8px; background-color: #f1f5f9;">
+          <label class="form-label fw-semibold" style="font-size: 0.85rem; color: var(--ds-text-soft, #334155);">{{ __('relief.gender') }}</label>
+          <input class="form-control" data-field="gender" readonly style="border-radius: 8px; background-color: #f1f5f9;">
         </div>
 
         {{-- تفاصيل ديموغرافية للتابع --}}
         <div class="col-md-3">
-          <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; font-size: 0.85rem; color: var(--ds-text-soft, #334155);">تاريخ الميلاد</label>
+          <label class="form-label fw-semibold" style="font-size: 0.85rem; color: var(--ds-text-soft, #334155);">{{ __('relief.dob') }}</label>
           <input class="form-control" type="date" data-field="date_of_birth" style="font-family: monospace; border-radius: 8px;">
         </div>
         <div class="col-md-3">
-          <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; font-size: 0.85rem; color: var(--ds-text-soft, #334155);">الحالة الاجتماعية</label>
-          <select class="form-select" data-field="marital_status" style="font-family: 'Cairo', sans-serif; border-radius: 8px;">
-            <option value="">اختر الحالة الاجتماعية</option>
+          <label class="form-label fw-semibold" style="font-size: 0.85rem; color: var(--ds-text-soft, #334155);">{{ __('relief.marital_status') }}</label>
+          <select class="form-select" data-field="marital_status" style="border-radius: 8px;">
+            <option value="">{{ app()->getLocale() === 'ar' ? 'اختر الحالة الاجتماعية' : 'Select Marital Status' }}</option>
             @foreach ($maritalStatuses as $status)
-              <option value="{{ $status }}">{{ $maritalStatusLabels[$status] ?? $status }}</option>
+              <option value="{{ $status }}">
+                {{ __('relief.marital_statuses.' . $status, [], null) !== 'relief.marital_statuses.' . $status ? __('relief.marital_statuses.' . $status) : ($maritalStatusLabels[$status] ?? $status) }}
+              </option>
             @endforeach
           </select>
         </div>
         <div class="col-md-3">
-          <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; font-size: 0.85rem; color: var(--ds-text-soft, #334155);">الوضع الصحي</label>
-          <select class="form-select" data-field="health_status" style="font-family: 'Cairo', sans-serif; border-radius: 8px;">
-            <option value="">اختر الوضع الصحي</option>
+          <label class="form-label fw-semibold" style="font-size: 0.85rem; color: var(--ds-text-soft, #334155);">{{ __('relief.health_status') }}</label>
+          <select class="form-select" data-field="health_status" style="border-radius: 8px;">
+            <option value="">{{ app()->getLocale() === 'ar' ? 'اختر الوضع الصحي' : 'Select Health Condition' }}</option>
             @foreach ($healthStatuses as $status)
-              <option value="{{ $status }}">{{ $healthStatusLabels[$status] ?? $status }}</option>
+              <option value="{{ $status }}">
+                {{ __('relief.health_statuses.' . $status, [], null) !== 'relief.health_statuses.' . $status ? __('relief.health_statuses.' . $status) : ($healthStatusLabels[$status] ?? $status) }}
+              </option>
             @endforeach
           </select>
         </div>
         <div class="col-md-3">
-          <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; font-size: 0.85rem; color: var(--ds-text-soft, #334155);">نوع الضرر (جراء الحرب)</label>
-          <select class="form-select" data-field="damage_type" style="font-family: 'Cairo', sans-serif; border-radius: 8px;">
-            <option value="">اختر نوع الضرر</option>
+          <label class="form-label fw-semibold" style="font-size: 0.85rem; color: var(--ds-text-soft, #334155);">{{ __('relief.damage_type') }}</label>
+          <select class="form-select" data-field="damage_type" style="border-radius: 8px;">
+            <option value="">{{ app()->getLocale() === 'ar' ? 'اختر نوع الضرر' : 'Select Damage Type' }}</option>
             @foreach ($damageTypes as $type)
-              <option value="{{ $type }}">{{ $damageTypeLabels[$type] ?? $type }}</option>
+              <option value="{{ $type }}">
+                {{ __('relief.damage_types.' . $type, [], null) !== 'relief.damage_types.' . $type ? __('relief.damage_types.' . $type) : ($damageTypeLabels[$type] ?? $type) }}
+              </option>
             @endforeach
           </select>
         </div>
 
         <div class="col-md-12">
-          <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; font-size: 0.85rem; color: var(--ds-text-soft, #334155);">عنوان السكن الأصلي للتابع</label>
-          <input class="form-control" data-field="housing_address" readonly style="font-family: 'Cairo', sans-serif; border-radius: 8px; background-color: #f1f5f9;">
+          <label class="form-label fw-semibold" style="font-size: 0.85rem; color: var(--ds-text-soft, #334155);">{{ __('relief.housing_address') }}</label>
+          <input class="form-control" data-field="housing_address" readonly style="border-radius: 8px; background-color: #f1f5f9;">
         </div>
       </div>
 
@@ -369,6 +405,7 @@
 <script>
 const sgazaLookupUrl = @json(route('relief.sgaza.lookup'));
 const initialFamilyMembers = @json($familyMembers);
+const isArLocale = @json(app()->getLocale() === 'ar');
 let familyMemberIndex = 0;
 
 function digitsOnly(value) {
@@ -380,7 +417,7 @@ function updateFullName(parts, target) {
 }
 
 function renderLookupMessage(container, type, text) {
-  container.innerHTML = text ? `<div class="alert alert-${type} d-flex align-items-center gap-2 py-2 px-3 mb-0" style="border-radius: 8px; font-family: 'Cairo', sans-serif; font-size: 0.85rem;"><i class="ti ti-${type === 'success' ? 'circle-check' : 'alert-circle'} fs-5"></i><span>${text}</span></div>` : '';
+  container.innerHTML = text ? `<div class="alert alert-${type} d-flex align-items-center gap-2 py-2 px-3 mb-0" style="border-radius: 8px; font-size: 0.85rem;"><i class="ti ti-${type === 'success' ? 'circle-check' : 'alert-circle'} fs-5"></i><span>${text}</span></div>` : '';
 }
 
 function setNameLockState(container, selector, matched) {
@@ -397,7 +434,7 @@ async function lookupSgaza(idNumber) {
   const data = await response.json().catch(() => ({}));
 
   if (!response.ok) {
-    throw new Error(data.message || 'لم يتم العثور على بيانات في سجل sgaza.');
+    throw new Error(data.message || (isArLocale ? 'لم يتم العثور على بيانات في سجل sgaza.' : 'No record found in lookup registry.'));
   }
 
   return data.data;
@@ -448,125 +485,164 @@ function setBeneficiaryLockState(matched) {
 
 function resetBeneficiaryLookupState() {
   document.getElementById('beneficiary-is-sgaza-matched').value = '0';
-  setBeneficiaryLockState(false);
+  document.getElementById('beneficiary-origin-gov-id').value = '';
+  document.getElementById('beneficiary-origin-reg-id').value = '';
   clearBeneficiaryLookupMessage();
+  setBeneficiaryLockState(false);
 }
 
-async function lookupBeneficiary(idNumber) {
-  const messageBox = document.getElementById('beneficiary-lookup-message');
+function setBeneficiaryLookupSuccess(message) {
+  renderLookupMessage(document.getElementById('beneficiary-lookup-message'), 'success', message);
+}
 
-  try {
-    const data = await lookupSgaza(idNumber);
-    document.getElementById('beneficiary-first-name').value = data.first_name || '';
-    document.getElementById('beneficiary-second-name').value = data.second_name || '';
-    document.getElementById('beneficiary-third-name').value = data.third_name || '';
-    document.getElementById('beneficiary-last-name').value = data.last_name || '';
-    document.getElementById('beneficiary-mother-name').value = data.mother_name || '';
-    document.getElementById('beneficiary-gender').value = data.gender || '';
-    document.getElementById('beneficiary-date-of-birth').value = data.date_of_birth || '';
-    document.getElementById('beneficiary-origin-gov-id').value = data.origin_gov_id || '';
-    document.getElementById('beneficiary-origin-reg-id').value = data.origin_reg_id || '';
-    document.getElementById('beneficiary-housing-address').value = data.housing_address || '';
-    document.getElementById('beneficiary-is-sgaza-matched').value = '1';
-    setBeneficiaryLockState(true);
-    updateBeneficiaryFullName();
-    renderLookupMessage(messageBox, 'success', 'تم التحقق بنجاح وجلب البيانات تلقائياً من سجل sgaza.');
-  } catch (error) {
-    document.getElementById('beneficiary-is-sgaza-matched').value = '0';
-    document.getElementById('beneficiary-housing-address').value = '';
-    document.getElementById('beneficiary-gender').value = '';
-    setBeneficiaryLockState(false);
-    renderLookupMessage(messageBox, 'warning', error.message || 'لم يتم العثور على بيانات المستفيد.');
+function setBeneficiaryLookupWarning(message) {
+  renderLookupMessage(document.getElementById('beneficiary-lookup-message'), 'warning', message);
+}
+
+function applyBeneficiaryLookupData(data) {
+  document.getElementById('beneficiary-first-name').value = data.first_name || '';
+  document.getElementById('beneficiary-second-name').value = data.second_name || '';
+  document.getElementById('beneficiary-third-name').value = data.third_name || '';
+  document.getElementById('beneficiary-last-name').value = data.last_name || '';
+  document.getElementById('beneficiary-mother-name').value = data.mother_name || '';
+  document.getElementById('beneficiary-gender').value = data.gender || '';
+  document.getElementById('beneficiary-date-of-birth').value = data.date_of_birth || '';
+  document.getElementById('beneficiary-housing-address').value = data.housing_address || '';
+  document.getElementById('beneficiary-is-sgaza-matched').value = '1';
+  document.getElementById('beneficiary-origin-gov-id').value = data.origin_gov_id || '';
+  document.getElementById('beneficiary-origin-reg-id').value = data.origin_reg_id || '';
+
+  const maritalSelect = document.querySelector('select[name="marital_status"]');
+  if (maritalSelect && data.marital_status) {
+    maritalSelect.value = data.marital_status;
   }
+
+  setBeneficiaryLockState(true);
+  updateBeneficiaryFullName();
+  setBeneficiaryLookupSuccess(isArLocale ? 'تم استيراد بيانات المستفيد من السجل بنجاح.' : 'Beneficiary records retrieved successfully.');
 }
 
-function buildMemberFullName(card) {
-  return {
-    first_name: card.querySelector('[data-field="first_name"]').value,
-    second_name: card.querySelector('[data-field="second_name"]').value,
-    third_name: card.querySelector('[data-field="third_name"]').value,
-    last_name: card.querySelector('[data-field="last_name"]').value,
-  };
-}
-
-function setMemberLockState(card, matched) {
-  setNameLockState(card, '.member-name', matched);
-}
-
-function buildMemberRow(member = {}) {
+function buildFamilyMemberCard(data, index) {
   const template = document.getElementById('family-member-template');
-  const fragment = template.content.cloneNode(true);
-  const card = fragment.querySelector('.member-card');
+  const clone = template.content.cloneNode(true);
+  const card = clone.querySelector('.member-card');
 
-  card.querySelectorAll('[data-field]').forEach((field) => {
-    const key = field.dataset.field;
-    field.name = `family_members[${familyMemberIndex}][${key}]`;
-    field.value = member[key] ?? '';
+  card.dataset.index = index;
+
+  card.querySelectorAll('[data-field]').forEach((input) => {
+    const field = input.dataset.field;
+    input.name = `family_members[${index}][${field}]`;
+    if (data[field] !== undefined && data[field] !== null) {
+      input.value = data[field];
+    }
   });
 
   const fullNameInput = card.querySelector('.member-full-name');
-  const idInput = card.querySelector('.member-id-number');
+  const idNumberInput = card.querySelector('.member-id-number');
   const messageBox = card.querySelector('.lookup-message');
-  const matchedInput = card.querySelector('.member-sgaza-matched');
 
-  updateFullName(member, fullNameInput);
-  setMemberLockState(card, Boolean(Number(member.is_sgaza_matched || 0)));
+  const updateCardFullName = () => {
+    updateFullName({
+      first_name: card.querySelector('[data-field="first_name"]').value,
+      second_name: card.querySelector('[data-field="second_name"]').value,
+      third_name: card.querySelector('[data-field="third_name"]').value,
+      last_name: card.querySelector('[data-field="last_name"]').value,
+    }, fullNameInput);
+  };
 
   card.querySelectorAll('.member-name').forEach((input) => {
-    input.addEventListener('input', () => updateFullName(buildMemberFullName(card), fullNameInput));
+    input.addEventListener('input', updateCardFullName);
   });
 
-  card.querySelector('.remove-member-btn').addEventListener('click', () => card.remove());
+  const resetLookupState = () => {
+    card.querySelector('[data-field="is_sgaza_matched"]').value = '0';
+    renderLookupMessage(messageBox, '', '');
+    setNameLockState(card, '.member-name', false);
+  };
 
-  attachAutoLookup(idInput, {
-    reset() {
-      matchedInput.value = '0';
-      setMemberLockState(card, false);
-      renderLookupMessage(messageBox, '', '');
-    },
-    async lookup(idNumber) {
+  attachAutoLookup(idNumberInput, {
+    reset: resetLookupState,
+    lookup: async (idNumber) => {
       try {
-        const data = await lookupSgaza(idNumber);
-        ['first_name', 'second_name', 'third_name', 'last_name', 'mother_name', 'gender', 'date_of_birth', 'housing_address'].forEach((key) => {
-          const field = card.querySelector(`[data-field="${key}"]`);
-          if (field) {
-            field.value = data[key] || '';
-          }
-        });
-        matchedInput.value = '1';
-        updateFullName(data, fullNameInput);
-        setMemberLockState(card, true);
-        renderLookupMessage(messageBox, 'success', 'تم جلب بيانات التابع تلقائياً من سجل sgaza.');
+        const result = await lookupSgaza(idNumber);
+        card.querySelector('[data-field="first_name"]').value = result.first_name || '';
+        card.querySelector('[data-field="second_name"]').value = result.second_name || '';
+        card.querySelector('[data-field="third_name"]').value = result.third_name || '';
+        card.querySelector('[data-field="last_name"]').value = result.last_name || '';
+        card.querySelector('[data-field="mother_name"]').value = result.mother_name || '';
+        card.querySelector('[data-field="gender"]').value = result.gender || '';
+        card.querySelector('[data-field="date_of_birth"]').value = result.date_of_birth || '';
+        card.querySelector('[data-field="housing_address"]').value = result.housing_address || '';
+        card.querySelector('[data-field="is_sgaza_matched"]').value = '1';
+
+        const maritalStatusSelect = card.querySelector('[data-field="marital_status"]');
+        if (maritalStatusSelect && result.marital_status) {
+          maritalStatusSelect.value = result.marital_status;
+        }
+
+        setNameLockState(card, '.member-name', true);
+        updateCardFullName();
+        renderLookupMessage(messageBox, 'success', isArLocale ? 'تم استيراد بيانات التابع بنجاح.' : 'Dependent data retrieved successfully.');
       } catch (error) {
-        matchedInput.value = '0';
-        card.querySelector('[data-field="housing_address"]').value = '';
-        card.querySelector('[data-field="gender"]').value = '';
-        setMemberLockState(card, false);
-        renderLookupMessage(messageBox, 'warning', error.message || 'لم نجد بيانات للتابع.');
+        resetLookupState();
+        renderLookupMessage(messageBox, 'warning', error.message);
       }
     }
   });
 
-  document.getElementById('family-members-wrapper').appendChild(fragment);
+  card.querySelector('.remove-member-btn').addEventListener('click', () => {
+    card.remove();
+  });
+
+  updateCardFullName();
+  if (data.is_sgaza_matched) {
+    setNameLockState(card, '.member-name', true);
+  }
+
+  return card;
+}
+
+function addFamilyMember(data = {}) {
+  const container = document.getElementById('family-members-wrapper');
+  container.appendChild(buildFamilyMemberCard(data, familyMemberIndex));
   familyMemberIndex++;
 }
 
-document.querySelectorAll('.beneficiary-name').forEach((input) => {
-  input.addEventListener('input', updateBeneficiaryFullName);
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.beneficiary-name').forEach((input) => {
+    input.addEventListener('input', updateBeneficiaryFullName);
+  });
+
+  const beneficiaryIdInput = document.getElementById('beneficiary-id-number');
+  if (beneficiaryIdInput) {
+    attachAutoLookup(beneficiaryIdInput, {
+      reset: resetBeneficiaryLookupState,
+      lookup: async (idNumber) => {
+        try {
+          const data = await lookupSgaza(idNumber);
+          applyBeneficiaryLookupData(data);
+        } catch (error) {
+          resetBeneficiaryLookupState();
+          setBeneficiaryLookupWarning(error.message);
+        }
+      }
+    });
+  }
+
+  const addMemberButton = document.getElementById('add-family-member-btn');
+  if (addMemberButton) {
+    addMemberButton.addEventListener('click', () => addFamilyMember());
+  }
+
+  if (Array.isArray(initialFamilyMembers) && initialFamilyMembers.length > 0) {
+    initialFamilyMembers.forEach((member) => addFamilyMember(member));
+  }
+
+  if (document.getElementById('beneficiary-is-sgaza-matched').value === '1') {
+    setBeneficiaryLockState(true);
+  }
+
+  updateBeneficiaryFullName();
 });
-
-attachAutoLookup(document.getElementById('beneficiary-id-number'), {
-  reset: resetBeneficiaryLookupState,
-  lookup: lookupBeneficiary
-});
-
-document.getElementById('add-family-member-btn').addEventListener('click', () => buildMemberRow());
-
-if (initialFamilyMembers.length) {
-  initialFamilyMembers.forEach((member) => buildMemberRow(member));
-}
-
-updateBeneficiaryFullName();
-setBeneficiaryLockState(Boolean(Number(document.getElementById('beneficiary-is-sgaza-matched').value)));
 </script>
 @endsection

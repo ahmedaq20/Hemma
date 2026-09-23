@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@php($pageTitle = 'الأسر')
+@php($pageTitle = __('sidebar.families'))
 
 @section('content')
 
@@ -26,10 +26,9 @@
       align-items: center;
       justify-content: center;
   }
-  /* محاذاة عمود الرقم التسلسلي تحت الألماسة */
   .premium-table-container table tbody td:first-child {
-      text-align: right !important;
-      padding-right: 1.2rem !important;
+      text-align: start !important;
+      padding-inline-start: 1.2rem !important;
   }
   .massar-actions form button {
       border-radius: 6px !important;
@@ -53,13 +52,15 @@
 <!-- Page Header -->
 <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between mb-4 gap-3">
   <div>
-    <h4 class="fw-bolder text-dark mb-1" style="font-size: 1.4rem; letter-spacing: -0.5px;">الأسر</h4>
-    <p class="text-secondary mb-0" style="font-size: 0.95rem;">إدارة بيانات الأسر المسجلة، تكوينها، وربطها بالمشاريع.</p>
+    <h4 class="fw-bolder text-dark mb-1" style="font-size: 1.4rem; letter-spacing: -0.5px;">{{ __('sidebar.families') }}</h4>
+    <p class="text-secondary mb-0" style="font-size: 0.95rem;">
+      {{ app()->getLocale() === 'ar' ? 'إدارة بيانات الأسر المسجلة، تكوينها، وربطها بالمشاريع.' : 'Manage registered families, members hierarchy and relief assistance.' }}
+    </p>
   </div>
   <div class="d-flex flex-wrap gap-2">
     @can('manage-relief')
       <a href="{{ route('relief.families.create') }}" class="btn d-flex align-items-center justify-content-center gap-2" style="background-color: #447ef2; color: #ffffff; border: none; border-radius: 8px; font-weight: 600; box-shadow: 0 4px 10px rgba(68, 126, 242, 0.25); padding: 0.6rem 1.2rem;">
-        <i class="ti ti-plus fs-5"></i>إضافة أسرة
+        <i class="ti ti-plus fs-5"></i>{{ __('relief.add_family') }}
       </a>
     @endcan
   </div>
@@ -75,8 +76,8 @@
             <i class="ti ti-home-heart fs-4"></i>
           </div>
           <div class="d-flex flex-column">
-            <span class="text-dark fw-bold" style="font-size: 0.95rem;">إجمالي الأسر</span>
-            <span class="text-muted" style="font-size: 0.75rem;">جميع الأسر المسجّلة</span>
+            <span class="text-dark fw-bold" style="font-size: 0.95rem;">{{ app()->getLocale() === 'ar' ? 'إجمالي الأسر' : 'Total Families' }}</span>
+            <span class="text-muted" style="font-size: 0.75rem;">{{ app()->getLocale() === 'ar' ? 'جميع الأسر المسجّلة' : 'All registered families' }}</span>
           </div>
         </div>
         <h3 class="mb-0 fw-bolder text-dark">{{ $families->count() }}</h3>
@@ -91,8 +92,8 @@
             <i class="ti ti-users fs-4"></i>
           </div>
           <div class="d-flex flex-column">
-            <span class="text-dark fw-bold" style="font-size: 0.95rem;">إجمالي الأفراد</span>
-            <span class="text-muted" style="font-size: 0.75rem;">أفراد داخل جميع الأسر</span>
+            <span class="text-dark fw-bold" style="font-size: 0.95rem;">{{ app()->getLocale() === 'ar' ? 'إجمالي الأفراد' : 'Total Individuals' }}</span>
+            <span class="text-muted" style="font-size: 0.75rem;">{{ app()->getLocale() === 'ar' ? 'أفراد داخل جميع الأسر' : 'All family members' }}</span>
           </div>
         </div>
         <h3 class="mb-0 fw-bolder text-dark">{{ $families->sum(fn($f) => $f->members->count()) }}</h3>
@@ -107,8 +108,8 @@
             <i class="ti ti-users-group fs-4"></i>
           </div>
           <div class="d-flex flex-column">
-            <span class="text-dark fw-bold" style="font-size: 0.95rem;">أكبر أسرة</span>
-            <span class="text-muted" style="font-size: 0.75rem;">أكبر عدد أفراد في أسرة</span>
+            <span class="text-dark fw-bold" style="font-size: 0.95rem;">{{ app()->getLocale() === 'ar' ? 'أكبر أسرة' : 'Largest Family' }}</span>
+            <span class="text-muted" style="font-size: 0.75rem;">{{ app()->getLocale() === 'ar' ? 'أكبر عدد أفراد في أسرة' : 'Max member count' }}</span>
           </div>
         </div>
         <h3 class="mb-0 fw-bolder text-dark">{{ $families->max(fn($f) => $f->members->count()) ?? 0 }}</h3>
@@ -123,8 +124,8 @@
             <i class="ti ti-chart-bar fs-4"></i>
           </div>
           <div class="d-flex flex-column">
-            <span class="text-dark fw-bold" style="font-size: 0.95rem;">متوسط حجم الأسرة</span>
-            <span class="text-muted" style="font-size: 0.75rem;">متوسط عدد أفراد الأسرة</span>
+            <span class="text-dark fw-bold" style="font-size: 0.95rem;">{{ app()->getLocale() === 'ar' ? 'متوسط حجم الأسرة' : 'Average Family Size' }}</span>
+            <span class="text-muted" style="font-size: 0.75rem;">{{ app()->getLocale() === 'ar' ? 'متوسط عدد أفراد الأسرة' : 'Avg members per family' }}</span>
           </div>
         </div>
         <h3 class="mb-0 fw-bolder text-dark">{{ $families->count() > 0 ? number_format($families->avg(fn($f) => $f->members->count()), 1) : '0' }}</h3>
@@ -139,14 +140,14 @@
     <table class="table massar-premium-table massar-datatable"
            data-page-length="10"
            data-exportable="true"
-           data-search-placeholder="ابحث برقم الأسرة أو اسم رب الأسرة">
+           data-search-placeholder="{{ app()->getLocale() === 'ar' ? 'ابحث برقم الأسرة أو اسم رب الأسرة' : 'Search by family # or head name' }}">
       <thead>
         <tr>
           <th class="text-start"><span class="th-content">#</span></th>
-          <th><span class="th-content">رقم الأسرة</span></th>
-          <th><span class="th-content">رب الأسرة</span></th>
-          <th><span class="th-content">عدد الأفراد</span></th>
-          <th class="no-sort"><span class="th-content">الإجراءات</span></th>
+          <th><span class="th-content">{{ __('relief.family_number') }}</span></th>
+          <th><span class="th-content">{{ __('relief.head_of_family') }}</span></th>
+          <th><span class="th-content">{{ app()->getLocale() === 'ar' ? 'عدد الأفراد' : 'Members Count' }}</span></th>
+          <th class="no-sort"><span class="th-content">{{ __('common.actions') }}</span></th>
         </tr>
       </thead>
       <tbody>
@@ -160,7 +161,7 @@
               <div class="d-flex align-items-center gap-2">
                 <span class="avatar avatar-sm">
                   <span class="avatar-initial rounded-circle bg-label-primary">
-                    {{ mb_substr($family->headPerson?->first_name ?? 'أ', 0, 1) }}
+                    {{ mb_substr($family->headPerson?->first_name ?? (app()->getLocale() === 'ar' ? 'أ' : 'A'), 0, 1) }}
                   </span>
                 </span>
                 <span class="text-heading">
@@ -170,7 +171,7 @@
             </td>
             <td>
               <div class="d-flex align-items-center gap-2">
-                <span class="badge bg-label-info">{{ $family->members->count() }} فرد</span>
+                <span class="badge bg-label-info">{{ $family->members->count() }} {{ app()->getLocale() === 'ar' ? 'فرد' : 'members' }}</span>
               </div>
             </td>
             <td>
@@ -179,7 +180,7 @@
                   <a href="{{ route('relief.families.edit', $family) }}"
                      class="btn btn-sm btn-icon rounded-2 me-1"
                      style="color: #447ef2; background-color: rgba(68, 126, 242, 0.1);"
-                     data-bs-toggle="tooltip" title="تعديل">
+                     data-bs-toggle="tooltip" title="{{ __('common.edit') }}">
                     <i class="ti ti-edit"></i>
                   </a>
                   <x-delete-form :action="route('relief.families.destroy', $family)" />
@@ -192,10 +193,10 @@
             <td colspan="5" class="text-center py-6">
               <div class="d-flex flex-column align-items-center gap-2 text-muted">
                 <i class="ti ti-home-off ti-2xl"></i>
-                <span>لا توجد أسر مسجّلة.</span>
+                <span>{{ app()->getLocale() === 'ar' ? 'لا توجد أسر مسجّلة.' : 'No families registered.' }}</span>
                 @can('manage-relief')
                   <a href="{{ route('relief.families.create') }}" class="btn d-flex align-items-center justify-content-center gap-2 mt-2" style="background-color: #447ef2; color: #ffffff; border: none; border-radius: 8px; font-weight: 600; box-shadow: 0 4px 10px rgba(68, 126, 242, 0.25); padding: 0.6rem 1.2rem;">
-                    <i class="ti ti-plus fs-5"></i>إضافة أسرة
+                    <i class="ti ti-plus fs-5"></i>{{ __('relief.add_family') }}
                   </a>
                 @endcan
               </div>

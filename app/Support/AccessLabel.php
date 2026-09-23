@@ -10,6 +10,14 @@ class AccessLabel
             return '-';
         }
 
+        if (\Illuminate\Support\Facades\Lang::has("permission.role-{$name}")) {
+            return __("permission.role-{$name}");
+        }
+
+        if (app()->getLocale() === 'en') {
+            return self::humanize($name);
+        }
+
         return config("massar.access.roles.{$name}.label")
             ?? self::humanize($name);
     }
@@ -18,6 +26,10 @@ class AccessLabel
     {
         if (! $name) {
             return '';
+        }
+
+        if (app()->getLocale() === 'en') {
+            return 'Custom role within the system that can be linked with appropriate permissions.';
         }
 
         return config("massar.access.roles.{$name}.description")
@@ -30,6 +42,14 @@ class AccessLabel
             return '-';
         }
 
+        if (\Illuminate\Support\Facades\Lang::has("permission.{$name}")) {
+            return __("permission.{$name}");
+        }
+
+        if (app()->getLocale() === 'en') {
+            return self::humanize($name);
+        }
+
         return config("massar.access.permissions.{$name}.label")
             ?? self::permissionFallbackLabel($name);
     }
@@ -38,6 +58,10 @@ class AccessLabel
     {
         if (! $name) {
             return '';
+        }
+
+        if (app()->getLocale() === 'en') {
+            return 'Operational permission that controls user actions within the dashboard.';
         }
 
         return config("massar.access.permissions.{$name}.description")

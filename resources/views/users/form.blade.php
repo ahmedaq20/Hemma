@@ -16,28 +16,28 @@
 
         {{-- ── Header ── --}}
         <div class="card-header p-4" style="border-bottom: 1px solid var(--ds-border, #e5eaf1) !important;">
-          <h5 class="card-title fw-bolder mb-1" style="font-family: 'Cairo', sans-serif; font-size: 1.15rem; color: var(--ds-text, #0f172a);">
+          <h5 class="card-title fw-bolder mb-1" style="font-size: 1.15rem; color: var(--ds-text, #0f172a);">
             <i class="ti ti-user-edit me-2"></i>{{ $pageTitle }}
           </h5>
-          <p class="mb-0 small" style="font-size: 0.85rem; line-height: 1.5; font-family: 'Cairo', sans-serif; color: var(--ds-text-muted, #64748b);">أدخل بيانات المستخدم وحدد الدور الوظيفي المناسب</p>
+          <p class="mb-0 small text-muted" style="font-size: 0.85rem; line-height: 1.5;">{{ __('users.subtitle') }}</p>
         </div>
 
         <div class="card-body p-4">
 
           {{-- ══════════ قسم: البيانات الأساسية ══════════ --}}
-          <h6 class="fw-bold mb-3 d-flex align-items-center gap-2" style="font-family: 'Cairo', sans-serif; font-size: 0.95rem; color: var(--ds-text, #0f172a);">
-            <i class="ti ti-id-badge text-primary"></i> البيانات الأساسية
+          <h6 class="fw-bold mb-3 d-flex align-items-center gap-2" style="font-size: 0.95rem; color: var(--ds-text, #0f172a);">
+            <i class="ti ti-id-badge text-primary"></i> {{ app()->getLocale() === 'ar' ? 'البيانات الأساسية' : 'Basic Information' }}
           </h6>
 
           <div class="row g-4">
 
             {{-- الاسم --}}
             <div class="col-md-6">
-              <label class="form-label fw-semibold" for="name" style="font-family: 'Cairo', sans-serif; color: var(--ds-text-soft, #334155);">الاسم الكامل <span class="text-danger">*</span></label>
+              <label class="form-label fw-semibold" for="name" style="color: var(--ds-text-soft, #334155);">{{ __('users.name') }} <span class="text-danger">*</span></label>
               <input class="form-control @error('name') is-invalid @enderror"
                      id="name" name="name"
                      value="{{ old('name', $user->name) }}"
-                     placeholder="مثال: أحمد محمد عبد الله"
+                     placeholder="John Doe"
                      required />
               @error('name')
                 <div class="invalid-feedback">{{ $message }}</div>
@@ -46,26 +46,26 @@
 
             {{-- اسم المستخدم --}}
             <div class="col-md-6">
-              <label class="form-label fw-semibold" for="username" style="font-family: 'Cairo', sans-serif; color: var(--ds-text-soft, #334155);">اسم المستخدم <span class="text-danger">*</span></label>
+              <label class="form-label fw-semibold" for="username" style="color: var(--ds-text-soft, #334155);">{{ __('users.username') }} <span class="text-danger">*</span></label>
               <input class="form-control @error('username') is-invalid @enderror"
                      id="username" name="username"
                      dir="ltr"
                      value="{{ old('username', $user->username) }}"
-                     placeholder="field_officer_01"
+                     placeholder="username_01"
                      required />
               @error('username')
                 <div class="invalid-feedback">{{ $message }}</div>
               @enderror
-              <small class="text-muted" style="font-size: 0.8rem;">حروف إنجليزية وأرقام وشرطة سفلية فقط — يُستخدم لتسجيل الدخول.</small>
+              <small class="text-muted" style="font-size: 0.8rem;">{{ app()->getLocale() === 'ar' ? 'حروف إنجليزية وأرقام وشرطة سفلية فقط — يُستخدم لتسجيل الدخول.' : 'Letters, numbers, and underscores only — used for logging in.' }}</small>
             </div>
 
             {{-- البريد الإلكتروني --}}
             <div class="col-md-6">
-              <label class="form-label fw-semibold" for="email" style="font-family: 'Cairo', sans-serif; color: var(--ds-text-soft, #334155);">البريد الإلكتروني <span class="text-danger">*</span></label>
+              <label class="form-label fw-semibold" for="email" style="color: var(--ds-text-soft, #334155);">{{ __('users.email') }} <span class="text-danger">*</span></label>
               <input class="form-control @error('email') is-invalid @enderror"
                      type="email" id="email" name="email"
                      value="{{ old('email', $user->email) }}"
-                     placeholder="user@massar.ps"
+                     placeholder="user@hemma.org"
                      dir="ltr"
                      required />
               @error('email')
@@ -75,10 +75,10 @@
 
             {{-- كلمة المرور --}}
             <div class="col-md-6">
-              <label class="form-label fw-semibold" for="password" style="font-family: 'Cairo', sans-serif; color: var(--ds-text-soft, #334155);">
-                كلمة المرور
+              <label class="form-label fw-semibold" for="password" style="color: var(--ds-text-soft, #334155);">
+                {{ __('users.password') }}
                 @if ($method === 'PUT')
-                  <span class="text-muted fw-normal" style="font-size: 0.8rem;">(اتركها فارغة بدون تغيير)</span>
+                  <span class="text-muted fw-normal" style="font-size: 0.8rem;">({{ __('users.password_leave_blank') }})</span>
                 @else
                   <span class="text-danger">*</span>
                 @endif
@@ -92,10 +92,10 @@
 
             {{-- المنطقة --}}
             <div class="col-12">
-              <label class="form-label fw-semibold" for="area_id" style="font-family: 'Cairo', sans-serif; color: var(--ds-text-soft, #334155);">المنطقة</label>
+              <label class="form-label fw-semibold" for="area_id" style="color: var(--ds-text-soft, #334155);">{{ __('users.area') }}</label>
               <select class="form-select @error('area_id') is-invalid @enderror"
                       id="area_id" name="area_id">
-                <option value="">— بدون منطقة —</option>
+                <option value="">— {{ __('users.select_area') }} —</option>
                 @foreach ($areas as $area)
                   <option value="{{ $area->id }}" @selected(old('area_id', $user->area_id) == $area->id)>
                     {{ $area->name }}
@@ -113,10 +113,10 @@
           <hr class="my-4" style="border-color: var(--ds-border, #e5eaf1);">
 
           {{-- ══════════ قسم: الدور الوظيفي ══════════ --}}
-          <h6 class="fw-bold mb-3 d-flex align-items-center gap-2" style="font-family: 'Cairo', sans-serif; font-size: 0.95rem; color: var(--ds-text, #0f172a);">
-            <i class="ti ti-shield-check text-primary"></i> الدور الوظيفي
+          <h6 class="fw-bold mb-3 d-flex align-items-center gap-2" style="font-size: 0.95rem; color: var(--ds-text, #0f172a);">
+            <i class="ti ti-shield-check text-primary"></i> {{ __('users.roles') }}
           </h6>
-          <p class="mb-3 small" style="font-size: 0.85rem; font-family: 'Cairo', sans-serif; color: var(--ds-text-muted, #64748b);">حدد الدور المناسب لطبيعة عمل المستخدم</p>
+          <p class="mb-3 small text-muted" style="font-size: 0.85rem;">{{ __('users.select_roles') }}</p>
 
           @error('roles')
             <div class="alert alert-danger mb-4">{{ $message }}</div>
@@ -143,7 +143,7 @@
                       <div class="w-100">
                         <div class="d-flex align-items-center justify-content-between mb-1 gap-2 flex-wrap">
                           <div class="d-flex align-items-center gap-2">
-                            <span class="fw-bold text-heading" style="font-family: 'Cairo', sans-serif; font-size: 0.95rem; color: var(--ds-text, #0f172a);">{{ $accessLabel::role($role->name) }}</span>
+                            <span class="fw-bold text-heading" style="font-size: 0.95rem; color: var(--ds-text, #0f172a);">{{ $accessLabel::role($role->name) }}</span>
                             
                             {{-- زر عرض الصلاحيات --}}
                             <button type="button" class="btn btn-sm btn-icon btn-text-secondary rounded-pill role-info-btn p-0" 
@@ -151,7 +151,7 @@
                                     data-role-name="{{ $role->name }}"
                                     data-role-label="{{ $accessLabel::role($role->name) }}"
                                     data-permissions='@json($role->permissions->map(fn($p) => ["name" => $p->name, "label" => $accessLabel::permission($p->name), "description" => $accessLabel::permissionDescription($p->name)]))'
-                                    title="عرض الصلاحيات">
+                                    title="{{ app()->getLocale() === 'ar' ? 'عرض الصلاحيات' : 'View Permissions' }}">
                               <i class="ti ti-info-circle text-primary fs-5"></i>
                             </button>
                           </div>
@@ -159,7 +159,7 @@
                           <span class="badge bg-label-secondary" style="font-size: 0.75rem; font-family: monospace;">{{ $role->name }}</span>
                         </div>
                         
-                        <p class="mb-0 text-muted small" style="font-size: 0.8rem; line-height: 1.4; font-family: 'Cairo', sans-serif; color: var(--ds-text-muted, #64748b);">{{ $accessLabel::roleDescription($role->name) }}</p>
+                        <p class="mb-0 text-muted small" style="font-size: 0.8rem; line-height: 1.4;">{{ $accessLabel::roleDescription($role->name) }}</p>
                       </div>
 
                     </div>
@@ -173,11 +173,11 @@
 
         {{-- ── Footer مع الأزرار ── --}}
         <div class="card-footer p-4 d-flex justify-content-between align-items-center gap-2" style="border-top: 1px solid var(--ds-border, #e5eaf1) !important;">
-          <a href="{{ route('users.index') }}" class="btn btn-label-secondary px-4 py-2 border-0" style="border-radius: 10px; font-weight: 600; font-size: 0.9rem; min-width: 100px; font-family: 'Cairo', sans-serif;">
-            <i class="ti ti-x me-1"></i> إلغاء
+          <a href="{{ route('users.index') }}" class="btn btn-label-secondary px-4 py-2 border-0" style="border-radius: 10px; font-weight: 600; font-size: 0.9rem; min-width: 100px;">
+            <i class="ti ti-x me-1"></i> {{ __('common.cancel') }}
           </a>
-          <button type="submit" class="btn px-4 py-2 border-0" style="border-radius: 10px; font-weight: 700; font-size: 0.9rem; min-width: 100px; transition: all 0.2s; font-family: 'Cairo', sans-serif; background: var(--ds-blue-600, #2563eb); color: #ffffff;">
-            <i class="ti ti-device-floppy me-1"></i> حفظ التغييرات
+          <button type="submit" class="btn px-4 py-2 border-0" style="border-radius: 10px; font-weight: 700; font-size: 0.9rem; min-width: 100px; transition: all 0.2s; background: var(--ds-blue-600, #2563eb); color: #ffffff;">
+            <i class="ti ti-device-floppy me-1"></i> {{ __('common.save') }}
           </button>
         </div>
 
@@ -195,8 +195,8 @@
       {{-- Modal Header --}}
       <div class="modal-header p-4 d-flex align-items-start justify-content-between" style="border-bottom: 1px solid var(--ds-border, #e5eaf1) !important;">
         <div>
-          <h5 class="modal-title fw-bolder mb-1" id="rolePermissionsModalLabel" style="font-family: 'Cairo', sans-serif; font-size: 1.15rem; color: var(--ds-text, #0f172a);">صلاحيات الدور</h5>
-          <p class="mb-0 small text-muted" id="rolePermissionsModalDesc" style="font-size: 0.85rem; font-family: 'Cairo', sans-serif;">قائمة الصلاحيات الممنوحة لهذا الدور الوظيفي</p>
+          <h5 class="modal-title fw-bolder mb-1" id="rolePermissionsModalLabel" style="font-size: 1.15rem; color: var(--ds-text, #0f172a);">{{ __('users.roles_management') }}</h5>
+          <p class="mb-0 small text-muted" id="rolePermissionsModalDesc" style="font-size: 0.85rem;">{{ __('users.permissions_management') }}</p>
         </div>
         <button type="button" class="btn-close m-0" data-bs-dismiss="modal" aria-label="Close" style="position: static !important; transform: none !important; flex-shrink: 0; margin-top: 4px !important;"></button>
       </div>
@@ -207,7 +207,7 @@
         {{-- حقل البحث --}}
         <div class="input-group mb-3" style="border-radius: 8px; overflow: hidden; border: 1px solid var(--ds-border, #e5eaf1); background: #ffffff;">
           <span class="input-group-text bg-white border-0"><i class="ti ti-search text-muted"></i></span>
-          <input type="text" id="permissionSearch" class="form-control border-0 ps-0" placeholder="ابحث عن صلاحية..." style="font-family: 'Cairo', sans-serif; font-size: 0.9rem; box-shadow: none !important;">
+          <input type="text" id="permissionSearch" class="form-control border-0 ps-0" placeholder="{{ __('common.search') }}..." style="font-size: 0.9rem; box-shadow: none !important;">
         </div>
 
         {{-- قائمة الصلاحيات --}}
@@ -262,7 +262,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
       // تحديث عنوان المودال
       if (modalTitle) {
-        modalTitle.innerHTML = `<i class="ti ti-shield-check text-primary me-2"></i>صلاحيات دور: ${roleLabel}`;
+        modalTitle.innerHTML = `<i class="ti ti-shield-check text-primary me-2"></i>${roleLabel}`;
       }
 
       // إفراغ حقل البحث وتعبئة القائمة كاملة
@@ -295,9 +295,9 @@ document.addEventListener('DOMContentLoaded', function () {
     
     if (perms.length === 0) {
       listContainer.innerHTML = `
-        <div class="text-center py-4 text-muted" style="font-family: 'Cairo', sans-serif; font-size: 0.9rem;">
+        <div class="text-center py-4 text-muted" style="font-size: 0.9rem;">
           <i class="ti ti-info-circle fs-3 d-block mb-2 text-secondary"></i>
-          لا توجد صلاحيات مطابقة للبحث أو معينة لهذا الدور.
+          {{ __('common.no_data') }}
         </div>
       `;
       return;
@@ -310,10 +310,10 @@ document.addEventListener('DOMContentLoaded', function () {
         </div>
         <div class="w-100">
           <div class="d-flex align-items-center justify-content-between mb-1 gap-2 flex-wrap">
-            <span class="fw-bold text-dark" style="font-family: 'Cairo', sans-serif; font-size: 0.9rem; color: var(--ds-text, #0f172a);">${p.label || p.name}</span>
+            <span class="fw-bold text-dark" style="font-size: 0.9rem; color: var(--ds-text, #0f172a);">${p.label || p.name}</span>
             <span class="badge bg-label-secondary" style="font-size: 0.7rem; font-family: monospace; direction: ltr;">${p.name}</span>
           </div>
-          <p class="mb-0 text-muted small" style="font-family: 'Cairo', sans-serif; font-size: 0.8rem; line-height: 1.4; color: var(--ds-text-muted, #64748b);">${p.description || ''}</p>
+          <p class="mb-0 text-muted small" style="font-size: 0.8rem; line-height: 1.4; color: var(--ds-text-muted, #64748b);">${p.description || ''}</p>
         </div>
       </div>
     `).join('');

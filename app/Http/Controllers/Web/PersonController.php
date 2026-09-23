@@ -143,22 +143,25 @@ class PersonController extends Controller
     private function row(Person $person, Request $request): array
     {
         $status = $person->status->value ?? $person->status;
-        $statusLabel = config("massar.person_status_labels.{$status}", $status);
+        $statusLabel = __('relief.statuses.'.$status, [], null);
+        if ($statusLabel === 'relief.statuses.'.$status) {
+            $statusLabel = config("massar.person_status_labels.{$status}", $status);
+        }
         $statusClass = $status === 'approved' ? 'bg-label-success' : 'bg-label-warning';
         $assignment = $person->projects_count > 0
-            ? '<span class="badge bg-label-success">منسب ('.$person->projects_count.')</span>'
-            : '<span class="badge bg-label-secondary">غير منسب</span>';
+            ? '<span class="badge bg-label-success">'.__('relief.assigned').' ('.$person->projects_count.')</span>'
+            : '<span class="badge bg-label-secondary">'.__('relief.unassigned').'</span>';
 
         $actions = '<div class="d-flex align-items-center justify-content-center gap-1">';
-        $actions .= '<a href="'.e(route('relief.assignment-check', ['id_number' => $person->id_number])).'" class="btn btn-sm btn-icon btn-label-info rounded-pill waves-effect" data-bs-toggle="tooltip" title="فحص التنسيب" aria-label="فحص التنسيب"><i class="ti ti-search fs-5"></i></a>';
+        $actions .= '<a href="'.e(route('relief.assignment-check', ['id_number' => $person->id_number])).'" class="btn btn-sm btn-icon btn-label-info rounded-pill waves-effect" data-bs-toggle="tooltip" title="'.__('relief.check_assignment').'" aria-label="'.__('relief.check_assignment').'"><i class="ti ti-search fs-5"></i></a>';
 
         if ($request->user()?->can('manage-relief')) {
             $toggleApproval = $status !== 'approved' ? 1 : 0;
-            $approveTitle = $status !== 'approved' ? 'اعتماد المستفيد' : 'إلغاء الاعتماد';
+            $approveTitle = $status !== 'approved' ? __('relief.approve_person') : __('relief.revoke_approval');
             $approveBtnClass = $status !== 'approved' ? 'btn-label-success' : 'btn-label-warning';
             $approveIcon = $status !== 'approved' ? 'ti-circle-check' : 'ti-circle-x';
 
-            $actions .= '<a href="'.e(route('relief.people.edit', $person)).'" class="btn btn-sm btn-icon btn-label-primary rounded-pill waves-effect" data-bs-toggle="tooltip" title="تعديل" aria-label="تعديل"><i class="ti ti-edit fs-5"></i></a>';
+            $actions .= '<a href="'.e(route('relief.people.edit', $person)).'" class="btn btn-sm btn-icon btn-label-primary rounded-pill waves-effect" data-bs-toggle="tooltip" title="'.__('common.edit').'" aria-label="'.__('common.edit').'"><i class="ti ti-edit fs-5"></i></a>';
             $actions .= '<form action="'.e(route('relief.people.approve', $person)).'" method="POST" class="d-inline">'
                 .csrf_field()
                 .'<input type="hidden" name="approved" value="'.$toggleApproval.'">'
@@ -167,7 +170,7 @@ class PersonController extends Controller
             $actions .= '<form action="'.e(route('relief.people.destroy', $person)).'" method="POST" class="d-inline">'
                 .csrf_field()
                 .method_field('DELETE')
-                .'<button class="btn btn-sm btn-icon btn-label-danger rounded-pill waves-effect" type="submit" data-confirm="هل أنت متأكد من رغبتك في حذف هذا المستفيد؟" data-confirm-title="تأكيد الحذف" data-confirm-type="danger" data-confirm-btn="حذف" data-bs-toggle="tooltip" title="حذف" aria-label="حذف"><i class="ti ti-trash fs-5"></i></button>'
+                .'<button class="btn btn-sm btn-icon btn-label-danger rounded-pill waves-effect" type="submit" data-confirm="'.__('common.confirm_delete_msg').'" data-confirm-title="'.__('common.confirm_delete').'" data-confirm-type="danger" data-confirm-btn="'.__('common.delete').'" data-bs-toggle="tooltip" title="'.__('common.delete').'" aria-label="'.__('common.delete').'"><i class="ti ti-trash fs-5"></i></button>'
                 .'</form>';
         }
 

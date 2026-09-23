@@ -1,20 +1,20 @@
 @extends('layouts.app')
 
-@php($pageTitle = 'تقارير الإغاثة')
-
 @section('content')
 <!-- Page Header -->
 <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between mb-4 gap-3">
   <div>
-    <h4 class="fw-bolder text-dark mb-1" style="font-size: 1.4rem; letter-spacing: -0.5px;">تقارير الإغاثة التشغيلية</h4>
-    <p class="text-secondary mb-0" style="font-size: 0.95rem;">قراءة مباشرة لحالة المشاريع، التنسيب، والتسليم مع فلاتر إدارية متقدمة وتصدير فوري.</p>
+    <h4 class="fw-bolder text-dark mb-1" style="font-size: 1.4rem; letter-spacing: -0.5px;">{{ __('sidebar.relief_reports') }}</h4>
+    <p class="text-secondary mb-0" style="font-size: 0.95rem;">
+      {{ app()->getLocale() === 'ar' ? 'قراءة مباشرة لحالة المشاريع، التنسيب، والتسليم مع فلاتر إدارية متقدمة وتصدير فوري.' : 'Real-time project tracking, beneficiary assignments, and delivery stats with advanced filters and export.' }}
+    </p>
   </div>
   <div class="d-flex flex-wrap gap-2">
     <a href="{{ route('relief.reports.export-projects', request()->query()) }}" class="btn d-flex align-items-center justify-content-center gap-2" style="background-color: rgba(40, 199, 111, 0.1); color: #28c76f; border: none; border-radius: 8px; font-weight: 600; padding: 0.6rem 1.2rem; transition: all 0.2s ease;">
-      <i class="ti ti-file-spreadsheet fs-5"></i>تصدير CSV
+      <i class="ti ti-file-spreadsheet fs-5"></i>{{ app()->getLocale() === 'ar' ? 'تصدير CSV' : 'Export CSV' }}
     </a>
     <a href="{{ route('relief.reports.print', request()->query()) }}" class="btn d-flex align-items-center justify-content-center gap-2" target="_blank" style="background-color: #447ef2; color: #ffffff; border: none; border-radius: 8px; font-weight: 600; box-shadow: 0 4px 10px rgba(68, 126, 242, 0.25); padding: 0.6rem 1.2rem; transition: all 0.2s ease;">
-      <i class="ti ti-printer fs-5"></i>طباعة
+      <i class="ti ti-printer fs-5"></i>{{ __('common.print') }}
     </a>
   </div>
 </div>
@@ -25,55 +25,57 @@
       <div class="card-body">
         <form method="GET" action="{{ route('relief.reports.index') }}" class="row g-4" id="reports-filter-form">
           <div class="col-md-4 col-xl-2">
-            <label class="form-label">الدورة</label>
+            <label class="form-label">{{ __('relief.cycle') }}</label>
             <select class="form-select" name="cycle_id">
-              <option value="">الكل</option>
+              <option value="">{{ __('common.all') }}</option>
               @foreach ($cycles as $cycle)
                 <option value="{{ $cycle->id }}" @selected(($filters['cycle_id'] ?? null) == $cycle->id)>{{ $cycle->name }}</option>
               @endforeach
             </select>
           </div>
           <div class="col-md-4 col-xl-3">
-            <label class="form-label">المشروع</label>
+            <label class="form-label">{{ __('relief.project') }}</label>
             <select class="form-select" name="project_id">
-              <option value="">الكل</option>
+              <option value="">{{ __('common.all') }}</option>
               @foreach ($projects as $project)
                 <option value="{{ $project->id }}" @selected(($filters['project_id'] ?? null) == $project->id)>{{ $project->name }}{{ $project->cycle ? ' - '.$project->cycle->name : '' }}</option>
               @endforeach
             </select>
           </div>
           <div class="col-md-4 col-xl-2">
-            <label class="form-label">المنطقة</label>
+            <label class="form-label">{{ __('relief.areas') }}</label>
             <select class="form-select" name="area_id">
-              <option value="">الكل</option>
+              <option value="">{{ __('common.all') }}</option>
               @foreach ($areas as $area)
                 <option value="{{ $area->id }}" @selected(($filters['area_id'] ?? null) == $area->id)>{{ $area->name }}</option>
               @endforeach
             </select>
           </div>
           <div class="col-md-4 col-xl-2">
-            <label class="form-label">حالة المشروع</label>
+            <label class="form-label">{{ __('relief.project_status') }}</label>
             <select class="form-select" name="project_status">
-              <option value="">الكل</option>
+              <option value="">{{ __('common.all') }}</option>
               @foreach ($projectStatusLabels as $status => $label)
-                <option value="{{ $status }}" @selected(($filters['project_status'] ?? null) === $status)>{{ $label }}</option>
+                <option value="{{ $status }}" @selected(($filters['project_status'] ?? null) === $status)>
+                  {{ __('relief.project_statuses.' . $status, [], null) !== 'relief.project_statuses.' . $status ? __('relief.project_statuses.' . $status) : $label }}
+                </option>
               @endforeach
             </select>
           </div>
           <div class="col-md-4 col-xl-1">
-            <label class="form-label">من</label>
+            <label class="form-label">{{ app()->getLocale() === 'ar' ? 'من' : 'From' }}</label>
             <input type="date" class="form-control" name="date_from" value="{{ $filters['date_from'] ?? '' }}">
           </div>
           <div class="col-md-4 col-xl-1">
-            <label class="form-label">إلى</label>
+            <label class="form-label">{{ app()->getLocale() === 'ar' ? 'إلى' : 'To' }}</label>
             <input type="date" class="form-control" name="date_to" value="{{ $filters['date_to'] ?? '' }}">
           </div>
           <div class="col-12 d-flex flex-wrap gap-2 mt-3 pt-3" style="border-top: 1px solid rgba(226, 232, 240, 0.8);">
             <button type="submit" class="btn d-flex align-items-center justify-content-center gap-2" style="background-color: #447ef2; color: #ffffff; border: none; border-radius: 8px; font-weight: 600; box-shadow: 0 4px 10px rgba(68, 126, 242, 0.25); padding: 0.6rem 1.6rem; transition: all 0.2s ease;">
-              <i class="ti ti-filter fs-5"></i>تطبيق الفلاتر
+              <i class="ti ti-filter fs-5"></i>{{ __('common.search') }}
             </button>
             <a href="{{ route('relief.reports.index') }}" class="btn d-flex align-items-center justify-content-center gap-2" style="background-color: rgba(141, 155, 170, 0.1); color: #8d9baa; border: none; border-radius: 8px; font-weight: 600; padding: 0.6rem 1.6rem; transition: all 0.2s ease;">
-              <i class="ti ti-refresh fs-5"></i>إعادة تعيين
+              <i class="ti ti-refresh fs-5"></i>{{ __('common.reset') }}
             </a>
           </div>
         </form>
@@ -81,14 +83,18 @@
     </div>
   </div>
 
-  @foreach ([
-    ['label' => 'المستفيدون', 'sub' => 'إجمالي المستفيدين', 'value' => $summary['beneficiaries'], 'icon' => 'ti ti-id', 'color' => 'primary'],
-    ['label' => 'المنسبون', 'sub' => 'مسجلون في المشاريع', 'value' => $summary['assigned_beneficiaries'], 'icon' => 'ti ti-users-plus', 'color' => 'info'],
-    ['label' => 'المسلَّم لهم', 'sub' => 'استلموا المساعدة فعلياً', 'value' => $summary['delivered_beneficiaries'], 'icon' => 'ti ti-truck-delivery', 'color' => 'success'],
-    ['label' => 'سجلات التسليم', 'sub' => 'إجمالي حركات التسليم', 'value' => $summary['delivery_records'], 'icon' => 'ti ti-history', 'color' => 'warning'],
-    ['label' => 'المشاريع المفتوحة', 'sub' => 'مشاريع قيد التنفيذ', 'value' => $summary['open_projects'], 'icon' => 'ti ti-lock-open', 'color' => 'success'],
-    ['label' => 'المشاريع المغلقة', 'sub' => 'مشاريع منتهية', 'value' => $summary['closed_projects'], 'icon' => 'ti ti-lock', 'color' => 'danger'],
-  ] as $card)
+  @php
+    $cards = [
+      ['label' => app()->getLocale() === 'ar' ? 'المستفيدون' : 'Beneficiaries', 'sub' => app()->getLocale() === 'ar' ? 'إجمالي المستفيدين' : 'Total in census', 'value' => $summary['beneficiaries'], 'icon' => 'ti ti-id', 'color' => 'primary'],
+      ['label' => app()->getLocale() === 'ar' ? 'المنسبون' : 'Assigned', 'sub' => app()->getLocale() === 'ar' ? 'مسجلون في المشاريع' : 'Project quotas', 'value' => $summary['assigned_beneficiaries'], 'icon' => 'ti ti-users-plus', 'color' => 'info'],
+      ['label' => app()->getLocale() === 'ar' ? 'المسلَّم لهم' : 'Delivered', 'sub' => app()->getLocale() === 'ar' ? 'استلموا المساعدة فعلياً' : 'Delivered count', 'value' => $summary['delivered_beneficiaries'], 'icon' => 'ti ti-truck-delivery', 'color' => 'success'],
+      ['label' => app()->getLocale() === 'ar' ? 'سجلات التسليم' : 'Delivery Logs', 'sub' => app()->getLocale() === 'ar' ? 'إجمالي حركات التسليم' : 'Total deliveries', 'value' => $summary['delivery_records'], 'icon' => 'ti ti-history', 'color' => 'warning'],
+      ['label' => app()->getLocale() === 'ar' ? 'المشاريع المفتوحة' : 'Open Projects', 'sub' => app()->getLocale() === 'ar' ? 'مشاريع قيد التنفيذ' : 'Active projects', 'value' => $summary['open_projects'], 'icon' => 'ti ti-lock-open', 'color' => 'success'],
+      ['label' => app()->getLocale() === 'ar' ? 'المشاريع المغلقة' : 'Closed Projects', 'sub' => app()->getLocale() === 'ar' ? 'مشاريع منتهية' : 'Completed projects', 'value' => $summary['closed_projects'], 'icon' => 'ti ti-lock', 'color' => 'danger'],
+    ];
+  @endphp
+
+  @foreach ($cards as $card)
     <div class="col-md-6 col-xl-4">
       <div class="premium-stat-card border-0 h-100" style="background: #ffffff; border-radius: 12px; padding: 1.25rem; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03); border: 1px solid rgba(226, 232, 240, 0.9);">
         <div class="d-flex justify-content-between align-items-center">
@@ -115,13 +121,17 @@
             <i class="ti ti-chart-pie text-primary" style="font-size: 1.8rem;"></i>
           </div>
           <div>
-            <h5 class="fw-bolder text-dark mb-1" style="font-size: 1.2rem;">مؤشر الإنجاز العام</h5>
-            <p class="mb-0 text-secondary" style="font-size: 0.95rem;">نسبة المستفيدين الذين تم تسليمهم فعليًا من إجمالي المنسبين.</p>
+            <h5 class="fw-bolder text-dark mb-1" style="font-size: 1.2rem;">{{ app()->getLocale() === 'ar' ? 'مؤشر الإنجاز العام' : 'Overall Delivery Fulfillment' }}</h5>
+            <p class="mb-0 text-secondary" style="font-size: 0.95rem;">
+              {{ app()->getLocale() === 'ar' ? 'نسبة المستفيدين الذين تم تسليمهم فعليًا من إجمالي المنسبين.' : 'Percentage of delivered beneficiaries out of total assigned quotas.' }}
+            </p>
           </div>
         </div>
         <div class="text-lg-end">
           <h2 class="fw-bolder text-primary mb-0" style="font-size: 2rem;">{{ $summary['delivery_rate'] }}%</h2>
-          <small class="fw-medium text-muted" style="font-size: 0.85rem;"><span class="text-dark">{{ number_format($summary['delivered_beneficiaries']) }}</span> تم تسليمهم من أصل <span class="text-dark">{{ number_format($summary['assigned_beneficiaries']) }}</span></small>
+          <small class="fw-medium text-muted" style="font-size: 0.85rem;">
+            <span class="text-dark">{{ number_format($summary['delivered_beneficiaries']) }}</span> {{ app()->getLocale() === 'ar' ? 'تم تسليمهم من أصل' : 'delivered out of' }} <span class="text-dark">{{ number_format($summary['assigned_beneficiaries']) }}</span>
+          </small>
         </div>
       </div>
       <div class="progress mt-4" style="height: 14px; background-color: rgba(68, 126, 242, 0.1); border-radius: 50px; overflow: hidden;">
@@ -138,8 +148,8 @@
             <i class="ti ti-chart-bar fs-4 text-primary"></i>
           </div>
           <div>
-            <h5 class="fw-bold mb-1 text-dark">مقارنة المشاريع</h5>
-            <small class="text-muted">مقارنة بين إجمالي الحصص وما تم تسليمه فعلياً.</small>
+            <h5 class="fw-bold mb-1 text-dark">{{ app()->getLocale() === 'ar' ? 'مقارنة المشاريع' : 'Project Quota vs Delivery' }}</h5>
+            <small class="text-muted">{{ app()->getLocale() === 'ar' ? 'مقارنة بين إجمالي الحصص وما تم تسليمه فعلياً.' : 'Comparison between assigned quotas and completed deliveries.' }}</small>
           </div>
         </div>
       </div>
@@ -157,8 +167,8 @@
             <i class="ti ti-chart-pie fs-4 text-warning"></i>
           </div>
           <div>
-            <h5 class="fw-bold mb-1 text-dark">نسب الإنجاز</h5>
-            <small class="text-muted">التوزيع الجغرافي لعمليات التسليم.</small>
+            <h5 class="fw-bold mb-1 text-dark">{{ app()->getLocale() === 'ar' ? 'نسب الإنجاز' : 'Fulfillment by Area' }}</h5>
+            <small class="text-muted">{{ app()->getLocale() === 'ar' ? 'التوزيع الجغرافي لعمليات التسليم.' : 'Geographic fulfillment rates by area.' }}</small>
           </div>
         </div>
       </div>
@@ -176,8 +186,8 @@
             <i class="ti ti-chart-line fs-4 text-success"></i>
           </div>
           <div>
-            <h5 class="fw-bold mb-1 text-dark">الحركة الزمنية للتسليم</h5>
-            <small class="text-muted">تحليل زمني لتدفق عمليات التسليم والمستفيدين بمرور الوقت.</small>
+            <h5 class="fw-bold mb-1 text-dark">{{ app()->getLocale() === 'ar' ? 'الحركة الزمنية للتسليم' : 'Delivery Timeline Flow' }}</h5>
+            <small class="text-muted">{{ app()->getLocale() === 'ar' ? 'تحليل زمني لتدفق عمليات التسليم والمستفيدين بمرور الوقت.' : 'Temporal progression of daily aid disbursements.' }}</small>
           </div>
         </div>
       </div>
@@ -195,38 +205,38 @@
             <i class="ti ti-briefcase fs-4 text-primary"></i>
           </div>
           <div>
-            <h5 class="fw-bold mb-0">أداء المشاريع</h5>
-            <small class="text-muted">تتبع حالة كل مشروع من حيث التنسيب، التسليم، والإغلاق.</small>
+            <h5 class="fw-bold mb-0">{{ app()->getLocale() === 'ar' ? 'أداء المشاريع' : 'Project Performance Overview' }}</h5>
+            <small class="text-muted">{{ app()->getLocale() === 'ar' ? 'تتبع حالة كل مشروع من حيث التنسيب، التسليم، والإغلاق.' : 'Track assignment, delivery, and closure details per project.' }}</small>
           </div>
         </div>
       </div>
       <div class="table-responsive">
-        <table class="table massar-premium-table massar-datatable" data-page-length="10" data-exportable="true" data-search-placeholder="ابحث في أداء المشاريع">
+        <table class="table massar-premium-table massar-datatable" data-page-length="10" data-exportable="true" data-search-placeholder="{{ app()->getLocale() === 'ar' ? 'ابحث في أداء المشاريع' : 'Search projects performance' }}">
           <thead>
             <tr>
-              <th><span class="th-content">المشروع</span></th>
-              <th><span class="th-content">الدورة</span></th>
-              <th><span class="th-content">الحالة</span></th>
-              <th><span class="th-content">المنسبون</span></th>
-              <th><span class="th-content">المسلَّم لهم</span></th>
-              <th><span class="th-content">المتبقي</span></th>
-              <th><span class="th-content">نسبة الإنجاز</span></th>
-              <th><span class="th-content">تفاصيل الإغلاق</span></th>
-              <th class="no-sort"><span class="th-content">التقرير</span></th>
+              <th><span class="th-content">{{ __('relief.project') }}</span></th>
+              <th><span class="th-content">{{ __('relief.cycle') }}</span></th>
+              <th><span class="th-content">{{ __('common.status') }}</span></th>
+              <th><span class="th-content">{{ app()->getLocale() === 'ar' ? 'المنسبون' : 'Assigned' }}</span></th>
+              <th><span class="th-content">{{ app()->getLocale() === 'ar' ? 'المسلَّم لهم' : 'Delivered' }}</span></th>
+              <th><span class="th-content">{{ app()->getLocale() === 'ar' ? 'المتبقي' : 'Remaining' }}</span></th>
+              <th><span class="th-content">{{ app()->getLocale() === 'ar' ? 'نسبة الإنجاز' : 'Fulfillment' }}</span></th>
+              <th><span class="th-content">{{ app()->getLocale() === 'ar' ? 'تفاصيل الإغلاق' : 'Closure Info' }}</span></th>
+              <th class="no-sort"><span class="th-content">{{ app()->getLocale() === 'ar' ? 'التقرير' : 'Report' }}</span></th>
             </tr>
           </thead>
           <tbody>
             @forelse ($project_performance as $project)
               <tr>
-                <td>{{ $project->name }}</td>
-                <td>{{ $project->cycle?->name ?? '-' }}</td>
+                <td><span class="fw-bold text-dark">{{ $project->name }}</span></td>
+                <td><span class="text-secondary">{{ $project->cycle?->name ?? '-' }}</span></td>
                 <td>
                   <span class="badge {{ $project->status === 'closed' ? 'bg-label-danger' : 'bg-label-success' }}">
-                    {{ $projectStatusLabels[$project->status] ?? $project->status }}
+                    {{ __('relief.project_statuses.' . $project->status, [], null) !== 'relief.project_statuses.' . $project->status ? __('relief.project_statuses.' . $project->status) : ($projectStatusLabels[$project->status] ?? $project->status) }}
                   </span>
                 </td>
                 <td>{{ number_format($project->assigned_count) }}</td>
-                <td>{{ number_format($project->delivered_count) }}</td>
+                <td><span class="fw-semibold text-success">{{ number_format($project->delivered_count) }}</span></td>
                 <td>{{ number_format($project->remaining_count) }}</td>
                 <td>
                   <div class="d-flex align-items-center gap-2">
@@ -239,23 +249,23 @@
                 <td>
                   @if ($project->status === 'closed')
                     <div class="small">
-                      <div>{{ $project->closed_reason === 'manual' ? 'إغلاق يدوي' : 'إغلاق تلقائي' }}</div>
-                      <div class="text-muted">{{ optional($project->closed_at)->format('Y-m-d H:i') ?? '-' }}</div>
-                      <div class="text-muted">{{ $project->closer?->name ?? 'النظام' }}</div>
+                      <div>{{ $project->closed_reason === 'manual' ? (app()->getLocale() === 'ar' ? 'إغلاق يدوي' : 'Manual Close') : (app()->getLocale() === 'ar' ? 'إغلاق تلقائي' : 'Auto Close') }}</div>
+                      <div class="text-muted" dir="ltr">{{ optional($project->closed_at)->format('Y-m-d H:i') ?? '-' }}</div>
+                      <div class="text-muted">{{ $project->closer?->name ?? (app()->getLocale() === 'ar' ? 'النظام' : 'System') }}</div>
                     </div>
                   @else
-                    <span class="text-muted">نشط</span>
+                    <span class="badge bg-label-success">{{ app()->getLocale() === 'ar' ? 'نشط' : 'Active' }}</span>
                   @endif
                 </td>
                 <td>
-                  <a href="{{ route('relief.reports.project', $project) }}" class="btn btn-sm btn-icon btn-text-secondary waves-effect waves-light rounded-pill" data-bs-toggle="tooltip" title="تقرير المشروع">
+                  <a href="{{ route('relief.reports.project', $project) }}" class="btn btn-sm btn-icon btn-text-secondary waves-effect waves-light rounded-pill" data-bs-toggle="tooltip" title="{{ app()->getLocale() === 'ar' ? 'تقرير المشروع' : 'Project Detail Report' }}">
                     <i class="ti ti-chart-bar"></i>
                   </a>
                 </td>
               </tr>
             @empty
               <tr>
-                <td colspan="9" class="text-center py-4">لا توجد نتائج مطابقة للفلاتر الحالية.</td>
+                <td colspan="9" class="text-center py-4">{{ app()->getLocale() === 'ar' ? 'لا توجد نتائج مطابقة للفلاتر الحالية.' : 'No data matching filters.' }}</td>
               </tr>
             @endforelse
           </tbody>
@@ -272,30 +282,30 @@
             <i class="ti ti-user-check fs-4 text-info"></i>
           </div>
           <div>
-            <h5 class="fw-bold mb-0">التسليم حسب الموظف</h5>
-            <small class="text-muted">يبين من قام بعمليات التسليم الفعلية خلال الفترة المحددة.</small>
+            <h5 class="fw-bold mb-0">{{ app()->getLocale() === 'ar' ? 'التسليم حسب الموظف' : 'Deliveries by Staff Member' }}</h5>
+            <small class="text-muted">{{ app()->getLocale() === 'ar' ? 'يبين من قام بعمليات التسليم الفعلية خلال الفترة المحددة.' : 'Personnel who processed handovers during period.' }}</small>
           </div>
         </div>
       </div>
       <div class="table-responsive">
-        <table class="table massar-premium-table massar-datatable" data-page-length="10" data-exportable="true" data-search-placeholder="ابحث في الموظفين">
+        <table class="table massar-premium-table massar-datatable" data-page-length="10" data-exportable="true" data-search-placeholder="{{ app()->getLocale() === 'ar' ? 'ابحث في الموظفين' : 'Search staff' }}">
           <thead>
             <tr>
-              <th><span class="th-content">الموظف</span></th>
-              <th><span class="th-content">عدد المستفيدين</span></th>
-              <th><span class="th-content">عدد عمليات التسليم</span></th>
+              <th><span class="th-content">{{ app()->getLocale() === 'ar' ? 'الموظف' : 'Staff Member' }}</span></th>
+              <th><span class="th-content">{{ app()->getLocale() === 'ar' ? 'عدد المستفيدين' : 'Beneficiaries Served' }}</span></th>
+              <th><span class="th-content">{{ app()->getLocale() === 'ar' ? 'عدد عمليات التسليم' : 'Delivery Transactions' }}</span></th>
             </tr>
           </thead>
           <tbody>
             @forelse ($delivery_by_user as $row)
               <tr>
-                <td>{{ $row->user_name }}</td>
+                <td><span class="fw-bold text-dark">{{ $row->user_name }}</span></td>
                 <td>{{ number_format($row->beneficiaries_count) }}</td>
-                <td>{{ number_format($row->deliveries_count) }}</td>
+                <td><span class="fw-semibold text-primary">{{ number_format($row->deliveries_count) }}</span></td>
               </tr>
             @empty
               <tr>
-                <td colspan="3" class="text-center py-4">لا توجد بيانات تسليم حسب الموظف ضمن الفلاتر الحالية.</td>
+                <td colspan="3" class="text-center py-4">{{ app()->getLocale() === 'ar' ? 'لا توجد بيانات تسليم حسب الموظف ضمن الفلاتر الحالية.' : 'No staff delivery data available.' }}</td>
               </tr>
             @endforelse
           </tbody>
@@ -312,32 +322,32 @@
             <i class="ti ti-clock fs-4 text-success"></i>
           </div>
           <div>
-            <h5 class="fw-bold mb-0">آخر عمليات التسليم</h5>
-            <small class="text-muted">آخر 10 عمليات تسليم ضمن نطاق الفلاتر الحالية.</small>
+            <h5 class="fw-bold mb-0">{{ app()->getLocale() === 'ar' ? 'آخر عمليات التسليم' : 'Recent Delivery Audit Log' }}</h5>
+            <small class="text-muted">{{ app()->getLocale() === 'ar' ? 'آخر 10 عمليات تسليم ضمن نطاق الفلاتر الحالية.' : 'Latest 10 deliveries recorded in scope.' }}</small>
           </div>
         </div>
       </div>
       <div class="table-responsive">
-        <table class="table massar-premium-table massar-datatable" data-page-length="10" data-search-placeholder="ابحث في التسليمات">
+        <table class="table massar-premium-table massar-datatable" data-page-length="10" data-search-placeholder="{{ app()->getLocale() === 'ar' ? 'ابحث في التسليمات' : 'Search deliveries' }}">
           <thead>
             <tr>
-              <th><span class="th-content">المستفيد</span></th>
-              <th><span class="th-content">المشروع</span></th>
-              <th><span class="th-content">المنطقة</span></th>
-              <th><span class="th-content">وقت التسليم</span></th>
+              <th><span class="th-content">{{ __('relief.beneficiary') }}</span></th>
+              <th><span class="th-content">{{ __('relief.project') }}</span></th>
+              <th><span class="th-content">{{ __('relief.areas') }}</span></th>
+              <th><span class="th-content">{{ app()->getLocale() === 'ar' ? 'وقت التسليم' : 'Delivered At' }}</span></th>
             </tr>
           </thead>
           <tbody>
             @forelse ($recent_deliveries as $delivery)
               <tr>
-                <td>{{ $delivery->person?->full_name ?? '-' }}</td>
+                <td><span class="fw-bold text-dark">{{ $delivery->person?->full_name ?? '-' }}</span></td>
                 <td>{{ $delivery->project?->name ?? '-' }}</td>
                 <td>{{ $delivery->person?->area?->name ?? '-' }}</td>
-                <td>{{ optional($delivery->delivered_at)->format('Y-m-d H:i') ?? '-' }}</td>
+                <td><span class="text-muted" dir="ltr">{{ optional($delivery->delivered_at)->format('Y-m-d H:i') ?? '-' }}</span></td>
               </tr>
             @empty
               <tr>
-                <td colspan="4" class="text-center py-4">لا توجد عمليات تسليم مطابقة للفلاتر الحالية.</td>
+                <td colspan="4" class="text-center py-4">{{ app()->getLocale() === 'ar' ? 'لا توجد عمليات تسليم مطابقة للفلاتر الحالية.' : 'No delivery transactions found.' }}</td>
               </tr>
             @endforelse
           </tbody>
@@ -354,34 +364,34 @@
             <i class="ti ti-map-pin fs-4 text-warning"></i>
           </div>
           <div>
-            <h5 class="fw-bold mb-0">تفصيل المناطق</h5>
-            <small class="text-muted">يوضح العلاقة بين التنسيب والتسليم حسب المنطقة.</small>
+            <h5 class="fw-bold mb-0">{{ app()->getLocale() === 'ar' ? 'تفصيل المناطق' : 'Area Distribution Breakdown' }}</h5>
+            <small class="text-muted">{{ app()->getLocale() === 'ar' ? 'يوضح العلاقة بين التنسيب والتسليم حسب المنطقة.' : 'Correlates assignment vs completed deliveries by geographic area.' }}</small>
           </div>
         </div>
       </div>
       <div class="table-responsive">
-        <table class="table massar-premium-table massar-datatable" data-page-length="10" data-exportable="true" data-search-placeholder="ابحث في المناطق">
+        <table class="table massar-premium-table massar-datatable" data-page-length="10" data-exportable="true" data-search-placeholder="{{ app()->getLocale() === 'ar' ? 'ابحث في المناطق' : 'Search areas' }}">
           <thead>
             <tr>
-              <th><span class="th-content">المنطقة</span></th>
-              <th><span class="th-content">المنسبون</span></th>
-              <th><span class="th-content">المسلَّم لهم</span></th>
-              <th><span class="th-content">المتبقي</span></th>
-              <th><span class="th-content">نسبة الإنجاز</span></th>
+              <th><span class="th-content">{{ __('relief.areas') }}</span></th>
+              <th><span class="th-content">{{ app()->getLocale() === 'ar' ? 'المنسبون' : 'Assigned' }}</span></th>
+              <th><span class="th-content">{{ app()->getLocale() === 'ar' ? 'المسلَّم لهم' : 'Delivered' }}</span></th>
+              <th><span class="th-content">{{ app()->getLocale() === 'ar' ? 'المتبقي' : 'Remaining' }}</span></th>
+              <th><span class="th-content">{{ app()->getLocale() === 'ar' ? 'نسبة الإنجاز' : 'Fulfillment' }}</span></th>
             </tr>
           </thead>
           <tbody>
             @forelse ($area_breakdown as $area)
               <tr>
-                <td>{{ $area->name }}</td>
+                <td><span class="fw-bold text-dark">{{ $area->name }}</span></td>
                 <td>{{ number_format($area->assigned_count) }}</td>
-                <td>{{ number_format($area->delivered_count) }}</td>
+                <td><span class="fw-semibold text-success">{{ number_format($area->delivered_count) }}</span></td>
                 <td>{{ number_format($area->remaining_count) }}</td>
-                <td>{{ $area->delivery_rate }}%</td>
+                <td><span class="badge bg-label-info">{{ $area->delivery_rate }}%</span></td>
               </tr>
             @empty
               <tr>
-                <td colspan="5" class="text-center py-4">لا توجد بيانات مناطق ضمن الفلاتر الحالية.</td>
+                <td colspan="5" class="text-center py-4">{{ app()->getLocale() === 'ar' ? 'لا توجد بيانات مناطق ضمن الفلاتر الحالية.' : 'No area distribution data available.' }}</td>
               </tr>
             @endforelse
           </tbody>
@@ -394,7 +404,6 @@
 
 @push('styles')
 <style>
-  /* تحسين الفلاتر وتوحيد هويتها */
   #reports-filter-form .form-label {
       font-weight: 600;
       color: #334155;
@@ -423,6 +432,7 @@
   <script src="{{ asset('assets/vendor/libs/apex-charts/apexcharts.js') }}"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
+      const isAr = @json(app()->getLocale() === 'ar');
       const projectChartEl = document.querySelector('#projects-performance-chart');
       const areaChartEl = document.querySelector('#areas-delivery-chart');
       const projectLabels = @json($charts['projects']['labels']);
@@ -435,8 +445,8 @@
         new ApexCharts(projectChartEl, {
           chart: { type: 'bar', height: 360, toolbar: { show: false }, fontFamily: 'inherit' },
           series: [
-            { name: 'المنسبون', data: projectAssigned },
-            { name: 'المسلَّم لهم', data: projectDelivered }
+            { name: isAr ? 'المنسبون' : 'Assigned', data: projectAssigned },
+            { name: isAr ? 'المسلَّم لهم' : 'Delivered', data: projectDelivered }
           ],
           colors: ['#16b1ff', '#71dd37'],
           plotOptions: { bar: { horizontal: false, columnWidth: '42%', borderRadius: 6 } },
@@ -462,7 +472,7 @@
                 value: { formatter: value => value + '%' },
                 total: {
                   show: true,
-                  label: 'المتوسط',
+                  label: isAr ? 'المتوسط' : 'Average',
                   formatter: function () {
                     if (!areaRates.length) return '0%';
                     const total = areaRates.reduce((sum, value) => sum + Number(value), 0);
@@ -483,7 +493,7 @@
       if (timelineEl && timelineLabels.length) {
         new ApexCharts(timelineEl, {
           chart: { type: 'line', height: 320, toolbar: { show: false }, fontFamily: 'inherit' },
-          series: [{ name: 'عمليات التسليم', data: timelineCounts }],
+          series: [{ name: isAr ? 'عمليات التسليم' : 'Deliveries', data: timelineCounts }],
           colors: ['#7367f0'],
           stroke: { curve: 'smooth', width: 3 },
           markers: { size: 4 },

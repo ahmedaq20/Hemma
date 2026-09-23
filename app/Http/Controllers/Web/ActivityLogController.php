@@ -86,18 +86,20 @@ class ActivityLogController extends Controller
         $oldValues = e(json_encode($log->old_values ?? [], JSON_UNESCAPED_UNICODE));
         $newValues = e(json_encode($log->new_values ?? [], JSON_UNESCAPED_UNICODE));
         $userAgent = e($log->user_agent ?? '-');
+        $systemText = e(__('dashboard.activity_logs.system'));
+        $detailsText = e(__('common.details'));
 
         return [
             'id' => $log->id,
             'created_at' => e($log->created_at?->format('Y-m-d H:i:s')),
-            'user' => e($log->user?->name ?? 'النظام'),
+            'user' => e($log->user?->name ?? $systemText),
             'action' => '<code>'.e($log->action).'</code>',
             'model_type' => e(class_basename($log->model_type)),
             'model_id' => e($log->model_id ?? '-'),
             'ip' => e($log->ip ?? '-'),
             'details' => <<<HTML
                 <button type="button" class="btn btn-sm rounded-2 d-flex align-items-center justify-content-center gap-1 px-3 mx-auto" style="background-color: rgba(68, 126, 242, 0.1); color: #447ef2; border: none; font-weight: 600;" data-log-details-btn data-log-id="{$log->id}" data-old-values="{$oldValues}" data-new-values="{$newValues}" data-user-agent="{$userAgent}">
-                  <i class="ti ti-eye fs-6"></i> <span>تفاصيل</span>
+                  <i class="ti ti-eye fs-6"></i> <span>{$detailsText}</span>
                 </button>
             HTML,
         ];

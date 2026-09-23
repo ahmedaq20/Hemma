@@ -1,14 +1,16 @@
 @extends('layouts.app')
 
-@php($pageTitle = 'حضور الطلاب')
+@php($pageTitle = __('sidebar.student_attendance'))
 
 @section('content')
 
 <!-- Page Header -->
 <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between mb-4 gap-3">
   <div>
-    <h4 class="fw-bolder text-dark mb-1" style="font-size: 1.4rem; letter-spacing: -0.5px;">تسجيل الحضور</h4>
-    <p class="text-secondary mb-0" style="font-size: 0.95rem;">تتبع وتسجيل الحضور والغياب اليومي للطلاب.</p>
+    <h4 class="fw-bolder text-dark mb-1" style="font-size: 1.4rem; letter-spacing: -0.5px;">{{ __('sidebar.student_attendance') }}</h4>
+    <p class="text-secondary mb-0" style="font-size: 0.95rem;">
+      {{ app()->getLocale() === 'ar' ? 'تتبع وتسجيل الحضور والغياب اليومي للطلاب.' : 'Track and record daily student attendance and absenteeism.' }}
+    </p>
   </div>
 </div>
 
@@ -17,44 +19,44 @@
   <div class="card-body p-4">
     <div class="d-flex align-items-center gap-2 mb-3">
       <i class="ti ti-filter text-primary fs-4"></i>
-      <h6 class="fw-bold text-dark mb-0">تحديد الصف واليوم</h6>
+      <h6 class="fw-bold text-dark mb-0">{{ app()->getLocale() === 'ar' ? 'تحديد الصف واليوم' : 'Select Classroom & Date' }}</h6>
     </div>
     <form method="GET" action="{{ route('education.attendance.index') }}">
       <div class="row g-3 align-items-end">
         <div class="col-md-3">
-          <label class="form-label fw-bold text-dark mb-2">المدرسة</label>
+          <label class="form-label fw-bold text-dark mb-2">{{ __('education.schools') }}</label>
           <select class="form-select" name="school_id" id="attendance-school" style="border-radius: 8px; border: 1px solid #cbd5e1; background-color: #f8fafc; padding: 0.6rem 1rem;">
-            <option value="">-- اختر مدرسة --</option>
+            <option value="">{{ app()->getLocale() === 'ar' ? '-- اختر مدرسة --' : '-- Select School --' }}</option>
             @foreach ($schools as $school)
               <option value="{{ $school->id }}" @selected($selectedSchoolId === $school->id)>{{ $school->name }}</option>
             @endforeach
           </select>
         </div>
         <div class="col-md-3">
-          <label class="form-label fw-bold text-dark mb-2">الصف</label>
+          <label class="form-label fw-bold text-dark mb-2">{{ __('education.classrooms') }}</label>
           <select class="form-select" name="room_id" id="attendance-room" style="border-radius: 8px; border: 1px solid #cbd5e1; background-color: #f8fafc; padding: 0.6rem 1rem;">
-            <option value="">-- اختر صف --</option>
+            <option value="">{{ app()->getLocale() === 'ar' ? '-- اختر صف --' : '-- Select Classroom --' }}</option>
             @foreach ($rooms as $room)
               <option value="{{ $room->id }}" data-school-id="{{ $room->school_id }}" @selected($selectedRoomId === $room->id)>{{ $room->name }}</option>
             @endforeach
           </select>
         </div>
         <div class="col-md-3">
-          <label class="form-label fw-bold text-dark mb-2">الشعبة</label>
+          <label class="form-label fw-bold text-dark mb-2">{{ __('education.sections') }}</label>
           <select class="form-select" name="room_section_id" id="attendance-section" style="border-radius: 8px; border: 1px solid #cbd5e1; background-color: #f8fafc; padding: 0.6rem 1rem;">
-            <option value="">-- كل الشعب --</option>
+            <option value="">{{ app()->getLocale() === 'ar' ? '-- كل الشعب --' : '-- All Sections --' }}</option>
             @foreach ($sections as $section)
               <option value="{{ $section->id }}" data-room-id="{{ $section->room_id }}" @selected($selectedSectionId === $section->id)>{{ $section->name }}</option>
             @endforeach
           </select>
         </div>
         <div class="col-md-2">
-          <label class="form-label fw-bold text-dark mb-2">التاريخ</label>
+          <label class="form-label fw-bold text-dark mb-2">{{ __('common.date') }}</label>
           <input type="date" class="form-control" name="attendance_date" value="{{ $attendanceDate }}" style="border-radius: 8px; border: 1px solid #cbd5e1; background-color: #f8fafc; padding: 0.6rem 0.5rem;">
         </div>
         <div class="col-md-1 d-grid">
           <button class="btn d-flex align-items-center justify-content-center gap-2" type="submit" style="background-color: #447ef2; color: #ffffff; border: none; border-radius: 8px; font-weight: 600; padding: 0.6rem 1rem; transition: all 0.2s ease;">
-            <i class="ti ti-search fs-5"></i>عرض
+            <i class="ti ti-search fs-5"></i>{{ __('common.search') }}
           </button>
         </div>
       </div>
@@ -70,13 +72,13 @@
           <i class="ti ti-users fs-4 text-primary"></i>
         </div>
         <div>
-          <h5 class="fw-bold text-dark mb-1" style="font-size: 1.1rem;">قائمة الحضور</h5>
-          <small class="text-muted">تاريخ: <span class="fw-semibold text-primary" dir="ltr">{{ $attendanceDate }}</span></small>
+          <h5 class="fw-bold text-dark mb-1" style="font-size: 1.1rem;">{{ app()->getLocale() === 'ar' ? 'قائمة الحضور' : 'Attendance Sheet' }}</h5>
+          <small class="text-muted">{{ __('common.date') }}: <span class="fw-semibold text-primary" dir="ltr">{{ $attendanceDate }}</span></small>
         </div>
       </div>
       <div>
         <button form="attendance-form" class="btn d-flex align-items-center justify-content-center gap-2" type="submit" style="background-color: #28c76f; color: #ffffff; border: none; border-radius: 8px; font-weight: 600; box-shadow: 0 4px 10px rgba(40, 199, 111, 0.25); padding: 0.6rem 1.6rem; transition: all 0.2s ease;">
-          <i class="ti ti-device-floppy fs-5"></i> حفظ الحضور
+          <i class="ti ti-device-floppy fs-5"></i> {{ __('common.save_changes') }}
         </button>
       </div>
     </div>
@@ -89,14 +91,14 @@
         <input type="hidden" name="room_section_id" value="{{ $selectedSectionId }}">
 
         <div class="table-responsive">
-          <table class="table massar-premium-table border-top massar-datatable" data-page-length="25" data-search-placeholder="ابحث عن طالب">
+          <table class="table massar-premium-table border-top massar-datatable" data-page-length="25" data-search-placeholder="{{ app()->getLocale() === 'ar' ? 'ابحث عن طالب' : 'Search students' }}">
             <thead>
               <tr>
                 <th><span class="th-content">#</span></th>
-                <th><span class="th-content">رقم الهوية</span></th>
-                <th><span class="th-content">الاسم</span></th>
-                <th><span class="th-content">الحالة</span></th>
-                <th><span class="th-content">ملاحظة</span></th>
+                <th><span class="th-content">{{ __('education.id_number') }}</span></th>
+                <th><span class="th-content">{{ __('education.name_ar') }}</span></th>
+                <th><span class="th-content">{{ __('common.status') }}</span></th>
+                <th><span class="th-content">{{ __('common.notes') }}</span></th>
               </tr>
             </thead>
             <tbody>
@@ -111,13 +113,13 @@
                     <select class="form-select form-select-sm" name="students[{{ $index }}][status]" required style="border-radius: 8px; border: 1px solid #cbd5e1; background-color: #f8fafc;">
                       @foreach ($attendanceStatuses as $status)
                         <option value="{{ $status }}" @selected(($current?->status ?? 'present') === $status)>
-                          {{ $attendanceStatusLabels[$status] ?? $status }}
+                          {{ __('education.attendance_statuses.' . $status, [], null) !== 'education.attendance_statuses.' . $status ? __('education.attendance_statuses.' . $status) : ($attendanceStatusLabels[$status] ?? $status) }}
                         </option>
                       @endforeach
                     </select>
                   </td>
                   <td>
-                    <input type="text" class="form-control form-control-sm" name="students[{{ $index }}][notes]" value="{{ $current?->notes }}" style="border-radius: 8px; border: 1px solid #cbd5e1; background-color: #f8fafc;" placeholder="إضافة ملاحظة...">
+                    <input type="text" class="form-control form-control-sm" name="students[{{ $index }}][notes]" value="{{ $current?->notes }}" style="border-radius: 8px; border: 1px solid #cbd5e1; background-color: #f8fafc;" placeholder="{{ app()->getLocale() === 'ar' ? 'إضافة ملاحظة...' : 'Add note...' }}">
                   </td>
                 </tr>
               @endforeach
@@ -195,4 +197,3 @@
     })();
   </script>
 @endpush
-

@@ -1,14 +1,17 @@
 @extends('layouts.app')
-@php($accessLabel = \App\Support\AccessLabel::class)
 
-@php($pageTitle = 'الأدوار')
+@php
+  $accessLabel = \App\Support\AccessLabel::class;
+  $pageTitle = __('sidebar.roles');
+  $avatarColors = ['primary', 'success', 'info', 'warning', 'danger', 'secondary'];
+@endphp
 
 @section('content')
 <!-- Page Header -->
 <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between mb-4 gap-3">
   <div>
-    <h4 class="fw-bolder text-dark mb-1" style="font-size: 1.4rem; letter-spacing: -0.5px;">قائمة الأدوار</h4>
-    <p class="text-secondary mb-0" style="font-size: 0.95rem;">الأدوار تتحكم في صلاحيات الوصول لكل مستخدم داخل النظام.</p>
+    <h4 class="fw-bolder text-dark mb-1" style="font-size: 1.4rem; letter-spacing: -0.5px;">{{ __('users.roles_management') }}</h4>
+    <p class="text-secondary mb-0" style="font-size: 0.95rem;">{{ app()->getLocale() === 'ar' ? 'الأدوار تتحكم في صلاحيات الوصول لكل مستخدم داخل النظام.' : 'Roles control access permissions for each user within the system.' }}</p>
   </div>
 </div>
 <style>
@@ -25,7 +28,9 @@
   .luxury-corp-card::before {
       content: '';
       position: absolute;
-      top: 0; bottom: 0; right: 0; width: 4px;
+      top: 0; bottom: 0;
+      inset-inline-end: 0;
+      width: 4px;
       background: #10b981;
       transition: width 0.3s ease, background-color 0.3s ease;
       z-index: 2;
@@ -77,25 +82,23 @@
   }
 </style>
 
-  {{-- بطاقة إضافة دور جديد --}}
+{{-- بطاقة إضافة دور جديد --}}
 <div class="row mb-5">
   <div class="col-12">
     <div class="luxury-corp-card" style="--card-accent: #10b981;">
       <div class="row align-items-center p-2">
-        <!-- Content Column (Left side in RTL) -->
         <div class="col-sm-7 order-2">
           <div class="card-body text-center text-sm-end d-flex flex-column align-items-center align-items-sm-end justify-content-center h-100 pe-sm-5 py-5">
             <a href="{{ route('access.roles.create') }}" class="btn px-5 py-3 d-flex align-items-center gap-3 mb-4 text-nowrap add-new-role"
                     style="background-color: #447ef2; color: #ffffff !important; border: none !important; border-radius: 12px; font-weight: 700; font-size: 1.15rem; box-shadow: 0 8px 25px rgba(68, 126, 242, 0.3); width: fit-content;">
-              <span>إضافة دور جديد</span>
+              <span>{{ __('permission.role-create') }}</span>
               <i class="ti ti-plus fs-3"></i>
             </a>
             <p class="mb-0 text-secondary fw-bold" style="font-size: 1.25rem; max-width: 500px; line-height: 1.6;">
-              أضف دورًا جديدًا مع الصلاحيات المناسبة للتحكم في النظام.
+              {{ app()->getLocale() === 'ar' ? 'أضف دورًا جديدًا مع الصلاحيات المناسبة للتحكم في النظام.' : 'Add a new role with appropriate permissions to manage the system.' }}
             </p>
           </div>
         </div>
-        <!-- Image Column (Right side in RTL) -->
         <div class="col-sm-5 order-1 text-center text-sm-start">
           <img src="{{ asset('assets/img/illustrations/add-new-roles.png') }}"
                class="img-fluid" alt="add-role" style="max-height: 220px;">
@@ -106,23 +109,14 @@
 </div>
 
 <div class="row g-6">
-
-
-
   {{-- ── بطاقة لكل دور ── --}}
   @foreach ($roles as $role)
-    <?php
-      $avatarColors = ['primary','success','info','warning','danger','secondary'];
-    ?>
     <div class="col-xl-4 col-lg-6 col-md-6">
       <div class="luxury-corp-card h-100 d-flex flex-column" style="--card-accent: #3b82f6;">
         <div class="p-4 flex-grow-1">
           <!-- Header (Role Title & Icon) -->
           <div class="d-flex align-items-start justify-content-between mb-4">
             <div class="d-flex align-items-center gap-3">
-               <!-- <div class="luxury-icon-box" style="--icon-bg: #eff6ff; color: #2563eb;">
-                 <i class="ti ti-shield-lock fs-4"></i>
-               </div> -->
                <div>
                  <h5 class="mb-0 fw-bold text-dark" style="letter-spacing: -0.2px;">{{ $accessLabel::role($role->name) }}</h5>
                  <span class="text-secondary" style="font-size: 0.85rem;" dir="ltr">{{ $role->name }}</span>
@@ -132,13 +126,13 @@
 
           <!-- Users Info -->
           <div class="d-flex justify-content-between align-items-center mb-4 p-3 rounded-3" style="background-color: #f8fafc; border: 1px solid #e2e8f0;">
-            <span class="fw-semibold text-dark" style="font-size: 0.9rem;">إجمالي {{ $role->users->count() }} مستخدم</span>
+            <span class="fw-semibold text-dark" style="font-size: 0.9rem;">{{ app()->getLocale() === 'ar' ? "إجمالي {$role->users->count()} مستخدم" : "Total {$role->users->count()} users" }}</span>
             <ul class="list-unstyled d-flex align-items-center avatar-group mb-0">
               @forelse ($role->users->take(4) as $user)
-                <?php
+                @php
                   $ul = mb_strtoupper(mb_substr($user->name, 0, 1));
                   $uc = $avatarColors[crc32($user->name) % count($avatarColors)];
-                ?>
+                @endphp
                 <li class="avatar pull-up" data-bs-toggle="tooltip" data-bs-placement="top" title="{{ $user->name }}">
                   <span class="avatar-initial rounded-circle bg-label-{{ $uc }}">{{ $ul }}</span>
                 </li>
@@ -151,7 +145,7 @@
                 <li class="avatar">
                   <span class="avatar-initial rounded-circle pull-up bg-label-secondary"
                         data-bs-toggle="tooltip" data-bs-placement="top"
-                        title="{{ $role->users->count() - 4 }} آخرون">
+                        title="{{ $role->users->count() - 4 }} {{ app()->getLocale() === 'ar' ? 'آخرون' : 'others' }}">
                     +{{ $role->users->count() - 4 }}
                   </span>
                 </li>
@@ -170,7 +164,7 @@
               @endif
             </div>
           @else
-            <p class="text-muted" style="font-size: 0.85rem;">لا توجد صلاحيات معينة لهذا الدور.</p>
+            <p class="text-muted" style="font-size: 0.85rem;">{{ __('users.no_roles') }}</p>
           @endif
         </div>
 
@@ -182,9 +176,8 @@
            </div>
            
            <!-- Edit Button -->
-           <a href="{{ route('access.roles.edit', $role) }}" class="btn luxury-btn-edit px-4 py-2 d-flex align-items-center gap-2">
+           <a href="{{ route('access.roles.edit', $role) }}" class="btn luxury-btn-edit px-4 py-2 d-flex align-items-center gap-2" title="{{ __('common.edit') }}">
               <i class="ti ti-edit fs-5"></i>
-              <!-- <span>تعديل الدور</span> -->
            </a>
         </div>
       </div>

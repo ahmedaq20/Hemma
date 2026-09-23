@@ -15,6 +15,7 @@ use App\Http\Controllers\Web\KitchenController;
 use App\Http\Controllers\Web\KitchenOrderController;
 use App\Http\Controllers\Web\KitchenReportController;
 use App\Http\Controllers\Web\KitchenResourceController;
+use App\Http\Controllers\Web\LocaleController;
 use App\Http\Controllers\Web\MessageController;
 use App\Http\Controllers\Web\NotificationController;
 use App\Http\Controllers\Web\RoomController;
@@ -102,6 +103,8 @@ Route::get('/', function () {
 
     return view('welcome', compact('publicStats', 'areasMapData', 'homepageSections'));
 })->name('welcome');
+
+Route::get('/locale/{locale}', [LocaleController::class, 'switch'])->name('locale.switch');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');

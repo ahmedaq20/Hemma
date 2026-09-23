@@ -1,11 +1,11 @@
 @extends('layouts.app')
-@php($accessLabel = \App\Support\AccessLabel::class)
 
-@php(
+@php
+  $accessLabel = \App\Support\AccessLabel::class;
   $pageTitle = $role->exists 
-    ? 'تعديل الدور: ' . $accessLabel::role($role->name) 
-    : 'إضافة دور جديد'
-)
+    ? __('common.edit') . ' ' . __('sidebar.roles') . ': ' . $accessLabel::role($role->name) 
+    : __('permission.role-create');
+@endphp
 
 @section('content')
 <div class="row">
@@ -22,15 +22,15 @@
         {{-- ── Header ── --}}
         <div class="card-header p-4 d-flex justify-content-between align-items-center" style="border-bottom: 1px solid var(--ds-border, #e5eaf1) !important;">
           <div>
-            <h5 class="card-title fw-bolder mb-1" style="font-family: 'Cairo', sans-serif; font-size: 1.15rem; color: var(--ds-text, #0f172a);">
+            <h5 class="card-title fw-bolder mb-1" style="font-size: 1.15rem; color: var(--ds-text, #0f172a);">
               <i class="ti ti-shield-lock me-2 text-primary"></i>{{ $pageTitle }}
             </h5>
-            <p class="mb-0 small" style="font-size: 0.85rem; line-height: 1.5; font-family: 'Cairo', sans-serif; color: var(--ds-text-muted, #64748b);">
-              {{ $role->exists ? 'قم بتعديل الاسم البرمجي وإدارة الصلاحيات الممنوحة لهذا الدور الوظيفي' : 'أنشئ دوراً وظيفياً جديداً وحدد صلاحيات الوصول المناسبة له' }}
+            <p class="mb-0 small" style="font-size: 0.85rem; line-height: 1.5; color: var(--ds-text-muted, #64748b);">
+              {{ $role->exists ? (app()->getLocale() === 'ar' ? 'قم بتعديل الاسم البرمجي وإدارة الصلاحيات الممنوحة لهذا الدور الوظيفي' : 'Update internal role identifier and manage permissions granted to this role') : (app()->getLocale() === 'ar' ? 'أنشئ دوراً وظيفياً جديداً وحدد صلاحيات الوصول المناسبة له' : 'Create a new role and configure granted access permissions') }}
             </p>
           </div>
-          <a href="{{ route('access.roles.index') }}" class="btn btn-sm btn-label-secondary" style="font-family: 'Cairo', sans-serif; font-weight: 600;">
-            <i class="ti ti-arrow-right me-1"></i>العودة للأدوار
+          <a href="{{ route('access.roles.index') }}" class="btn btn-sm btn-label-secondary" style="font-weight: 600;">
+            <i class="ti {{ app()->getLocale() === 'ar' ? 'ti-arrow-right' : 'ti-arrow-left' }} me-1"></i>{{ __('common.back') }}
           </a>
         </div>
 
@@ -39,24 +39,24 @@
           {{-- ══════════ البيانات الأساسية ══════════ --}}
           <div class="row mb-5">
             <div class="col-md-8">
-              <label class="form-label fw-semibold" for="role-name-input" style="font-family: 'Cairo', sans-serif; color: var(--ds-text-soft, #334155); font-size: 0.95rem;">
-                المعرف الداخلي للدور (اسم برمجي فريد) <span class="text-danger">*</span>
+              <label class="form-label fw-semibold" for="role-name-input" style="color: var(--ds-text-soft, #334155); font-size: 0.95rem;">
+                {{ app()->getLocale() === 'ar' ? 'المعرف الداخلي للدور (اسم برمجي فريد)' : 'Role Identifier (Unique Machine Name)' }} <span class="text-danger">*</span>
               </label>
               <input class="form-control @error('name') is-invalid @enderror"
                      id="role-name-input" 
                      name="name"
                      value="{{ old('name', $role->name) }}"
-                     placeholder="مثال: relief-director"
+                     placeholder="e.g. relief-director"
                      required
                      dir="ltr"
                      style="font-family: monospace; font-size: 1rem; border-radius: 8px;" />
               @error('name')
                 <div class="invalid-feedback">{{ $message }}</div>
               @enderror
-              <small class="text-muted mt-1 d-block" style="font-family: 'Cairo', sans-serif; font-size: 0.8rem;">
-                أدخل اسمًا داخلياً بالإنجليزية والأحرف الصغيرة، يُستخدم للربط البرمجي.
+              <small class="text-muted mt-1 d-block" style="font-size: 0.8rem;">
+                {{ app()->getLocale() === 'ar' ? 'أدخل اسمًا داخلياً بالإنجليزية والأحرف الصغيرة، يُستخدم للربط البرمجي.' : 'Enter an internal lowercase English identifier used for system permission checks.' }}
                 @if ($role->exists)
-                  <br>الاسم الظاهر الحالي للنظام: <strong class="text-primary">{{ $accessLabel::role($role->name) }}</strong>
+                  <br>{{ app()->getLocale() === 'ar' ? 'الاسم الظاهر الحالي للنظام:' : 'Current Display Name:' }} <strong class="text-primary">{{ $accessLabel::role($role->name) }}</strong>
                 @endif
               </small>
             </div>
@@ -67,10 +67,12 @@
           {{-- ══════════ الصلاحيات والتحكم ══════════ --}}
           <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between mb-4 gap-3">
             <div>
-              <h6 class="fw-bold mb-1" style="font-family: 'Cairo', sans-serif; font-size: 1rem; color: var(--ds-text, #0f172a);">
-                <i class="ti ti-key text-primary me-1"></i>صلاحيات الوصول والتحكم
+              <h6 class="fw-bold mb-1" style="font-size: 1rem; color: var(--ds-text, #0f172a);">
+                <i class="ti ti-key text-primary me-1"></i>{{ app()->getLocale() === 'ar' ? 'صلاحيات الوصول والتحكم' : 'Access & Permissions' }}
               </h6>
-              <p class="mb-0 text-muted small" style="font-family: 'Cairo', sans-serif; font-size: 0.825rem;">حدد الصلاحيات المتاحة لهذا الدور الوظيفي، يمكنك تصفية الصلاحيات بالبحث الفوري أدناه.</p>
+              <p class="mb-0 text-muted small" style="font-size: 0.825rem;">
+                {{ app()->getLocale() === 'ar' ? 'حدد الصلاحيات المتاحة لهذا الدور الوظيفي، يمكنك تصفية الصلاحيات بالبحث الفوري أدناه.' : 'Select permissions granted to this role. Use the search bar below for quick filtering.' }}
+              </p>
             </div>
 
             {{-- خيار تحديد الكل --}}
@@ -81,14 +83,16 @@
                      data-target="role"
                      @checked($role->exists && $role->permissions->count() === $permissions->count() && $permissions->count() > 0)
                      style="width: 19px; height: 19px;">
-              <label class="form-check-label fw-bold cursor-pointer mb-0" for="selectAllPerms" style="font-family: 'Cairo', sans-serif; font-size: 0.9rem; color: var(--ds-text, #0f172a);">تحديد الكل</label>
+              <label class="form-check-label fw-bold cursor-pointer mb-0" for="selectAllPerms" style="font-size: 0.9rem; color: var(--ds-text, #0f172a);">
+                {{ app()->getLocale() === 'ar' ? 'تحديد الكل' : 'Select All' }}
+              </label>
             </div>
           </div>
 
           {{-- شريط البحث عن صلاحية --}}
           <div class="input-group mb-4" style="border-radius: 8px; overflow: hidden; border: 1px solid var(--ds-border, #e5eaf1); background: #ffffff;">
             <span class="input-group-text bg-white border-0"><i class="ti ti-search text-muted"></i></span>
-            <input type="text" id="permissionFilter" class="form-control border-0 ps-0" placeholder="ابحث بسرعة عن صلاحية معينة..." style="font-family: 'Cairo', sans-serif; font-size: 0.9rem; box-shadow: none !important;">
+            <input type="text" id="permissionFilter" class="form-control border-0 ps-0" placeholder="{{ app()->getLocale() === 'ar' ? 'ابحث بسرعة عن صلاحية معينة...' : 'Search permissions...' }}" style="font-size: 0.9rem; box-shadow: none !important;">
           </div>
 
           {{-- شبكة الصلاحيات --}}
@@ -113,10 +117,10 @@
                       {{-- Content --}}
                       <div class="w-100">
                         <div class="d-flex align-items-center justify-content-between mb-1 gap-2 flex-wrap">
-                          <span class="fw-bold text-heading" style="font-family: 'Cairo', sans-serif; font-size: 0.925rem; color: var(--ds-text, #0f172a);">{{ $accessLabel::permission($permission->name) }}</span>
+                          <span class="fw-bold text-heading" style="font-size: 0.925rem; color: var(--ds-text, #0f172a);">{{ $accessLabel::permission($permission->name) }}</span>
                           <span class="badge bg-label-secondary" style="font-size: 0.7rem; font-family: monospace;">{{ $permission->name }}</span>
                         </div>
-                        <p class="mb-0 text-muted small" style="font-size: 0.8rem; line-height: 1.4; font-family: 'Cairo', sans-serif; color: var(--ds-text-muted, #64748b);">{{ $accessLabel::permissionDescription($permission->name) }}</p>
+                        <p class="mb-0 text-muted small" style="font-size: 0.8rem; line-height: 1.4; color: var(--ds-text-muted, #64748b);">{{ $accessLabel::permissionDescription($permission->name) }}</p>
                       </div>
 
                     </div>
@@ -127,20 +131,20 @@
           </div>
 
           {{-- رسالة لا توجد نتائج للبحث --}}
-          <div id="noResultsMsg" class="text-center py-5 text-muted d-none" style="font-family: 'Cairo', sans-serif; font-size: 0.95rem;">
+          <div id="noResultsMsg" class="text-center py-5 text-muted d-none" style="font-size: 0.95rem;">
             <i class="ti ti-info-circle fs-2 d-block mb-2 text-secondary"></i>
-            عذراً، لم نجد صلاحيات تطابق كلمة البحث المدخلة.
+            {{ app()->getLocale() === 'ar' ? 'عذراً، لم نجد صلاحيات تطابق كلمة البحث المدخلة.' : 'Sorry, no permissions matched your search.' }}
           </div>
 
         </div>
 
         {{-- ── Footer ── --}}
         <div class="card-footer p-4 d-flex justify-content-between align-items-center gap-2" style="border-top: 1px solid var(--ds-border, #e5eaf1) !important;">
-          <a href="{{ route('access.roles.index') }}" class="btn btn-label-secondary px-4 py-2 border-0" style="border-radius: 10px; font-weight: 600; font-size: 0.9rem; min-width: 100px; font-family: 'Cairo', sans-serif;">
-            <i class="ti ti-x me-1"></i>إلغاء
+          <a href="{{ route('access.roles.index') }}" class="btn btn-label-secondary px-4 py-2 border-0" style="border-radius: 10px; font-weight: 600; font-size: 0.9rem; min-width: 100px;">
+            <i class="ti ti-x me-1"></i>{{ __('common.cancel') }}
           </a>
-          <button type="submit" class="btn px-4 py-2 border-0" style="border-radius: 10px; font-weight: 700; font-size: 0.9rem; min-width: 100px; transition: all 0.2s; font-family: 'Cairo', sans-serif; background: var(--ds-blue-600, #2563eb); color: #ffffff;">
-            <i class="ti ti-device-floppy me-1"></i>حفظ التغييرات
+          <button type="submit" class="btn px-4 py-2 border-0" style="border-radius: 10px; font-weight: 700; font-size: 0.9rem; min-width: 100px; transition: all 0.2s; background: var(--ds-blue-600, #2563eb); color: #ffffff;">
+            <i class="ti ti-device-floppy me-1"></i>{{ __('common.save_changes') }}
           </button>
         </div>
 
@@ -166,11 +170,9 @@ document.addEventListener('DOMContentLoaded', function () {
       const isChecked = this.checked;
       checkboxes.forEach(cb => {
         const wrapper = cb.closest('.permission-card-wrapper');
-        // قم بتعديل الصلاحيات الظاهرة فقط (لتفادي تحديد الصلاحيات المخفية بالبحث)
         if (wrapper && !wrapper.classList.contains('d-none')) {
           cb.checked = isChecked;
           
-          // تحديث المظهر بصرياً
           const card = cb.closest('.role-card');
           if (card) {
             if (isChecked) {
@@ -186,7 +188,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // مستمع التغيير الفردي لتلوين كرت الصلاحية
   checkboxes.forEach(chk => {
     chk.addEventListener('change', function() {
       const card = this.closest('.role-card');
@@ -200,7 +201,6 @@ document.addEventListener('DOMContentLoaded', function () {
         }
       }
       
-      // تحديث حالة زر "تحديد الكل"
       if (selectAll) {
         let allChecked = true;
         let someChecked = false;
@@ -222,7 +222,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  // البحث الفوري والتصفية الديناميكية للصلاحيات
   if (searchInput) {
     searchInput.addEventListener('input', function(e) {
       const term = e.target.value.toLowerCase().trim();
@@ -244,7 +243,6 @@ document.addEventListener('DOMContentLoaded', function () {
         noResultsMsg.classList.add('d-none');
       }
       
-      // إعادة حساب حالة "تحديد الكل" للصلاحيات المتبقية بعد التصفية
       if (selectAll) {
         let allChecked = true;
         let someChecked = false;

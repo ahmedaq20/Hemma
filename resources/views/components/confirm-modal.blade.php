@@ -9,13 +9,13 @@
         </div>
         
         <!-- Content -->
-        <h5 id="confirmModalTitle" class="fw-bolder mb-2" style="font-family: 'Cairo', sans-serif; font-size: 1.15rem; color: var(--ds-text);"></h5>
-        <p id="confirmModalText" class="text-muted mb-5" style="font-size: 0.9rem; line-height: 1.6; font-family: 'Cairo', sans-serif; color: var(--ds-text-muted);"></p>
+        <h5 id="confirmModalTitle" class="fw-bolder mb-2" style="font-size: 1.15rem; color: var(--ds-text);"></h5>
+        <p id="confirmModalText" class="text-muted mb-5" style="font-size: 0.9rem; line-height: 1.6; color: var(--ds-text-muted);"></p>
         
         <!-- Action Buttons -->
         <div class="d-flex align-items-center justify-content-center gap-3">
-          <button type="button" class="btn btn-label-secondary px-4 py-2 border-0" id="confirmModalCancelBtn" data-bs-dismiss="modal" style="border-radius: 10px; font-weight: 600; font-size: 0.9rem; min-width: 100px; font-family: 'Cairo', sans-serif;">إلغاء</button>
-          <button type="button" class="btn px-4 py-2" id="confirmModalSubmitBtn" style="border-radius: 10px; font-weight: 700; font-size: 0.9rem; min-width: 100px; transition: all 0.2s; font-family: 'Cairo', sans-serif;"></button>
+          <button type="button" class="btn btn-label-secondary px-4 py-2 border-0" id="confirmModalCancelBtn" data-bs-dismiss="modal" style="border-radius: 10px; font-weight: 600; font-size: 0.9rem; min-width: 100px;">{{ __('common.cancel') }}</button>
+          <button type="button" class="btn px-4 py-2" id="confirmModalSubmitBtn" style="border-radius: 10px; font-weight: 700; font-size: 0.9rem; min-width: 100px; transition: all 0.2s;">{{ __('common.confirm') }}</button>
         </div>
       </div>
     </div>
@@ -46,11 +46,11 @@ document.addEventListener('DOMContentLoaded', function() {
             currentResolve = resolve;
             
             // Set defaults
-            const title = options.title || 'تأكيد الإجراء';
-            const text = options.text || 'هل أنت متأكد من الاستمرار؟';
+            const title = options.title || '{{ __('common.confirm') }}';
+            const text = options.text || '{{ __('common.confirm_delete_msg') }}';
             const type = options.type || 'danger'; // danger, warning, success, info
-            const confirmText = options.confirmText || 'تأكيد';
-            const cancelText = options.cancelText || 'إلغاء';
+            const confirmText = options.confirmText || '{{ __('common.confirm') }}';
+            const cancelText = options.cancelText || '{{ __('common.cancel') }}';
             
             titleEl.textContent = title;
             textEl.textContent = text;
@@ -124,16 +124,16 @@ document.addEventListener('DOMContentLoaded', function() {
         e.stopImmediatePropagation();
         
         const text = element.getAttribute('data-confirm');
-        const title = element.getAttribute('data-confirm-title') || 'تأكيد الإجراء';
+        const title = element.getAttribute('data-confirm-title') || '{{ __('common.confirm') }}';
         const type = element.getAttribute('data-confirm-type') || 'warning';
-        const confirmText = element.getAttribute('data-confirm-btn') || 'تأكيد';
+        const confirmText = element.getAttribute('data-confirm-btn') || '{{ __('common.confirm') }}';
         
         window.confirmAction({
             title: title,
             text: text,
             type: type,
             confirmText: confirmText,
-            cancelText: 'إلغاء'
+            cancelText: '{{ __('common.cancel') }}'
         }).then((confirmed) => {
             if (confirmed) {
                 element.dataset.confirmed = 'true';

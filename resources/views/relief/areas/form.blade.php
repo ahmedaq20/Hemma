@@ -4,6 +4,7 @@
   $initialBoundary = old('boundary_coordinates', $area->boundary_coordinates ?? []);
   $initialCenterLat = old('center_lat', $area->center_lat);
   $initialCenterLng = old('center_lng', $area->center_lng);
+  $pageTitle = $area->exists ? __('relief.edit_area') . ': ' . $area->name : __('relief.add_area');
 @endphp
 
 @section('content')
@@ -15,13 +16,15 @@
       {{-- ── Header ── --}}
       <div class="card-header p-4 d-flex justify-content-between align-items-center" style="border-bottom: 1px solid var(--ds-border, #e5eaf1) !important;">
         <div>
-          <h5 class="card-title fw-bolder mb-1" style="font-family: 'Cairo', sans-serif; font-size: 1.15rem; color: var(--ds-text, #0f172a);">
+          <h5 class="card-title fw-bolder mb-1" style="font-size: 1.15rem; color: var(--ds-text, #0f172a);">
             <i class="ti ti-map-2 text-primary me-2"></i>{{ $pageTitle }}
           </h5>
-          <p class="mb-0 small text-muted" style="font-size: 0.85rem; font-family: 'Cairo', sans-serif;">تسجيل وتعريف الحدود الجغرافية للمنطقة ورسم نطاقها التوزيعي على الخريطة</p>
+          <p class="mb-0 small text-muted" style="font-size: 0.85rem;">
+            {{ app()->getLocale() === 'ar' ? 'تسجيل وتعريف الحدود الجغرافية للمنطقة ورسم نطاقها التوزيعي على الخريطة' : 'Define geographic area details and draw distribution boundaries on the map' }}
+          </p>
         </div>
-        <a href="{{ route('relief.areas.index') }}" class="btn btn-sm btn-label-secondary" style="font-family: 'Cairo', sans-serif; font-weight: 600;">
-          <i class="ti ti-arrow-right me-1"></i>العودة للمناطق
+        <a href="{{ route('relief.areas.index') }}" class="btn btn-sm btn-label-secondary" style="font-weight: 600;">
+          <i class="ti {{ app()->getLocale() === 'ar' ? 'ti-arrow-right' : 'ti-arrow-left' }} me-1"></i>{{ __('common.back') }}
         </a>
       </div>
 
@@ -39,30 +42,34 @@
                 <i class="ti ti-world-latitude fs-5"></i>
               </span>
               <div>
-                <h6 class="fw-bold mb-0" style="font-family: 'Cairo', sans-serif; font-size: 0.95rem; color: var(--ds-text, #0f172a);">بيانات المنطقة الجغرافية</h6>
-                <p class="mb-0 text-muted small" style="font-family: 'Cairo', sans-serif; font-size: 0.8rem;">أدخل اسم المنطقة وسيتم تحديد خطوط الطول والعرض للرسم تلقائياً</p>
+                <h6 class="fw-bold mb-0" style="font-size: 0.95rem; color: var(--ds-text, #0f172a);">{{ __('relief.basic_info') }}</h6>
+                <p class="mb-0 text-muted small" style="font-size: 0.8rem;">
+                  {{ app()->getLocale() === 'ar' ? 'أدخل اسم المنطقة وسيتم تحديد خطوط الطول والعرض للرسم تلقائياً' : 'Enter area name; center coordinates will calculate automatically as you draw' }}
+                </p>
               </div>
             </div>
           </div>
 
           <div class="row g-4 mt-1">
             <div class="col-md-6">
-              <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; color: var(--ds-text-soft, #334155); font-size: 0.9rem;">اسم المنطقة <span class="text-danger">*</span></label>
-              <input class="form-control" name="name" value="{{ old('name', $area->name) }}" required placeholder="مثال: المنطقة الشمالية" style="font-family: 'Cairo', sans-serif; border-radius: 8px;" />
+              <label class="form-label fw-semibold" style="color: var(--ds-text-soft, #334155); font-size: 0.9rem;">
+                {{ __('relief.area_name') }} <span class="text-danger">*</span>
+              </label>
+              <input class="form-control" name="name" value="{{ old('name', $area->name) }}" required placeholder="{{ app()->getLocale() === 'ar' ? 'مثال: المنطقة الشمالية' : 'e.g. Northern Sector' }}" style="border-radius: 8px;" />
             </div>
             <div class="col-md-3">
-              <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; color: var(--ds-text-soft, #334155); font-size: 0.9rem;">مركز المنطقة (Lat)</label>
-              <input class="form-control" id="center_lat" name="center_lat" value="{{ $initialCenterLat }}" readonly placeholder="يحدد تلقائياً" style="font-family: monospace; border-radius: 8px; background-color: var(--ds-surface-muted, #f8fafc);" />
+              <label class="form-label fw-semibold" style="color: var(--ds-text-soft, #334155); font-size: 0.9rem;">{{ __('relief.center_lat') }}</label>
+              <input class="form-control" id="center_lat" name="center_lat" value="{{ $initialCenterLat }}" readonly placeholder="{{ app()->getLocale() === 'ar' ? 'يحدد تلقائياً' : 'Auto calculated' }}" style="font-family: monospace; border-radius: 8px; background-color: var(--ds-surface-muted, #f8fafc);" />
             </div>
             <div class="col-md-3">
-              <label class="form-label fw-semibold" style="font-family: 'Cairo', sans-serif; color: var(--ds-text-soft, #334155); font-size: 0.9rem;">مركز المنطقة (Lng)</label>
-              <input class="form-control" id="center_lng" name="center_lng" value="{{ $initialCenterLng }}" readonly placeholder="يحدد تلقائياً" style="font-family: monospace; border-radius: 8px; background-color: var(--ds-surface-muted, #f8fafc);" />
+              <label class="form-label fw-semibold" style="color: var(--ds-text-soft, #334155); font-size: 0.9rem;">{{ __('relief.center_lng') }}</label>
+              <input class="form-control" id="center_lng" name="center_lng" value="{{ $initialCenterLng }}" readonly placeholder="{{ app()->getLocale() === 'ar' ? 'يحدد تلقائياً' : 'Auto calculated' }}" style="font-family: monospace; border-radius: 8px; background-color: var(--ds-surface-muted, #f8fafc);" />
             </div>
           </div>
 
           <input type="hidden" name="boundary_coordinates" id="boundary_coordinates" value="{{ is_array($initialBoundary) ? e(json_encode($initialBoundary, JSON_UNESCAPED_UNICODE)) : e((string) $initialBoundary) }}">
 
-          {{-- ── القسم 2: حدود المنطقة على الخريطة (متباعد ومرتب) ── --}}
+          {{-- ── القسم 2: حدود المنطقة على الخريطة ── --}}
           <div class="col-12 mt-5 pt-3 mb-2">
             <div class="d-flex align-items-center justify-content-between pb-2 border-bottom" style="border-color: var(--ds-border, #e5eaf1) !important;">
               <div class="d-flex align-items-center gap-2">
@@ -70,18 +77,22 @@
                   <i class="ti ti-polygon fs-5"></i>
                 </span>
                 <div>
-                  <h6 class="fw-bold mb-0" style="font-family: 'Cairo', sans-serif; font-size: 0.95rem; color: var(--ds-text, #0f172a);">تحديد حدود المنطقة على الخريطة</h6>
-                  <p class="mb-0 text-muted small" style="font-family: 'Cairo', sans-serif; font-size: 0.8rem;">اضغط متتالياً لتشكيل مضلع يغطي نطاق المنطقة الجغرافية</p>
+                  <h6 class="fw-bold mb-0" style="font-size: 0.95rem; color: var(--ds-text, #0f172a);">
+                    {{ app()->getLocale() === 'ar' ? 'تحديد حدود المنطقة على الخريطة' : 'Define Area Boundary on Map' }}
+                  </h6>
+                  <p class="mb-0 text-muted small" style="font-size: 0.8rem;">
+                    {{ app()->getLocale() === 'ar' ? 'اضغط متتالياً لتشكيل مضلع يغطي نطاق المنطقة الجغرافية' : 'Click sequentially on map to form a polygon covering the area' }}
+                  </p>
                 </div>
               </div>
               <div class="d-flex align-items-center gap-2">
-                <button type="button" class="btn btn-sm btn-outline-warning d-flex align-items-center gap-1" id="undo-point" style="border-radius: 8px; font-family: 'Cairo', sans-serif; font-weight: 600;">
-                  <i class="ti ti-arrow-back-up fs-5"></i>حذف آخر نقطة
+                <button type="button" class="btn btn-sm btn-outline-warning d-flex align-items-center gap-1" id="undo-point" style="border-radius: 8px; font-weight: 600;">
+                  <i class="ti ti-arrow-back-up fs-5"></i>{{ app()->getLocale() === 'ar' ? 'حذف آخر نقطة' : 'Undo Point' }}
                 </button>
-                <button type="button" class="btn btn-sm btn-outline-danger d-flex align-items-center gap-1" id="clear-polygon" style="border-radius: 8px; font-family: 'Cairo', sans-serif; font-weight: 600;">
-                  <i class="ti ti-circle-x fs-5"></i>مسح الحدود
+                <button type="button" class="btn btn-sm btn-outline-danger d-flex align-items-center gap-1" id="clear-polygon" style="border-radius: 8px; font-weight: 600;">
+                  <i class="ti ti-circle-x fs-5"></i>{{ app()->getLocale() === 'ar' ? 'مسح الحدود' : 'Clear All' }}
                 </button>
-                <span class="badge bg-label-primary px-3 py-2" id="points-count" style="border-radius: 8px; font-family: 'Cairo', sans-serif; font-size: 0.8rem; font-weight: 600;">عدد النقاط: 0</span>
+                <span class="badge bg-label-primary px-3 py-2" id="points-count" style="border-radius: 8px; font-size: 0.8rem; font-weight: 600;">{{ app()->getLocale() === 'ar' ? 'عدد النقاط: 0' : 'Points Count: 0' }}</span>
               </div>
             </div>
           </div>
@@ -89,16 +100,18 @@
           {{-- خريطة الحدود التفاعلية --}}
           <div class="mt-3">
             <div id="area-map" style="height: 460px; border: 1px solid var(--ds-border, #e5eaf1); border-radius: 12px; box-shadow: 0 4px 18px rgba(15,23,42,0.02); overflow: hidden; z-index: 1;"></div>
-            <small class="text-muted d-block mt-2" style="font-family: 'Cairo', sans-serif; font-size: 0.8rem;"><i class="ti ti-info-circle me-1 text-primary"></i>اضغط متتالياً على نقاط الخريطة لتشكيل الحدود التوزيعية بالترتيب، ثم اضغط حفظ.</small>
+            <small class="text-muted d-block mt-2" style="font-size: 0.8rem;">
+              <i class="ti ti-info-circle me-1 text-primary"></i>{{ app()->getLocale() === 'ar' ? 'اضغط متتالياً على نقاط الخريطة لتشكيل الحدود التوزيعية بالترتيب، ثم اضغط حفظ.' : 'Click consecutively on the map to define the boundary polygon in order, then click save.' }}
+            </small>
           </div>
 
-          {{-- أزرار الإجراءات في الأسفل (متباعدة بالكامل) ── --}}
+          {{-- أزرار الإجراءات في الأسفل ── --}}
           <div class="col-12 d-flex justify-content-between align-items-center mt-5 pt-3" style="border-top: 1px solid var(--ds-border, #e5eaf1) !important;">
-            <a href="{{ route('relief.areas.index') }}" class="btn btn-label-secondary px-4 py-2 border-0" style="border-radius: 10px; font-weight: 600; font-size: 0.9rem; min-width: 100px; font-family: 'Cairo', sans-serif;">
-              <i class="ti ti-x me-1"></i>إلغاء
+            <a href="{{ route('relief.areas.index') }}" class="btn btn-label-secondary px-4 py-2 border-0" style="border-radius: 10px; font-weight: 600; font-size: 0.9rem; min-width: 100px;">
+              <i class="ti ti-x me-1"></i>{{ __('common.cancel') }}
             </a>
-            <button class="btn px-4 py-2 border-0" type="submit" style="border-radius: 10px; font-weight: 700; font-size: 0.9rem; min-width: 120px; transition: all 0.2s; font-family: 'Cairo', sans-serif; background: var(--ds-blue-600, #2563eb); color: #ffffff; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);">
-              <i class="ti ti-device-floppy me-1"></i>حفظ المنطقة والحدود
+            <button class="btn px-4 py-2 border-0" type="submit" style="border-radius: 10px; font-weight: 700; font-size: 0.9rem; min-width: 120px; transition: all 0.2s; background: var(--ds-blue-600, #2563eb); color: #ffffff; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);">
+              <i class="ti ti-device-floppy me-1"></i>{{ __('common.save_changes') }}
             </button>
           </div>
         </form>
@@ -113,7 +126,6 @@
 @push('styles')
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
   <style>
-    /* تصحيحات خاصة بالخريطة لتتماشى مع التموضع والحدود المدوّرة */
     #area-map {
       background-color: #f8fafc;
     }
@@ -126,6 +138,7 @@
     document.addEventListener('DOMContentLoaded', function () {
       const defaultCenter = [31.43, 34.38];
       const map = L.map('area-map').setView(defaultCenter, 10);
+      const isAr = @json(app()->getLocale() === 'ar');
 
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 18,
@@ -184,7 +197,7 @@
         }
 
         boundaryInput.value = JSON.stringify(points);
-        pointsCountEl.textContent = `عدد النقاط: ${points.length}`;
+        pointsCountEl.textContent = isAr ? `عدد النقاط: ${points.length}` : `Points: ${points.length}`;
 
         if (points.length) {
           const centerLat = points.reduce((sum, point) => sum + point[0], 0) / points.length;
